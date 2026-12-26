@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+*.local
+
+# Keep private source materials out of version control
+*.pdf
+
+private/
+references/
+
+.agents/
+.codex/
+.impeccable/
+intro-review/
+PORTFOLIO_MASTER_PROMPT.md
+capture.mjs
+References/

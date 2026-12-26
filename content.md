@@ -1,0 +1,371 @@
+# Aarynjeet Gill
+
+## Public profile
+
+~~~profile
+{
+  "profile": {
+    "name": "Aarynjeet",
+    "surname": "Gill",
+    "discipline": "Computer Science",
+    "intro": "I build web apps, investigate security alerts and study how machines interpret emotion.",
+    "about": [
+      "I’m Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton. I live in Toronto.",
+      "I like problems that bring different fields together. I’ve designed environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators.",
+      "I’m looking for a software engineering internship where I can bring what I’ve learned in security operations and machine learning to the way I design software."
+    ],
+    "inspiration": "The near-future settings of games like Black Ops II inspired this portfolio. I wanted scrolling between projects to feel like exploring a new world.",
+    "opportunity": "I’m seeking software engineering internships for 2027."
+  },
+  "contact": {
+    "github": "https://github.com/Aarynjeet",
+    "linkedin": "https://www.linkedin.com/in/aarynjeet/",
+    "email": "gillaarynjeet@gmail.com"
+  },
+  "education": {
+    "school": "McMaster University",
+    "degree": "Honours Bachelor of Applied Science",
+    "program": "Computer Science (Co-op)",
+    "dates": "2025–2029",
+    "location": "Hamilton, Ontario",
+    "graduation": "Expected graduation: 2029"
+  },
+  "achievement": {
+    "issuer": "National Space Society",
+    "title": "Healthy Space Competition · Grand Prize, 2024",
+    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls.",
+    "url": "https://nss.org/healthy-space-competition-results-2024/"
+  },
+  "leadership": {
+    "organization": "Advancing Future Innovators",
+    "description": "I co-founded the organization to teach programming to beginners. I designed Scratch and JavaScript workshops, coordinated volunteers and schedules, and reached out to participants."
+  },
+  "certifications": [],
+  "experience": [
+    {
+      "id": "safeaeon",
+      "company": "SafeAeon Inc.",
+      "role": "SOC Analyst Intern",
+      "dates": "May–September 2026",
+      "location": "California, USA · Remote",
+      "contributions": [
+        "Monitored SIEM alerts and reviewed endpoint, network and authentication logs for suspicious activity.",
+        "Investigated phishing emails and indicators of compromise, triaged alerts and escalated incidents.",
+        "Documented findings for incident handoffs."
+      ],
+      "tools": [
+        "SIEM monitoring",
+        "Log analysis",
+        "Phishing investigation",
+        "Alert triage",
+        "Indicators of compromise",
+        "Incident documentation"
+      ],
+      "url": "https://www.safeaeon.com/"
+    },
+    {
+      "id": "freelance",
+      "company": "Freelance",
+      "role": "Full Stack Developer",
+      "dates": "February–June 2026",
+      "location": "Toronto, Ontario",
+      "contributions": [
+        "Translated client requirements into features and integrated React and TypeScript interfaces with backend APIs.",
+        "Developed Express routes and SQL queries for retrieving, submitting and validating data."
+      ],
+      "tools": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "SQL",
+        "SQLite"
+      ]
+    },
+    {
+      "id": "math-web",
+      "company": "Mathemagic",
+      "role": "Web Developer",
+      "dates": "June–December 2025",
+      "location": "",
+      "contributions": [
+        "Built grade-specific learning paths for Grades 9–12. Deployed and maintained the educational site on GitHub Pages."
+      ],
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "url": "https://aarynjeet.github.io/Mathemagic-Website/"
+    },
+    {
+      "id": "afi",
+      "company": "Advancing Future Innovators",
+      "role": "Co-Founder & COO",
+      "dates": "June 2024–September 2025",
+      "location": "Toronto, Ontario",
+      "contributions": [
+        "Developed beginner programming workshops and organized volunteer schedules and community outreach."
+      ],
+      "tools": [
+        "Scratch",
+        "JavaScript"
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "PHP",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Scratch"
+    ],
+    "Frameworks and libraries": [
+      "React",
+      "Express",
+      "Node.js",
+      "Laravel",
+      "Tailwind CSS",
+      "TanStack Query"
+    ],
+    "Data and infrastructure": [
+      "MySQL",
+      "SQLite",
+      "GitHub Pages"
+    ],
+    "Cybersecurity": [
+      "SIEM monitoring",
+      "Log analysis",
+      "Phishing investigation",
+      "Alert triage",
+      "Indicators of compromise",
+      "Incident documentation",
+      "Authentication",
+      "Role-based access control"
+    ],
+    "AI and machine learning": [
+      "PyTorch",
+      "NLP",
+      "Data pipelines",
+      "Vector embeddings",
+      "ML evaluation",
+      "TF-IDF",
+      "BiLSTM",
+      "RoBERTa",
+      "LoRA"
+    ],
+    "Tools and graphics": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Axios",
+      "Vite",
+      "Arduino",
+      "WebGL",
+      "Canvas"
+    ]
+  }
+}
+~~~
+
+## Public project entries
+
+~~~projects
+[
+  {
+    "id": "volunteerflow",
+    "title": "VolunteerFlow",
+    "status": "Public project",
+    "summary": "A shared workspace for nonprofits to manage events, applications and volunteer hours.",
+    "contribution": "I built separate dashboards for volunteers, organizers and administrators and connected them to a Laravel API.",
+    "filters": [
+      "Software Development",
+      "Full Stack"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Sanctum",
+      "TanStack Query",
+      "Axios",
+      "Tailwind CSS",
+      "Vite",
+      "Authentication",
+      "Role-based access control"
+    ],
+    "details": [
+      [
+        "The problem",
+        "An organizer needs to manage applicants for their events. Volunteers need to see their own submissions, while administrators need to review documents and approve hours across the organization."
+      ],
+      [
+        "How it works",
+        "React routes each user to a role-specific dashboard. Axios sends requests to the Laravel REST API, Sanctum handles authentication and TanStack Query keeps the interface in sync. The backend stores event, application, document and hour records in MySQL."
+      ],
+      [
+        "Keeping access separate",
+        "Hiding a button would still leave its API route reachable. The backend checks roles and event ownership before allowing changes. A unique constraint prevents duplicate applications."
+      ],
+      [
+        "Test coverage",
+        "The repository includes feature tests for application limits, document uploads, hour submissions and organizer access. The notification menu reads updates from the API."
+      ]
+    ],
+    "repo": "https://github.com/Aarynjeet/Volunteer-Flow",
+    "live": "https://volunteer-flow-three.vercel.app/",
+    "media": "flow",
+    "alt": "VolunteerFlow homepage with login and registration options"
+  },
+  {
+    "id": "circumplex",
+    "title": "Circumplex",
+    "status": "In Progress",
+    "summary": "Do emotion classifiers confuse feelings that are close together on a psychological map?",
+    "contribution": "I’m comparing how three models represent emotions in text, including examples with more than one label.",
+    "filters": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Research"
+    ],
+    "tools": [
+      "Python",
+      "PyTorch",
+      "NLP",
+      "TF-IDF",
+      "BiLSTM",
+      "RoBERTa",
+      "LoRA",
+      "GoEmotions",
+      "Data pipelines",
+      "Vector embeddings",
+      "ML evaluation",
+      "GitHub Actions",
+      "Logistic regression"
+    ],
+    "details": [
+      [
+        "Approach",
+        "I’m comparing a TF-IDF and logistic regression baseline with a bidirectional LSTM and a RoBERTa model adapted with LoRA."
+      ],
+      [
+        "Research question",
+        "The analysis examines whether classification errors follow valence and arousal, two dimensions of emotion. Statistical evaluation is ongoing."
+      ]
+    ]
+  },
+  {
+    "id": "agriculture",
+    "title": "Closed-Loop Space Agriculture System",
+    "status": "Design study",
+    "summary": "An aeroponic food system for a proposed settlement on Phobos.",
+    "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
+    "filters": [
+      "Embedded Systems",
+      "Research"
+    ],
+    "tools": [
+      "Arduino",
+      "Aeroponics",
+      "Systems engineering"
+    ],
+    "details": [
+      [
+        "Environmental controls",
+        "The team report describes simulated Arduino monitoring of temperature and humidity. The settlement plan anticipates 800 residents by year twenty. These are design targets and simulations."
+      ]
+    ],
+    "live": "https://nss.org/wp-content/uploads/Bridging-Earth-and-the-Cosmos-with-Sustainable-Agriculture.pdf"
+  },
+  {
+    "id": "mathemagic",
+    "title": "Mathemagic",
+    "status": "Live site",
+    "summary": "A library of math video lessons for students in Grades 9–12.",
+    "contribution": "I organized the lessons by grade and unit, linked the video resources and deployed the site on GitHub Pages.",
+    "filters": [
+      "Software Development"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Pages",
+      "Git",
+      "GitHub"
+    ],
+    "details": [
+      [
+        "Finding a lesson",
+        "Students select a grade and then a unit to reach a relevant video without searching through the full channel."
+      ]
+    ],
+    "repo": "https://github.com/Aarynjeet/Mathemagic-Website",
+    "live": "https://aarynjeet.github.io/Mathemagic-Website/",
+    "media": "math",
+    "alt": "Mathemagic website showing grade navigation and its introduction to math lessons"
+  },
+  {
+    "id": "portfolio",
+    "title": "This portfolio",
+    "status": "Built",
+    "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
+    "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
+    "filters": [
+      "Software Development"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "WebGL",
+      "Python",
+      "Git",
+      "GitHub",
+      "Playwright"
+    ],
+    "repo": "https://github.com/Aarynjeet/Portfolio-Real",
+    "details": [
+      [
+        "Two ways to read",
+        "Both routes start with HTML generated from the same content. Classic View skips the sky renderer and opens the experience timeline."
+      ],
+      [
+        "Motion and accessibility",
+        "Section positions control the camera path. The starfield uses fewer particles on phones and pauses when the tab is hidden. I tested direct links, keyboard focus, reduced motion and rendering failures in Chrome."
+      ]
+    ]
+  },
+  {
+    "id": "coursework",
+    "title": "Browser experiments",
+    "status": "Academic collection",
+    "summary": "Small programming exercises in animation, interaction and data storage.",
+    "contribution": "I explored Canvas drawing, JavaScript games and a PHP leaderboard backed by SQL.",
+    "filters": [
+      "Software Development",
+      "Academic"
+    ],
+    "tools": [
+      "JavaScript",
+      "Canvas",
+      "PHP",
+      "SQL"
+    ],
+    "details": [
+      [
+        "Inside the collection",
+        "The repository groups separate exercises, from handling pointer events in a canvas to retrieving scores for a leaderboard."
+      ]
+    ],
+    "repo": "https://github.com/Aarynjeet/Portfolio"
+  }
+]
+~~~
