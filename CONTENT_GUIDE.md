@@ -4,29 +4,28 @@ Edit the JSON blocks in `content.md`. Everything in the GitHub repository is pub
 
 ## Profile and roles
 
-Update the profile, contact, education, achievement and leadership fields in the profile block. Use full HTTPS URLs and a plain email address. Keep experience in reverse chronological order. Each job needs a unique lowercase ID, company, role, dates, location, contribution strings and tools. Leave location empty when unverified. A verified company URL is optional. The leadership entry reads its dates from the role with ID `afi`.
+Update the profile, contact, education, achievement and leadership fields in the profile block. Use full HTTPS URLs and a plain email address. Use `headline`, `intro`, `highlights`, `opportunity` and `stack` for Home. Put the two About paragraphs in `about` and technical roles in `experience`. Use `achievement.entry` for the report title. Keep the current competition name and year until verified against the certificate. Use `Sep 2025 – Apr 2029` format for the moon timeline. Each job needs a unique lowercase ID, company, role, dates, location, contribution strings and tools. Leave location empty when unverified. A verified company URL is optional. The leadership entry reads its dates from the role with ID `afi`.
 
 ## Projects
 
-Copy a project entry and assign a permanent lowercase hyphenated ID. Both views use `#project-ID` as the briefing link. Supply title, status, summary, contribution, filters, tools and a list of [heading, paragraph] pairs for details. Include only supported results. Optional repo and live fields accept HTTPS links. To change status, update the status string and rerun generation. Circumplex stays In Progress with its links excluded.
+Copy a project entry and assign a permanent lowercase hyphenated ID. Use `#project-ID` as the briefing link. Supply title, status, summary, contribution, filters, tools and a list of [heading, paragraph] pairs for details. Include only supported results. Optional repo and live fields accept HTTPS links. To change status, update the status string and rerun generation. Circumplex stays In Progress with its links excluded.
 
-For a preview, add a public-safe JPEG under `public/projects`, set media to the filename without the extension, and supply alt text. Use 1280 × 845 or specify the correct height in ImagePreview. Review marketing figures, private accounts and addresses in each screenshot. For a new planet, add a texture under `public/images`, list it in the Vite asset list and add a data-project selector in `src/worlds.css`.
+For a preview, add a public-safe JPEG under `public/projects`, set media to the filename without the extension, and supply alt text. Use 1280 × 845 or specify the correct height in ImagePreview. Review marketing figures, private accounts and addresses in each screenshot. Optional `steps` provide a short sequence for a briefing without screenshots. Add each project's illustration to `src/components/Space.tsx`.
 
 ## Skills and certifications
 
-Every skill in a discipline must exactly match at least one entry in a role or project tools array. The generator rejects unmatched skills. Filters derive from projects automatically.
+Use each skill once across the groups. A skill can stand alone. To draw a link, add the exact skill name to a role or project tools array only when there is evidence for its use. The map uses those arrays. Filters derive from projects automatically.
 
-Add verified certifications to the certifications array. Provide name, issuer and issued. Optional fields are expires, credential, url and image. Only include a credential ID approved for public use. Use a filename such as `cert-example.webp` under `public/images` for an approved certificate image. An empty array hides both the section and its navigation link.
+Add verified certifications to the certifications array. Provide name and issuer. Optional fields are issued, expires, credential, url and image. Only include a credential ID approved for public use. Use a filename such as `cert-example.webp` under `public/images` for an approved certificate image. An empty array hides both the section and its navigation link.
 
 ## Portrait and résumé
 
-Add an approved portrait at `public/images/portrait.jpg` and rebuild. Remove private metadata first. A missing or failed image leaves the AG monogram.
+Keep the original PNG in `public/images` and serve the transparent 880 px WebP from `public/images/aarynjeet-beyblade.webp`. Update `portraitAlt`, `portraitLabel` and `portraitNote` in the profile block.
 
-Keep the private résumé outside the repository. Produce a new sanitized PDF without street address, telephone numbers, grades or private links. Inspect all pages, extracted text, hidden layers, annotations, attachments, embedded URLs and document metadata. Obtain explicit publication approval before adding the sanitized file as `public/resume.pdf`. PDFs are ignored by Git. Only after approval, set publicResume to true in `vite.config.ts`, include the approved copy in the release build and verify the download. Never add a private original to source control.
+The owner approved the current `public/resume.pdf` for publication unchanged. Git makes a single exception for this path. Vite serves it at `/resume.pdf` and copies it to the production build. The footer includes View Resume and Download Resume links. Keep personal details confined to the PDF. Never copy its phone number into Markdown, HTML, test fixtures or source code.
 
-## Release checklist
+Keep private versions outside the repository. Obtain approval for a replacement before changing the file. Run the production build and browser checks below to verify that the served and downloaded bytes match the approved file.
 
-1. Run the commands in the README. Verify project links, both URL variants and mobile layout. Recheck the public output for private details and excluded links.
-2. Review the staged source. Push only intended source files to main.
-3. Publish the contents of the verified production output to the existing gh-pages branch with a normal fast-forward commit, preserving CNAME and .nojekyll. A source push alone does not update this branch.
-4. Check HTTPS, /classic, project fragments and the 404 page on the live domain.
+## Local checks
+
+Run `npm test`, `npm run build`, and `node scripts/check-journey.mjs` with Chrome installed. Screenshots are written to the ignored test-results folder. Use `npm run preview` for the production output. Verify section links, reduced motion, pause, project history, public links and the generated output before publishing.

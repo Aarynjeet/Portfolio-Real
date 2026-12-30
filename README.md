@@ -1,38 +1,25 @@
 # Aarynjeet Gill
 
-[Portfolio](https://aarynjeet.dev/) · [Classic View](https://aarynjeet.dev/classic)
+[Portfolio](https://aarynjeet.dev/)
 
-The same React and TypeScript content renders at two entry points. Vite prerenders HTML for both. The immersive page adds procedural WebP scenery and a lazy WebGL point renderer. Classic opens the experience entries, starts with a project list and leaves the entire sky module and its textures out of the loading path.
+A one-page React and TypeScript portfolio. Vite builds the HTML from `content.md`. The page works without JavaScript. Interactive project briefings, the Skills map and Canvas artwork load when JavaScript is available.
 
 ## Local development
-
-Use Node.js 22.12 or newer and npm. The browser regression script expects Chrome installed locally.
 
 ```sh
 npm ci
 npm run dev
-npm run check
-npm test
-npm run build
-npm run preview
-node scripts/check-classic.mjs dist
 ```
 
-The development and preview servers bind to localhost. Open the printed URL or append `/classic`. The browser checks start their own production server on port 5291. Run them after building. The tests exercise direct loads, keyboard navigation, history, route switching, shared HTML and WebGL fallback.
+## Verification
 
-## Content and deployment
+```sh
+npm test
+npm run build
+node scripts/check-journey.mjs
+npm run preview
+```
 
-See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for data, assets and publication checks. GitHub Pages uses the root of the `gh-pages` branch for the production files. Source stays on `main`. Build at the domain root and serve only the contents of the reviewed build directory. A directory-aware static host must resolve `/classic` to `classic/index.html` and unknown paths to `404.html`. GitHub Pages can normalize the path to `/classic/`. The CNAME is `aarynjeet.dev`. DNS and TLS are managed separately.
+The browser suite uses installed Chrome and writes screenshots to `test-results/astra`. See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for content and asset guidance. The production output is `dist`, served from the domain root on GitHub Pages.
 
-The public folder is intentionally allowlisted in `vite.config.ts`. Vite can warn that the WebP URLs will resolve at runtime because the plugin emits them under stable paths. Inspect the output and browser network panel after changing the asset list.
-
-## Artwork and licenses
-
-- Original spiral, ring, stars and moon generated with `scripts/sky.py`. Original horizon, star trail and planetary surfaces generated with `scripts/worlds.py`. The committed textures require no generation for a normal build. Optional regeneration uses Python, NumPy and Pillow.
-- Project previews are captures of the public VolunteerFlow and Mathemagic sites. The social preview is a browser composition of this portfolio. No NASA or reference-site images are redistributed.
-- Manrope and Bodoni Moda are self-hosted through Fontsource under the SIL Open Font License. The license files ship with the fonts.
-- The composition takes inspiration from [Alyssa Faustino](https://alyssafaustino.com/). The astronomical forms are stylized scenes.
-
-## Limits
-
-The contact path uses email. There is no submission backend or tracking service. The résumé request uses email until a public PDF is approved. Certifications appear only when entered. Browser emulation and automated accessibility audits do not measure physical device performance or replace manual accessibility testing.
+The constellation data comes from [D3-Celestial](https://github.com/ofrohn/d3-celestial/tree/master/data). See [the catalogue licence](public/celestial-license.txt).

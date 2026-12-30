@@ -2,7 +2,7 @@
 export interface Work {
   id:string; title:string; status:string; summary:string; contribution:string
   filters:string[]; tools:string[]; details:[string,string][]
-  repo?:string; live?:string; media?:string; alt?:string
+  steps?:string[];repo?:string; live?:string; media?:string; alt?:string
 }
 export const work:Work[] = [
   {
@@ -12,8 +12,7 @@ export const work:Work[] = [
     "summary": "A shared workspace for nonprofits to manage events, applications and volunteer hours.",
     "contribution": "I built separate dashboards for volunteers, organizers and administrators and connected them to a Laravel API.",
     "filters": [
-      "Software Development",
-      "Full Stack"
+      "Software"
     ],
     "tools": [
       "React",
@@ -27,7 +26,8 @@ export const work:Work[] = [
       "Tailwind CSS",
       "Vite",
       "Authentication",
-      "Role-based access control"
+      "Role-based access control",
+      "REST APIs"
     ],
     "details": [
       [
@@ -59,9 +59,7 @@ export const work:Work[] = [
     "summary": "Do emotion classifiers confuse feelings that are close together on a psychological map?",
     "contribution": "I’m comparing how three models represent emotions in text, including examples with more than one label.",
     "filters": [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Research"
+      "Machine Learning"
     ],
     "tools": [
       "Python",
@@ -78,6 +76,12 @@ export const work:Work[] = [
       "GitHub Actions",
       "Logistic regression"
     ],
+    "steps": [
+      "GoEmotions text",
+      "Three classifiers",
+      "Error analysis",
+      "Valence and arousal"
+    ],
     "details": [
       [
         "Approach",
@@ -93,16 +97,20 @@ export const work:Work[] = [
     "id": "agriculture",
     "title": "Closed-Loop Space Agriculture System",
     "status": "Design study",
-    "summary": "An aeroponic food system for a proposed settlement on Phobos.",
+    "summary": "An aeroponic food system with simulated environmental controls for a proposed settlement on Phobos.",
     "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
     "filters": [
-      "Embedded Systems",
-      "Research"
+      "Design study"
     ],
     "tools": [
       "Arduino",
       "Aeroponics",
       "Systems engineering"
+    ],
+    "steps": [
+      "Simulated sensor readings",
+      "Arduino control logic",
+      "Temperature and humidity adjustments"
     ],
     "details": [
       [
@@ -119,7 +127,7 @@ export const work:Work[] = [
     "summary": "A library of math video lessons for students in Grades 9–12.",
     "contribution": "I organized the lessons by grade and unit, linked the video resources and deployed the site on GitHub Pages.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "HTML",
@@ -144,10 +152,10 @@ export const work:Work[] = [
     "id": "portfolio",
     "title": "This portfolio",
     "status": "Built",
-    "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
+    "summary": "A one-page portfolio that connects my technical skills to projects and roles.",
+    "contribution": "I built a 3D Pegasus with Canvas and animated constellations using star catalogue data.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "React",
@@ -157,16 +165,23 @@ export const work:Work[] = [
       "Python",
       "Git",
       "GitHub",
-      "Playwright"
+      "Playwright",
+      "Canvas"
+    ],
+    "steps": [
+      "Markdown content",
+      "Typed data",
+      "Prerendered HTML",
+      "Optional interaction"
     ],
     "details": [
       [
-        "Two ways to read",
-        "Both routes start with HTML generated from the same content. Classic View skips the sky renderer and opens the experience timeline."
+        "Content and navigation",
+        "The build generates HTML from Markdown so the page stays readable without JavaScript. Each project has a link to its own briefing."
       ],
       [
         "Motion and accessibility",
-        "Section positions control the camera path. The starfield uses fewer particles on phones and pauses when the tab is hidden. I tested direct links, keyboard focus, reduced motion and rendering failures in Chrome."
+        "Scrolling triggers a short Pegasus gallop. The artwork uses fewer particles on phones and pauses when the tab is hidden. You can pause motion or use the system’s reduced motion setting."
       ]
     ],
     "repo": "https://github.com/Aarynjeet/Portfolio-Real"
@@ -178,14 +193,18 @@ export const work:Work[] = [
     "summary": "Small programming exercises in animation, interaction and data storage.",
     "contribution": "I explored Canvas drawing, JavaScript games and a PHP leaderboard backed by SQL.",
     "filters": [
-      "Software Development",
-      "Academic"
+      "Software"
     ],
     "tools": [
       "JavaScript",
       "Canvas",
       "PHP",
       "SQL"
+    ],
+    "steps": [
+      "Browser game",
+      "PHP leaderboard",
+      "SQL scores"
     ],
     "details": [
       [

@@ -7,15 +7,34 @@
   "profile": {
     "name": "Aarynjeet",
     "surname": "Gill",
-    "discipline": "Computer Science",
-    "intro": "I build web apps, investigate security alerts and study how machines interpret emotion.",
-    "about": [
-      "I’m Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton. I live in Toronto.",
-      "I like problems that bring different fields together. I’ve designed environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators.",
-      "I’m looking for a software engineering internship where I can bring what I’ve learned in security operations and machine learning to the way I design software."
+    "headline": "I build full-stack apps and investigate security alerts.",
+    "intro": "I'm a Computer Science co-op student at McMaster. I've worked in security operations and freelance full-stack development, and I'm now comparing emotion classifiers in a project called Circumplex.",
+    "highlights": [
+      "Triaged SIEM alerts as a SOC Analyst Intern at SafeAeon, digging through endpoint, network and authentication logs and phishing emails for signs of compromise, then escalating confirmed threats to senior analysts",
+      "Built React/TypeScript interfaces and Express APIs for freelance clients",
+      "Built VolunteerFlow, with role-based access enforced by its Laravel backend",
+      "Designed the aeroponic food system for our Grand Prize-winning NSS space settlement entry"
     ],
-    "inspiration": "The near-future settings of games like Black Ops II inspired this portfolio. I wanted scrolling between projects to feel like exploring a new world.",
-    "opportunity": "I’m seeking software engineering internships for 2027."
+    "opportunity": "Seeking software engineering internships for 2027.",
+    "stack": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "Express",
+      "Laravel",
+      "MySQL",
+      "PyTorch"
+    ],
+    "about": [
+      "I'm Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton, and I live in Toronto. What I really love is a problem that brings different fields together. I've designed simulated environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators. Now I want a software engineering internship where I can bring everything I've learned in security operations and machine learning into the way I design software.",
+      "Space has always intrigued me, and I still can't get enough of it. That love for space, along with my love for Beyblades, inspired a big part of this site's theme. I also love video games and sports, especially Liverpool FC. YNWA! I'm a 2nd degree black belt in Taekwon-Do, and I build PCs because, honestly, it's just so much fun."
+    ],
+    "portraitAlt": "Illustrated portrait of Aarynjeet Gill",
+    "portraitLabel": "About this portrait",
+    "portraitNote": "This is me, drawn in the Beyblade anime art style."
   },
   "contact": {
     "github": "https://github.com/Aarynjeet",
@@ -26,21 +45,31 @@
     "school": "McMaster University",
     "degree": "Honours Bachelor of Applied Science",
     "program": "Computer Science (Co-op)",
-    "dates": "2025–2029",
+    "dates": "Sep 2025 – Apr 2029",
     "location": "Hamilton, Ontario",
     "graduation": "Expected graduation: 2029"
   },
   "achievement": {
     "issuer": "National Space Society",
     "title": "Healthy Space Competition · Grand Prize, 2024",
-    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls.",
-    "url": "https://nss.org/healthy-space-competition-results-2024/"
+    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls. I won the Grand Prize with my team and presented our project to more than 200 scientists.",
+    "url": "https://nss.org/healthy-space-competition-results-2024/",
+    "entry": "Bridging Earth and the Cosmos with Sustainable Agriculture"
   },
   "leadership": {
     "organization": "Advancing Future Innovators",
     "description": "I co-founded the organization to teach programming to beginners. I designed Scratch and JavaScript workshops, coordinated volunteers and schedules, and reached out to participants."
   },
-  "certifications": [],
+  "certifications": [
+    {
+      "name": "Standard First Aid",
+      "issuer": "Canadian Red Cross"
+    },
+    {
+      "name": "CPR/AED Level C",
+      "issuer": "Canadian Red Cross"
+    }
+  ],
   "experience": [
     {
       "id": "safeaeon",
@@ -123,7 +152,9 @@
       "SQL",
       "HTML",
       "CSS",
-      "Scratch"
+      "Scratch",
+      "C",
+      "Haskell"
     ],
     "Frameworks and libraries": [
       "React",
@@ -131,12 +162,56 @@
       "Node.js",
       "Laravel",
       "Tailwind CSS",
-      "TanStack Query"
+      "TanStack Query",
+      "Axios",
+      "Zustand",
+      "Vite",
+      "Prisma",
+      "FastAPI",
+      "Hono"
     ],
-    "Data and infrastructure": [
+    "Tools and platforms": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "GitHub Pages",
+      "Cursor",
+      "Linux",
+      "Docker",
+      "Railway",
+      "Stripe",
+      "Jira",
+      "Cloudflare Workers",
+      "Vercel",
+      "Arduino",
+      "WebGL",
+      "Canvas"
+    ],
+    "Data": [
       "MySQL",
       "SQLite",
-      "GitHub Pages"
+      "PostgreSQL",
+      "pgvector",
+      "Supabase",
+      "Turso",
+      "MongoDB"
+    ],
+    "Concepts and AI": [
+      "PyTorch",
+      "NLP",
+      "Data pipelines",
+      "Vector embeddings",
+      "ML evaluation",
+      "TF-IDF",
+      "BiLSTM",
+      "RoBERTa",
+      "LoRA",
+      "LLM integration",
+      "Prompt engineering",
+      "REST APIs",
+      "CI/CD",
+      "Retrieval-augmented generation (RAG)",
+      "Gemini API"
     ],
     "Cybersecurity": [
       "SIEM monitoring",
@@ -147,27 +222,6 @@
       "Incident documentation",
       "Authentication",
       "Role-based access control"
-    ],
-    "AI and machine learning": [
-      "PyTorch",
-      "NLP",
-      "Data pipelines",
-      "Vector embeddings",
-      "ML evaluation",
-      "TF-IDF",
-      "BiLSTM",
-      "RoBERTa",
-      "LoRA"
-    ],
-    "Tools and graphics": [
-      "Git",
-      "GitHub",
-      "GitHub Actions",
-      "Axios",
-      "Vite",
-      "Arduino",
-      "WebGL",
-      "Canvas"
     ]
   }
 }
@@ -184,8 +238,7 @@
     "summary": "A shared workspace for nonprofits to manage events, applications and volunteer hours.",
     "contribution": "I built separate dashboards for volunteers, organizers and administrators and connected them to a Laravel API.",
     "filters": [
-      "Software Development",
-      "Full Stack"
+      "Software"
     ],
     "tools": [
       "React",
@@ -199,7 +252,8 @@
       "Tailwind CSS",
       "Vite",
       "Authentication",
-      "Role-based access control"
+      "Role-based access control",
+      "REST APIs"
     ],
     "details": [
       [
@@ -231,9 +285,7 @@
     "summary": "Do emotion classifiers confuse feelings that are close together on a psychological map?",
     "contribution": "I’m comparing how three models represent emotions in text, including examples with more than one label.",
     "filters": [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Research"
+      "Machine Learning"
     ],
     "tools": [
       "Python",
@@ -259,17 +311,22 @@
         "Research question",
         "The analysis examines whether classification errors follow valence and arousal, two dimensions of emotion. Statistical evaluation is ongoing."
       ]
+    ],
+    "steps": [
+      "GoEmotions text",
+      "Three classifiers",
+      "Error analysis",
+      "Valence and arousal"
     ]
   },
   {
     "id": "agriculture",
     "title": "Closed-Loop Space Agriculture System",
     "status": "Design study",
-    "summary": "An aeroponic food system for a proposed settlement on Phobos.",
+    "summary": "An aeroponic food system with simulated environmental controls for a proposed settlement on Phobos.",
     "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
     "filters": [
-      "Embedded Systems",
-      "Research"
+      "Design study"
     ],
     "tools": [
       "Arduino",
@@ -282,7 +339,12 @@
         "The team report describes simulated Arduino monitoring of temperature and humidity. The settlement plan anticipates 800 residents by year twenty. These are design targets and simulations."
       ]
     ],
-    "live": "https://nss.org/wp-content/uploads/Bridging-Earth-and-the-Cosmos-with-Sustainable-Agriculture.pdf"
+    "live": "https://nss.org/wp-content/uploads/Bridging-Earth-and-the-Cosmos-with-Sustainable-Agriculture.pdf",
+    "steps": [
+      "Simulated sensor readings",
+      "Arduino control logic",
+      "Temperature and humidity adjustments"
+    ]
   },
   {
     "id": "mathemagic",
@@ -291,7 +353,7 @@
     "summary": "A library of math video lessons for students in Grades 9–12.",
     "contribution": "I organized the lessons by grade and unit, linked the video resources and deployed the site on GitHub Pages.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "HTML",
@@ -316,10 +378,10 @@
     "id": "portfolio",
     "title": "This portfolio",
     "status": "Built",
-    "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
+    "summary": "A one-page portfolio that connects my technical skills to projects and roles.",
+    "contribution": "I built a 3D Pegasus with Canvas and animated constellations using star catalogue data.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "React",
@@ -329,18 +391,25 @@
       "Python",
       "Git",
       "GitHub",
-      "Playwright"
+      "Playwright",
+      "Canvas"
     ],
     "repo": "https://github.com/Aarynjeet/Portfolio-Real",
     "details": [
       [
-        "Two ways to read",
-        "Both routes start with HTML generated from the same content. Classic View skips the sky renderer and opens the experience timeline."
+        "Content and navigation",
+        "The build generates HTML from Markdown so the page stays readable without JavaScript. Each project has a link to its own briefing."
       ],
       [
         "Motion and accessibility",
-        "Section positions control the camera path. The starfield uses fewer particles on phones and pauses when the tab is hidden. I tested direct links, keyboard focus, reduced motion and rendering failures in Chrome."
+        "Scrolling triggers a short Pegasus gallop. The artwork uses fewer particles on phones and pauses when the tab is hidden. You can pause motion or use the system’s reduced motion setting."
       ]
+    ],
+    "steps": [
+      "Markdown content",
+      "Typed data",
+      "Prerendered HTML",
+      "Optional interaction"
     ]
   },
   {
@@ -350,8 +419,7 @@
     "summary": "Small programming exercises in animation, interaction and data storage.",
     "contribution": "I explored Canvas drawing, JavaScript games and a PHP leaderboard backed by SQL.",
     "filters": [
-      "Software Development",
-      "Academic"
+      "Software"
     ],
     "tools": [
       "JavaScript",
@@ -365,7 +433,12 @@
         "The repository groups separate exercises, from handling pointer events in a canvas to retrieving scores for a leaderboard."
       ]
     ],
-    "repo": "https://github.com/Aarynjeet/Portfolio"
+    "repo": "https://github.com/Aarynjeet/Portfolio",
+    "steps": [
+      "Browser game",
+      "PHP leaderboard",
+      "SQL scores"
+    ]
   }
 ]
 ~~~

@@ -5,36 +5,17 @@ import { defineConfig, type Connect } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-const portrait = existsSync('public/images/portrait.jpg')
-const publicResume = false
 const assets = [
-  'images/horizon.webp',
-  'images/trail.webp',
-  ...[
-    'earth',
-    'flow',
-    'math',
-    'circumplex',
-    'portfolio',
-    'agriculture',
-    'coursework',
-  ].map((key) => 'images/world-' + key + '.webp'),
   '404.html',
-  'manrope-license.txt',
-  'bodoni-license.txt',
+  'celestial-license.txt',
+  'images/aarynjeet-beyblade.webp',
   'robots.txt',
   'sitemap.xml',
   'CNAME',
   '.nojekyll',
-  'images/spiral.webp',
-  'images/stars.webp',
-  'images/moon.webp',
-  'images/ring.webp',
-
+  'resume.pdf',
   'orbit.svg',
 ]
-if (existsSync('public/images/social.jpg')) assets.push('images/social.jpg')
-if (publicResume) assets.push('resume.pdf')
 const entries = JSON.parse(
   readFileSync('content.md', 'utf8').split('~~~projects')[1].split('~~~')[0],
 )
@@ -56,29 +37,23 @@ for (const cert of profile.certifications)
   if (/^cert-[a-z0-9-]+\.webp$/.test(cert.image))
     assets.push('images/' + cert.image)
 
-if (portrait) assets.push('images/portrait.jpg')
-
-// Some hosts resolve directory indexes only with a trailing slash.
-const classicRoute: Connect.NextHandleFunction = (req, _res, next) => {
-  req.url = req.url?.replace(/^\/classic\/?(?=\?|$)/, '/classic/index.html')
-  next()
+const redirect: Connect.NextHandleFunction = (req, res, next) => {
+  if (!/^\/classic(?:\/index\.html|\/)?(?:\?|$)/.test(req.url || ''))
+    return next()
+  res.writeHead(301, { Location: '/' })
+  res.end()
 }
-
-function markup(classic: boolean) {
+function markup() {
   const { outputFiles } = buildSync({
     stdin: {
       contents: `import {renderToString} from 'react-dom/server'
     import App from './src/App'
     import { Sky } from './src/components/Sky'
-    module.exports.html=renderToString(${classic ? '<App classic />' : '<App Scene={Sky} />'})`,
+    module.exports.html=renderToString(<App Scene={Sky} />)`,
       resolveDir: process.cwd(),
       loader: 'tsx',
     },
     jsx: 'automatic',
-    define: {
-      __HAS_PORTRAIT__: String(portrait),
-      __PUBLIC_RESUME__: String(publicResume),
-    },
     bundle: true,
     packages: 'external',
     platform: 'node',
@@ -92,9 +67,7 @@ function markup(classic: boolean) {
   return mod.exports.html
 }
 export default defineConfig({
-  build: { rollupOptions: { input: ['index.html', 'classic/index.html'] } },
   publicDir: false,
-  define: { __HAS_PORTRAIT__: portrait, __PUBLIC_RESUME__: publicResume },
   server: {
     fs: {
       deny: [
@@ -112,10 +85,10 @@ export default defineConfig({
     {
       name: 'approved-public-assets',
       configurePreviewServer(server) {
-        server.middlewares.use(classicRoute)
+        server.middlewares.use(redirect)
       },
       configureServer(server) {
-        server.middlewares.use(classicRoute)
+        server.middlewares.use(redirect)
         server.middlewares.use((req, res, next) => {
           const path = req.url?.split('?')[0].slice(1) ?? ''
           if (!assets.includes(path)) return next()
@@ -135,6 +108,13 @@ export default defineConfig({
         })
       },
       generateBundle() {
+        // Static hosts resolve the old directory URL without server middleware.
+        this.emitFile({
+          type: 'asset',
+          fileName: 'classic/index.html',
+          source:
+            '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="/"><title>Portfolio</title><a href="/">Home</a></html>',
+        })
         for (const fileName of assets)
           this.emitFile({
             type: 'asset',
@@ -142,10 +122,8 @@ export default defineConfig({
             source: readFileSync('public/' + fileName),
           })
       },
-      transformIndexHtml(html, ctx) {
-        return html.replace('<!--portfolio-->', () =>
-          markup(ctx.path.includes('/classic')),
-        )
+      transformIndexHtml(html) {
+        return html.replace('<!--portfolio-->', markup)
       },
     },
   ],

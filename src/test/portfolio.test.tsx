@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { work } from '../data/work'
 import App from '../App'
@@ -13,7 +13,7 @@ describe('portfolio content and destinations', () => {
     const { container } = render(<App />)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-      'Aarynjeet',
+      'I build full-stack apps and investigate security alerts.',
     )
     const ids = [...container.querySelectorAll('[id]')].map(
       (element) => element.id,
@@ -38,7 +38,7 @@ describe('portfolio content and destinations', () => {
     }
   })
 
-  it('offers the public profiles and the resume request', () => {
+  it('offers the public profiles and the resume links', () => {
     render(<App />)
     expect(
       screen.getAllByRole('link', { name: 'GitHub' })[0].getAttribute('href'),
@@ -47,11 +47,28 @@ describe('portfolio content and destinations', () => {
       screen.getAllByRole('link', { name: 'LinkedIn' })[0].getAttribute('href'),
     ).toBe(links.linkedin)
     expect(
-      screen.getByText('Request my resume').getAttribute('href'),
-    ).toContain('mailto:')
-    expect(document.querySelector('a[href$="resume.pdf" i]')).toBeNull()
+      screen.getByRole('link', { name: 'View Resume' }).getAttribute('href'),
+    ).toBe('/resume.pdf')
+    expect(
+      screen
+        .getByRole('link', { name: 'Download Resume' })
+        .getAttribute('download'),
+    ).toBe('resume.pdf')
   })
 
+  it('groups the main sections and makes the resume available from Home', () => {
+    const { container } = render(<App />)
+    expect(
+      Array.from(container.querySelectorAll('main > section'), (el) => el.id),
+    ).toEqual(['top', 'projects', 'experience', 'about'])
+    expect(container.querySelectorAll('#experience section')).toHaveLength(5)
+    expect(container.querySelectorAll('.stack li')).toHaveLength(10)
+    expect(
+      container.querySelectorAll(
+        'header a[href="/resume.pdf"],#top a[href="/resume.pdf"]',
+      ),
+    ).toHaveLength(2)
+  })
   it('filters the work and keeps ongoing research unlinked', async () => {
     render(<App />)
     await userEvent.click(
@@ -65,25 +82,16 @@ describe('portfolio content and destinations', () => {
 })
 
 describe('keyboard and disclosures', () => {
-  it('closes mobile navigation after selecting a destination and on Escape', async () => {
+  it('uses a native portrait disclosure', async () => {
     const user = userEvent.setup()
     const { container } = render(<App />)
-    const toggle = container.querySelector('header summary')!
-    await user.click(toggle)
-    expect(String(toggle.parentElement!.hasAttribute('open'))).toBe('true')
-    await user.click(
-      within(screen.getByRole('navigation', { name: 'Sections' })).getByRole(
-        'link',
-        { name: 'Projects' },
-      ),
-    )
-    expect(String(toggle.parentElement!.hasAttribute('open'))).toBe('false')
-    await user.click(toggle)
-    await user.keyboard('{Escape}')
-    expect(String(toggle.parentElement!.hasAttribute('open'))).toBe('false')
-    expect(document.activeElement).toBe(toggle)
+    const details =
+      container.querySelector<HTMLDetailsElement>('.portrait details')!
+    expect(details.open).toBe(false)
+    await user.click(details.querySelector('summary')!)
+    expect(details.open).toBe(true)
+    expect(details.textContent).toContain('Beyblade anime art style')
   })
-
   it('makes skip-to-content the first keyboard focus target', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -134,7 +142,7 @@ describe('contact', () => {
 
 describe('shared data and optional sections', () => {
   it('reveals the roles behind a skill', async () => {
-    const { container } = render(<App classic />)
+    const { container } = render(<App />)
     await userEvent.click(
       screen.getByRole('button', { name: 'SIEM monitoring' }),
     )
@@ -142,12 +150,23 @@ describe('shared data and optional sections', () => {
       '#role-safeaeon',
     )
   })
-  it('keeps the classic renderer independent and hides missing certificates', () => {
-    const { container } = render(<App classic />)
-    expect(container.querySelector('canvas,.sky,#certifications')).toBeNull()
-    expect(
-      container.querySelectorAll('#experience details[open]'),
-    ).toHaveLength(4)
+  it('shows undated certificates', () => {
+    const { container } = render(<App />)
+    expect(container.querySelector('#certifications')?.textContent).toContain(
+      'CPR/AED Level C',
+    )
+    expect(container.querySelector('#certifications')?.textContent).not.toMatch(
+      /Issued|Expires|undefined/,
+    )
+  })
+  it('lists skills without creating unsupported connections', async () => {
+    const { container } = render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Haskell' }))
+    expect(container.querySelector('.evidence a')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'REST APIs' }))
+    expect(container.querySelector('.evidence a')?.getAttribute('href')).toBe(
+      '#project-volunteerflow',
+    )
   })
   it('keeps research in progress without a destination', () => {
     const research = work.find((p) => p.id === 'circumplex')
