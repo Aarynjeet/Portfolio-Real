@@ -2,11 +2,11 @@
   box-sizing: border-box;
 }
 :root {
-  --paper: #faf9f5;
-  --ink: #102237;
-  --text: #354657;
-  --teal: #05635e;
-  --rule: #c3cec9;
+  --paper: #02050d;
+  --ink: #eef1f7;
+  --text: #a3aec6;
+  --teal: #5c93ff;
+  --rule: #123075;
   --edge: max(6vw, (100vw - 1090px)/2);
   font:
     500 17px/1.65 'Manrope Variable',
@@ -26,10 +26,10 @@ dd {
   margin: 0;
 }
 ::selection {
-  background: #b0e7d9;
+  background: #123075;
 }
 :focus-visible {
-  outline: 3px solid #0059ad;
+  outline: 3px solid #5c93ff;
   outline-offset: 4px;
 }
 a,
@@ -67,7 +67,7 @@ button:hover,
   top: -90px;
   left: 1rem;
   z-index: 4;
-  background: white;
+  background: var(--paper);
   padding: 0 12px;
 }
 .skip:focus {
@@ -120,7 +120,7 @@ header > a:first-child {
 .round {
   width: 44px;
   justify-content: center;
-  border: 1px solid #849696;
+  border: 1px solid #2a59c0;
   border-radius: 50%;
 }
 summary {
@@ -139,7 +139,7 @@ header details nav {
   padding: 12px 24px;
   width: min(285px, 89vw);
   background: var(--paper);
-  border: 1px solid #849696;
+  border: 1px solid #2a59c0;
   max-height: 70dvh;
   overflow: auto;
 }
@@ -231,11 +231,11 @@ aside a:last-child,
 .primary {
   padding: 0.24rem 1rem;
   background: var(--teal);
-  color: white;
+  color: var(--paper);
   border-radius: 6px;
 }
 .primary:hover {
-  color: white;
+  color: var(--paper);
   background: var(--ink);
 }
 section:not(#top, #projects) {
@@ -430,7 +430,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #08182ebd;
+  background: #02050ded;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -643,4 +643,25 @@ h4 {
   #skills > h2 {
     grid-row: 1;
   }
+}
+#experience .beyond {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.beyond h3,
+#certifications div + div {
+  margin-top: 1.3rem;
+}
+#skills .evidence:not(:empty) {
+  max-height: 32svh;
+  overflow: auto;
+}
+#skills button {
+  scroll-margin-bottom: 33svh;
+}
+#skills dd .evidence:not(:empty) {
+  position: static;
+  max-height: none;
+  overflow: visible;
 }

@@ -1,5 +1,5 @@
-import { Launch } from './components/Launch'
-import { useEffect, useRef, useState } from 'react'
+import { Launch, Chart } from './components/Launch'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from './components/Icon'
 import { Contact } from './components/Contact'
 import { site, roles, contact as links, certifications } from './data/site'
@@ -39,26 +39,6 @@ function ImagePreview({ item }: { item: Work }) {
     />
   )
 }
-const processSteps: Record<string, string[]> = {
-  circumplex: [
-    'GoEmotions text',
-    'Three classifiers',
-    'Error analysis',
-    'Valence and arousal',
-  ],
-  agriculture: [
-    'Simulated sensor readings',
-    'Arduino control logic',
-    'Temperature and humidity adjustments',
-  ],
-  portfolio: [
-    'Markdown content',
-    'Typed data',
-    'Prerendered HTML',
-    'Optional interaction',
-  ],
-  coursework: ['Browser game', 'PHP leaderboard', 'SQL scores'],
-}
 function Details({ item }: { item: Work }) {
   return (
     <>
@@ -79,9 +59,9 @@ function Details({ item }: { item: Work }) {
         )}
       </div>
       <ImagePreview item={item} />
-      {!item.media && processSteps[item.id] && (
+      {!item.media && item.steps && (
         <ol className="process" aria-label="How the project works">
-          {processSteps[item.id].map((step) => (
+          {item.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
@@ -204,7 +184,8 @@ function Showcase({
             )}
             <div>
               <p className="status">
-                {p.status} · {p.filters.at(-1)}
+                {p.status}
+                {p.status !== p.filters.at(-1) && ' · ' + p.filters.at(-1)}
               </p>
               <h3>{p.title}</h3>
               {enhanced && (
@@ -258,7 +239,9 @@ function Showcase({
               <Icon name="close" size={24} />
             </button>
             <p className="status">
-              {selected.status} · {selected.filters.at(-1)}
+              {selected.status}
+              {selected.status !== selected.filters.at(-1) &&
+                ' · ' + selected.filters.at(-1)}
             </p>
             <h3 id="brief-title" tabIndex={-1}>
               {selected.title}
@@ -305,7 +288,10 @@ function Portrait() {
 export default function App({
   classic = false,
   Scene,
-}: { classic?: boolean; Scene?: ComponentType<{ active: boolean }> } = {}) {
+}: {
+  classic?: boolean
+  Scene?: ComponentType<{ active: boolean; returning?: boolean }>
+} = {}) {
   const [skill, setSkill] = useState('')
   const [enhanced, setEnhanced] = useState(false)
   const [paused, pause] = useState(false)
@@ -374,8 +360,9 @@ export default function App({
     }
   }, [])
   // Native fragment navigation can run before the static project details
-  // collapse into the interactive list. Align once the layout has settled.
-  useEffect(() => {
+  // collapse into the interactive list. Align before paint and again once
+  // the browser has finished resolving the initial fragment.
+  useLayoutEffect(() => {
     if (!enhanced || !sections.some((n) => hash(n) === location.hash)) return
     if (
       (
@@ -385,9 +372,24 @@ export default function App({
       )?.type === 'back_forward'
     )
       return
-    const target = document.getElementById(location.hash.slice(1))
-    const frame = requestAnimationFrame(() => target?.scrollIntoView?.())
-    return () => cancelAnimationFrame(frame)
+    const fragment = location.hash
+    const target = document.getElementById(fragment.slice(1))
+    const align = () => {
+      if (location.hash === fragment) target?.scrollIntoView?.()
+    }
+    align()
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(align)
+    })
+    const cancel = () => cancelAnimationFrame(frame)
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    inputs.forEach((event) =>
+      window.addEventListener(event, cancel, { passive: true }),
+    )
+    return () => {
+      cancel()
+      inputs.forEach((event) => window.removeEventListener(event, cancel))
+    }
   }, [enhanced])
 
   useEffect(() => {
@@ -395,10 +397,21 @@ export default function App({
       return
     let cancelled = false,
       dispose: (() => void) | undefined
-    import('./reveals').then(({ observeScenes }) => {
-      if (!cancelled) dispose = observeScenes()
-    })
+    const preload = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        preload.disconnect()
+        import('./reveals').then(({ observeScenes }) => {
+          if (!cancelled) dispose = observeScenes()
+        })
+      },
+      { rootMargin: '480px 0px' },
+    )
+    document
+      .querySelectorAll('main section:not(#top):not(#about)')
+      .forEach((section) => preload.observe(section))
     return () => {
+      preload.disconnect()
       cancelled = true
       dispose?.()
     }
@@ -523,6 +536,13 @@ export default function App({
               <p key={line}>{line}</p>
             ))}
             <p>{profile.outside}</p>
+            {!classic && (
+              <div className="interests">
+                {['controller', 'ball', 'kick', 'pc'].map((id) => (
+                  <Chart id={id} key={id} />
+                ))}
+              </div>
+            )}
           </div>
           {!classic && <Portrait />}
         </section>
@@ -571,8 +591,14 @@ export default function App({
           </details>
         </section>
         <Showcase enhanced={enhanced} classic={classic} skill={skill} />
-        <BackgroundInfo enhanced={enhanced} onSkill={setSkill} />
-        <Contact enhanced={enhanced} />
+        <BackgroundInfo
+          classic={classic}
+          enhanced={enhanced}
+          onSkill={setSkill}
+        />
+        <Contact enhanced={enhanced}>
+          {Scene && <Scene active={enhanced && !paused} returning />}
+        </Contact>
         <section id="resume">
           <h2>Resume</h2>
           {typeof __PUBLIC_RESUME__ !== 'undefined' && __PUBLIC_RESUME__ ? (

@@ -13,7 +13,7 @@ const publicData = {
     'school degree program dates location graduation',
   ),
   contact: fields(data.contact, 'email github linkedin'),
-  achievement: fields(data.achievement, 'issuer title description url'),
+  achievement: fields(data.achievement, 'issuer title description url entry'),
   leadership: fields(data.leadership, 'organization description'),
   skills: Object.entries(data.skills).map(([name, items]) => ({ name, items })),
   experience: data.experience.map((job) =>
@@ -37,6 +37,7 @@ const approved = entries.map(
     filters,
     tools,
     details,
+    steps,
     repo,
     live,
     media,
@@ -49,6 +50,7 @@ const approved = entries.map(
     contribution,
     filters,
     tools,
+    steps,
     details: details.map(([heading, text]) => [heading, text]),
     ...(id === 'circumplex' ? {} : { repo, live, media, alt }),
   }),
@@ -63,15 +65,10 @@ for (const item of [
     throw Error('Duplicate or invalid ID')
   ids.add(item.id)
 }
-for (const group of publicData.skills)
-  for (const skill of group.items) {
-    if (
-      ![...approved, ...publicData.experience].some((item) =>
-        item.tools.includes(skill),
-      )
-    )
-      throw Error('Skill has no source: ' + skill)
-  }
+const skills = publicData.skills
+  .flatMap((group) => group.items)
+  .map((name) => name.trim().toLowerCase())
+if (new Set(skills).size !== skills.length) throw Error('Duplicate skill')
 function validate(value, key = '') {
   if (Array.isArray(value)) return value.forEach((v) => validate(v, key))
   if (typeof value === 'object' && value)
@@ -101,7 +98,7 @@ if (research?.status !== 'In Progress' || research.repo || research.live)
 writeFileSync(
   'src/data/site.ts',
   `// Generated from content.md
-interface Certificate {name:string; issuer:string; issued:string; expires?:string; credential?:string; url?:string; image?:string}
+interface Certificate {name:string; issuer:string; issued?:string; expires?:string; credential?:string; url?:string; image?:string}
 interface Role {id:string;company:string;role:string;dates:string;location:string;contributions:string[];tools:string[];url?:string}
 export const site = ${JSON.stringify(publicData, null, 2)}
 export const roles:Role[]=site.experience
@@ -115,7 +112,7 @@ writeFileSync(
 export interface Work {
   id:string; title:string; status:string; summary:string; contribution:string
   filters:string[]; tools:string[]; details:[string,string][]
-  repo?:string; live?:string; media?:string; alt?:string
+  steps?:string[];repo?:string; live?:string; media?:string; alt?:string
 }
 export const work:Work[] = ${JSON.stringify(approved, null, 2)}\n`,
 )

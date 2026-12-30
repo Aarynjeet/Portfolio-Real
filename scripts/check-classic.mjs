@@ -47,7 +47,7 @@ try {
   await enter()
   await until('.primary')
   await enter()
-  await until('.filters>button:nth-child(3)')
+  await until('.filters>button:nth-child(4)')
   await enter()
   assert.equal(await p.locator('article').count(), 1)
   await until('.brief')
@@ -93,7 +93,8 @@ try {
     )
     if (id !== 'top') assert.equal(target, '/#' + id)
     await p.locator('.switch').click()
-    await p.waitForSelector('.sky')
+    await p.waitForSelector('.horse canvas')
+    if (id !== 'top') assert.equal(new URL(p.url()).hash, '#' + id)
     await p.waitForSelector('.filters')
     await p.evaluate(() => document.fonts.ready)
     await p.waitForTimeout(450)
@@ -119,7 +120,7 @@ try {
           const copy = section.cloneNode(true)
           copy
             .querySelectorAll(
-              '.eclipse, aside, .scroll, #top .actions a[aria-label]',
+              '.phases, .horse, .eclipse, aside, .scroll, #top .actions a[aria-label]',
             )
             .forEach((el) => el.remove())
           return copy.textContent.trim()
@@ -131,10 +132,20 @@ try {
   console.log('No-JS section text parity passed')
   const fallback = await browser.newPage()
   await fallback.addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = () => null
+    const context = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.startsWith('webgl') ? null : context.call(this, type, ...args)
+    }
   })
   await fallback.goto(base + '/#projects')
-  await fallback.waitForURL(base + '/classic#projects', { timeout: 5000 })
+  await fallback.waitForSelector('.filters')
+  assert.equal(fallback.url(), base + '/#projects')
+  assert(
+    await fallback
+      .locator('.horse canvas')
+      .first()
+      .evaluate((c) => c.width > 0 && !!c.getContext('2d')),
+  )
   console.log('WebGL fallback passed')
   assert.deepEqual(errors, [])
 } finally {

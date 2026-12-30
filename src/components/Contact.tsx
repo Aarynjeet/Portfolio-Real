@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { site,contact as links } from '../data/site'
+import { site, contact as links } from '../data/site'
 import { Icon } from './Icon'
 
-export function Contact({ enhanced = true }: { enhanced?: boolean }) {
+export function Contact({
+  enhanced = true,
+  children,
+}: {
+  enhanced?: boolean
+  children?: React.ReactNode
+}) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timeout = useRef<number | undefined>(undefined)
   const emailRef = useRef<HTMLAnchorElement>(null)
@@ -27,7 +33,7 @@ export function Contact({ enhanced = true }: { enhanced?: boolean }) {
   return (
     <section
       id="contact"
-      className="contact-section"
+      className="contact-section arrival"
       aria-labelledby="contact-title"
     >
       <div className="container contact-inner reveal">
@@ -84,6 +90,7 @@ export function Contact({ enhanced = true }: { enhanced?: boolean }) {
           </a>
         </div>
       </div>
+      {children}
     </section>
   )
 }

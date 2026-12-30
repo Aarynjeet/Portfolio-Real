@@ -8,17 +8,6 @@ import tailwindcss from '@tailwindcss/vite'
 const portrait = existsSync('public/images/portrait.jpg')
 const publicResume = false
 const assets = [
-  'images/horizon.webp',
-  'images/trail.webp',
-  ...[
-    'earth',
-    'flow',
-    'math',
-    'circumplex',
-    'portfolio',
-    'agriculture',
-    'coursework',
-  ].map((key) => 'images/world-' + key + '.webp'),
   '404.html',
   'manrope-license.txt',
   'bodoni-license.txt',
@@ -26,14 +15,9 @@ const assets = [
   'sitemap.xml',
   'CNAME',
   '.nojekyll',
-  'images/spiral.webp',
-  'images/stars.webp',
-  'images/moon.webp',
-  'images/ring.webp',
 
   'orbit.svg',
 ]
-if (existsSync('public/images/social.jpg')) assets.push('images/social.jpg')
 if (publicResume) assets.push('resume.pdf')
 const entries = JSON.parse(
   readFileSync('content.md', 'utf8').split('~~~projects')[1].split('~~~')[0],

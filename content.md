@@ -26,21 +26,31 @@
     "school": "McMaster University",
     "degree": "Honours Bachelor of Applied Science",
     "program": "Computer Science (Co-op)",
-    "dates": "2025–2029",
+    "dates": "Sep 2025 – Apr 2029",
     "location": "Hamilton, Ontario",
     "graduation": "Expected graduation: 2029"
   },
   "achievement": {
     "issuer": "National Space Society",
     "title": "Healthy Space Competition · Grand Prize, 2024",
-    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls.",
-    "url": "https://nss.org/healthy-space-competition-results-2024/"
+    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls. I won the Grand Prize with my team and presented our project to more than 200 scientists.",
+    "url": "https://nss.org/healthy-space-competition-results-2024/",
+    "entry": "Bridging Earth and the Cosmos with Sustainable Agriculture"
   },
   "leadership": {
     "organization": "Advancing Future Innovators",
     "description": "I co-founded the organization to teach programming to beginners. I designed Scratch and JavaScript workshops, coordinated volunteers and schedules, and reached out to participants."
   },
-  "certifications": [],
+  "certifications": [
+    {
+      "name": "Standard First Aid",
+      "issuer": "Canadian Red Cross"
+    },
+    {
+      "name": "CPR/AED Level C",
+      "issuer": "Canadian Red Cross"
+    }
+  ],
   "experience": [
     {
       "id": "safeaeon",
@@ -123,7 +133,9 @@
       "SQL",
       "HTML",
       "CSS",
-      "Scratch"
+      "Scratch",
+      "C",
+      "Haskell"
     ],
     "Frameworks and libraries": [
       "React",
@@ -131,12 +143,56 @@
       "Node.js",
       "Laravel",
       "Tailwind CSS",
-      "TanStack Query"
+      "TanStack Query",
+      "Axios",
+      "Zustand",
+      "Vite",
+      "Prisma",
+      "FastAPI",
+      "Hono"
     ],
-    "Data and infrastructure": [
+    "Tools and platforms": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "GitHub Pages",
+      "Cursor",
+      "Linux",
+      "Docker",
+      "Railway",
+      "Stripe",
+      "Jira",
+      "Cloudflare Workers",
+      "Vercel",
+      "Arduino",
+      "WebGL",
+      "Canvas"
+    ],
+    "Data": [
       "MySQL",
       "SQLite",
-      "GitHub Pages"
+      "PostgreSQL",
+      "pgvector",
+      "Supabase",
+      "Turso",
+      "MongoDB"
+    ],
+    "Concepts and AI": [
+      "PyTorch",
+      "NLP",
+      "Data pipelines",
+      "Vector embeddings",
+      "ML evaluation",
+      "TF-IDF",
+      "BiLSTM",
+      "RoBERTa",
+      "LoRA",
+      "LLM integration",
+      "Prompt engineering",
+      "REST APIs",
+      "CI/CD",
+      "Retrieval-augmented generation (RAG)",
+      "Gemini API"
     ],
     "Cybersecurity": [
       "SIEM monitoring",
@@ -147,27 +203,6 @@
       "Incident documentation",
       "Authentication",
       "Role-based access control"
-    ],
-    "AI and machine learning": [
-      "PyTorch",
-      "NLP",
-      "Data pipelines",
-      "Vector embeddings",
-      "ML evaluation",
-      "TF-IDF",
-      "BiLSTM",
-      "RoBERTa",
-      "LoRA"
-    ],
-    "Tools and graphics": [
-      "Git",
-      "GitHub",
-      "GitHub Actions",
-      "Axios",
-      "Vite",
-      "Arduino",
-      "WebGL",
-      "Canvas"
     ]
   },
   "beyond": [
@@ -230,7 +265,8 @@
       "Tailwind CSS",
       "Vite",
       "Authentication",
-      "Role-based access control"
+      "Role-based access control",
+      "REST APIs"
     ],
     "details": [
       [
@@ -288,13 +324,19 @@
         "Research question",
         "The analysis examines whether classification errors follow valence and arousal, two dimensions of emotion. Statistical evaluation is ongoing."
       ]
+    ],
+    "steps": [
+      "GoEmotions text",
+      "Three classifiers",
+      "Error analysis",
+      "Valence and arousal"
     ]
   },
   {
     "id": "agriculture",
     "title": "Closed-Loop Space Agriculture System",
     "status": "Design study",
-    "summary": "An aeroponic food system for a proposed settlement on Phobos.",
+    "summary": "An aeroponic food system with simulated environmental controls for a proposed settlement on Phobos.",
     "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
     "filters": [
       "Design study"
@@ -310,7 +352,12 @@
         "The team report describes simulated Arduino monitoring of temperature and humidity. The settlement plan anticipates 800 residents by year twenty. These are design targets and simulations."
       ]
     ],
-    "live": "https://nss.org/wp-content/uploads/Bridging-Earth-and-the-Cosmos-with-Sustainable-Agriculture.pdf"
+    "live": "https://nss.org/wp-content/uploads/Bridging-Earth-and-the-Cosmos-with-Sustainable-Agriculture.pdf",
+    "steps": [
+      "Simulated sensor readings",
+      "Arduino control logic",
+      "Temperature and humidity adjustments"
+    ]
   },
   {
     "id": "mathemagic",
@@ -345,7 +392,7 @@
     "title": "This portfolio",
     "status": "Built",
     "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
+    "contribution": "I built a 3D Pegasus with Canvas, animated constellations and made both views readable without JavaScript.",
     "filters": [
       "Software"
     ],
@@ -357,7 +404,8 @@
       "Python",
       "Git",
       "GitHub",
-      "Playwright"
+      "Playwright",
+      "Canvas"
     ],
     "repo": "https://github.com/Aarynjeet/Portfolio-Real",
     "details": [
@@ -367,8 +415,14 @@
       ],
       [
         "Motion and accessibility",
-        "Section positions control the camera path. The starfield uses fewer particles on phones and pauses when the tab is hidden. I tested direct links, keyboard focus, reduced motion and rendering failures in Chrome."
+        "Scrolling triggers a short Pegasus gallop. The artwork uses fewer particles on phones and pauses when the tab is hidden. You can pause motion or use the system’s reduced motion setting."
       ]
+    ],
+    "steps": [
+      "Markdown content",
+      "Typed data",
+      "Prerendered HTML",
+      "Optional interaction"
     ]
   },
   {
@@ -392,7 +446,12 @@
         "The repository groups separate exercises, from handling pointer events in a canvas to retrieving scores for a leaderboard."
       ]
     ],
-    "repo": "https://github.com/Aarynjeet/Portfolio"
+    "repo": "https://github.com/Aarynjeet/Portfolio",
+    "steps": [
+      "Browser game",
+      "PHP leaderboard",
+      "SQL scores"
+    ]
   }
 ]
 ~~~

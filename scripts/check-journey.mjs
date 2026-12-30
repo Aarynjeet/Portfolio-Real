@@ -1,0 +1,189 @@
+import assert from 'node:assert/strict'
+import { preview } from 'vite'
+import { chromium } from 'playwright'
+import { mkdirSync } from 'node:fs'
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 5186 } })
+const url = server.resolvedUrls.local[0]
+const browser = await chromium.launch({ channel: 'chrome' })
+const out = 'test-results/astra'
+mkdirSync(out, { recursive: true })
+try {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height },
+      isMobile: width < 500,
+      hasTouch: width < 500,
+    })
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.setDefaultTimeout(4000)
+    const capture = async (label) => {
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        label + ' overflow',
+      )
+      await page.screenshot({
+        path: out + '/' + width + '-' + label + '.jpg',
+        quality: 86,
+      })
+    }
+    await page.goto(url)
+    await page.waitForSelector('.motion')
+    await page.waitForTimeout(400)
+    const timing = await page.evaluate(() => [
+      performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+      [
+        ...performance.getEntriesByType('navigation'),
+        ...performance.getEntriesByType('resource'),
+      ].reduce((n, r) => n + r.transferSize, 0),
+    ])
+    console.log(width, 'FCP ms, bytes', timing)
+    assert(timing[1] < 3000000)
+    const cross = () =>
+      page.evaluate(() =>
+        scrollBy(
+          0,
+          document.querySelector('#about h2').getBoundingClientRect().top -
+            innerHeight * 0.72,
+        ),
+      )
+    const lane = page.locator('.crossing')
+    await capture('top')
+    await cross()
+    await lane.waitFor({ state: 'visible' })
+    const started = Date.now()
+    for (const t of [320, 1120, 1700, 2340]) {
+      await page.waitForTimeout(Math.max(0, started + t - Date.now()))
+      await capture('horse-' + t)
+    }
+    await lane.waitFor({ state: 'hidden' })
+    const jump = async (selector) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) => el.scrollIntoView())
+    await jump('#top')
+    await page.waitForTimeout(180)
+    await cross()
+    await lane.waitFor({ state: 'visible' })
+    const fps = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          let first = 0,
+            n = 0
+          function count(t) {
+            first ||= t
+            if (t - first >= 2200) resolve(Math.round((n * 1000) / (t - first)))
+            else {
+              n++
+              requestAnimationFrame(count)
+            }
+          }
+          requestAnimationFrame(count)
+        }),
+    )
+    console.log(width, 'headless crossing fps', fps)
+    await lane.waitFor({ state: 'hidden' })
+    const ids = await page
+      .locator('main section:not(#top)')
+      .evaluateAll((nodes) => nodes.map((n) => n.id))
+    for (const id of ids) {
+      await jump('#' + id)
+      await page.waitForTimeout(190)
+      await capture(id)
+      if (id === 'experience') {
+        await page.waitForTimeout(1850)
+        await capture('timeline')
+      }
+      if (id === 'projects') {
+        for (const key of await page
+          .locator('[data-project]')
+          .evaluateAll((nodes) => nodes.map((n) => n.dataset.project))) {
+          await jump('[data-project="' + key + '"]')
+          await page.waitForTimeout(620)
+          await capture(key)
+        }
+      }
+      if (id === 'skills') {
+        await page.getByRole('button', { name: 'React', exact: true }).click()
+        await page.waitForTimeout(480)
+        await capture('matched')
+        assert((await page.locator('.evidence a').count()) >= 2)
+      }
+    }
+    await page.waitForTimeout(2200)
+    await capture('return')
+    for (const id of ids.reverse()) {
+      await page.evaluate(
+        (id) =>
+          scrollBy(
+            0,
+            document.getElementById(id).getBoundingClientRect().top -
+              innerHeight * 0.43,
+          ),
+        id,
+      )
+      await page.waitForTimeout(510)
+      await capture(id + '-transition')
+    }
+    await jump('#top')
+    await page.waitForFunction(() => scrollY < 2)
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    )
+    await cross()
+    await lane.waitFor({ state: 'visible' })
+    await jump('#experience')
+    await lane.waitFor({ state: 'hidden' })
+    await page.locator('header summary').click()
+    await page.locator('header nav a[href="#about"]').click()
+    await page.waitForTimeout(140)
+    assert.equal(
+      await page
+        .locator('#about h2')
+        .evaluate((e) => getComputedStyle(e).opacity),
+      '1',
+    )
+    await jump('#top')
+    await page.locator('.motion').click()
+    await page.waitForTimeout(100)
+    const still = async () =>
+      page
+        .locator('#top canvas')
+        .first()
+        .evaluate((c) => c.toDataURL())
+    const paused = await still()
+    await page.waitForTimeout(250)
+    assert(paused === (await still()))
+    await cross()
+    await page.waitForTimeout(200)
+    assert(await lane.isHidden())
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.evaluate(() => sessionStorage.clear())
+    await page.goto(url + '?reduced')
+    await page.waitForSelector('.filters')
+    await cross()
+    await page.waitForTimeout(300)
+    assert(await lane.isHidden())
+    await capture('reduced')
+    await page.goto(url + 'classic')
+    await page.waitForSelector('.filters')
+    await capture('classic')
+    assert.deepEqual(errors, [])
+    console.log(width, 'motion, reverse, navigation and layout checks passed')
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  server.httpServer.close()
+}

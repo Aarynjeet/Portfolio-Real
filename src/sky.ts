@@ -111,7 +111,6 @@ function horse(t: number, brake: number) {
   leg(-66, 4, 19, 0, true)
   leg(56, -6, -18, 3.3, false)
   leg(56, -6, 18, 2.7, false)
-
   ;[-1, 1].forEach((side) => {
     const w = (x: number, s: number) => {
       const phi = 0.55 + 0.6 * Math.sin(t - s * 0.008)
@@ -223,7 +222,7 @@ export function pegasus(
         g.fillStyle = shades[Math.min(4, Math.floor(lit * 5))]
         g.fill()
         g.globalAlpha =
-          (f.wing ? 0.9 : 0.45) * Math.min(1, (assembly - 0.45) * 4) * fade
+          (f.wing ? 0.9 : 0.45) * Math.min(1, (assembly - 0.45) * 3) * fade
         g.strokeStyle = '#5C93FF'
         g.lineWidth = f.wing ? 1.2 : 0.8
         g.stroke()
@@ -233,7 +232,12 @@ export function pegasus(
     p[0] += scale * spread * (random(i) - 0.5) * 680
     p[1] += scale * spread * (random(i + 200) - 0.5) * 320
     g.globalAlpha = (0.76 + 0.24 * Math.sin(time * 3 + i)) * fade
-    if (i && assembly > 0.26 && assembly < 0.95) {
+    if (
+      i &&
+      assembly > 0.26 &&
+      assembly < 0.7 &&
+      Math.hypot(...joints[i].map((v, k) => v - joints[i - 1][k])) < 100
+    ) {
       const prev = project(joints[i - 1])
       g.strokeStyle = '#5C93FF'
       g.beginPath()

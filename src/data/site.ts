@@ -1,5 +1,5 @@
 // Generated from content.md
-interface Certificate {name:string; issuer:string; issued:string; expires?:string; credential?:string; url?:string; image?:string}
+interface Certificate {name:string; issuer:string; issued?:string; expires?:string; credential?:string; url?:string; image?:string}
 interface Role {id:string;company:string;role:string;dates:string;location:string;contributions:string[];tools:string[];url?:string}
 export const site = {
   "profile": {
@@ -19,7 +19,7 @@ export const site = {
     "school": "McMaster University",
     "degree": "Honours Bachelor of Applied Science",
     "program": "Computer Science (Co-op)",
-    "dates": "2025–2029",
+    "dates": "Sep 2025 – Apr 2029",
     "location": "Hamilton, Ontario",
     "graduation": "Expected graduation: 2029"
   },
@@ -31,8 +31,9 @@ export const site = {
   "achievement": {
     "issuer": "National Space Society",
     "title": "Healthy Space Competition · Grand Prize, 2024",
-    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls.",
-    "url": "https://nss.org/healthy-space-competition-results-2024/"
+    "description": "Our team proposed an aeroponic food system for a settlement on Phobos. I contributed to the agricultural design, including simulated environmental controls. I won the Grand Prize with my team and presented our project to more than 200 scientists.",
+    "url": "https://nss.org/healthy-space-competition-results-2024/",
+    "entry": "Bridging Earth and the Cosmos with Sustainable Agriculture"
   },
   "leadership": {
     "organization": "Advancing Future Innovators",
@@ -49,7 +50,9 @@ export const site = {
         "SQL",
         "HTML",
         "CSS",
-        "Scratch"
+        "Scratch",
+        "C",
+        "Haskell"
       ]
     },
     {
@@ -60,15 +63,65 @@ export const site = {
         "Node.js",
         "Laravel",
         "Tailwind CSS",
-        "TanStack Query"
+        "TanStack Query",
+        "Axios",
+        "Zustand",
+        "Vite",
+        "Prisma",
+        "FastAPI",
+        "Hono"
       ]
     },
     {
-      "name": "Data and infrastructure",
+      "name": "Tools and platforms",
+      "items": [
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Cursor",
+        "Linux",
+        "Docker",
+        "Railway",
+        "Stripe",
+        "Jira",
+        "Cloudflare Workers",
+        "Vercel",
+        "Arduino",
+        "WebGL",
+        "Canvas"
+      ]
+    },
+    {
+      "name": "Data",
       "items": [
         "MySQL",
         "SQLite",
-        "GitHub Pages"
+        "PostgreSQL",
+        "pgvector",
+        "Supabase",
+        "Turso",
+        "MongoDB"
+      ]
+    },
+    {
+      "name": "Concepts and AI",
+      "items": [
+        "PyTorch",
+        "NLP",
+        "Data pipelines",
+        "Vector embeddings",
+        "ML evaluation",
+        "TF-IDF",
+        "BiLSTM",
+        "RoBERTa",
+        "LoRA",
+        "LLM integration",
+        "Prompt engineering",
+        "REST APIs",
+        "CI/CD",
+        "Retrieval-augmented generation (RAG)",
+        "Gemini API"
       ]
     },
     {
@@ -82,33 +135,6 @@ export const site = {
         "Incident documentation",
         "Authentication",
         "Role-based access control"
-      ]
-    },
-    {
-      "name": "AI and machine learning",
-      "items": [
-        "PyTorch",
-        "NLP",
-        "Data pipelines",
-        "Vector embeddings",
-        "ML evaluation",
-        "TF-IDF",
-        "BiLSTM",
-        "RoBERTa",
-        "LoRA"
-      ]
-    },
-    {
-      "name": "Tools and graphics",
-      "items": [
-        "Git",
-        "GitHub",
-        "GitHub Actions",
-        "Axios",
-        "Vite",
-        "Arduino",
-        "WebGL",
-        "Canvas"
       ]
     }
   ],
@@ -217,7 +243,16 @@ export const site = {
       ]
     }
   ],
-  "certifications": []
+  "certifications": [
+    {
+      "name": "Standard First Aid",
+      "issuer": "Canadian Red Cross"
+    },
+    {
+      "name": "CPR/AED Level C",
+      "issuer": "Canadian Red Cross"
+    }
+  ]
 }
 export const roles:Role[]=site.experience
 export const certifications:Certificate[]=site.certifications

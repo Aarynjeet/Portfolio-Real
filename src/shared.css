@@ -93,3 +93,7 @@ header nav a {
     column-gap: 0;
   }
 }
+/* Avoid browser scroll anchoring to a disappearing static briefing during hydration. */
+:root:not(:has(#projects .filters)) {
+  overflow-anchor: none;
+}

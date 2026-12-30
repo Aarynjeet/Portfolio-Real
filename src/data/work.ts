@@ -2,7 +2,7 @@
 export interface Work {
   id:string; title:string; status:string; summary:string; contribution:string
   filters:string[]; tools:string[]; details:[string,string][]
-  repo?:string; live?:string; media?:string; alt?:string
+  steps?:string[];repo?:string; live?:string; media?:string; alt?:string
 }
 export const work:Work[] = [
   {
@@ -26,7 +26,8 @@ export const work:Work[] = [
       "Tailwind CSS",
       "Vite",
       "Authentication",
-      "Role-based access control"
+      "Role-based access control",
+      "REST APIs"
     ],
     "details": [
       [
@@ -75,6 +76,12 @@ export const work:Work[] = [
       "GitHub Actions",
       "Logistic regression"
     ],
+    "steps": [
+      "GoEmotions text",
+      "Three classifiers",
+      "Error analysis",
+      "Valence and arousal"
+    ],
     "details": [
       [
         "Approach",
@@ -90,7 +97,7 @@ export const work:Work[] = [
     "id": "agriculture",
     "title": "Closed-Loop Space Agriculture System",
     "status": "Design study",
-    "summary": "An aeroponic food system for a proposed settlement on Phobos.",
+    "summary": "An aeroponic food system with simulated environmental controls for a proposed settlement on Phobos.",
     "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
     "filters": [
       "Design study"
@@ -99,6 +106,11 @@ export const work:Work[] = [
       "Arduino",
       "Aeroponics",
       "Systems engineering"
+    ],
+    "steps": [
+      "Simulated sensor readings",
+      "Arduino control logic",
+      "Temperature and humidity adjustments"
     ],
     "details": [
       [
@@ -141,7 +153,7 @@ export const work:Work[] = [
     "title": "This portfolio",
     "status": "Built",
     "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
+    "contribution": "I built a 3D Pegasus with Canvas, animated constellations and made both views readable without JavaScript.",
     "filters": [
       "Software"
     ],
@@ -153,7 +165,14 @@ export const work:Work[] = [
       "Python",
       "Git",
       "GitHub",
-      "Playwright"
+      "Playwright",
+      "Canvas"
+    ],
+    "steps": [
+      "Markdown content",
+      "Typed data",
+      "Prerendered HTML",
+      "Optional interaction"
     ],
     "details": [
       [
@@ -162,7 +181,7 @@ export const work:Work[] = [
       ],
       [
         "Motion and accessibility",
-        "Section positions control the camera path. The starfield uses fewer particles on phones and pauses when the tab is hidden. I tested direct links, keyboard focus, reduced motion and rendering failures in Chrome."
+        "Scrolling triggers a short Pegasus gallop. The artwork uses fewer particles on phones and pauses when the tab is hidden. You can pause motion or use the system’s reduced motion setting."
       ]
     ],
     "repo": "https://github.com/Aarynjeet/Portfolio-Real"
@@ -181,6 +200,11 @@ export const work:Work[] = [
       "Canvas",
       "PHP",
       "SQL"
+    ],
+    "steps": [
+      "Browser game",
+      "PHP leaderboard",
+      "SQL scores"
     ],
     "details": [
       [

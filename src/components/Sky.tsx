@@ -32,7 +32,7 @@ function letters(title: HTMLElement) {
   ctx.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily
   ctx.letterSpacing = css.letterSpacing
   ctx.textBaseline = 'middle'
-  ctx.fillText(title.textContent!, 0, mask.height * 0.52)
+  ctx.fillText(title.textContent!, 0, (mask.height - 14) * 0.53)
   const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data
   const points: number[][] = []
   const step = innerWidth < 700 ? 2 : 3
@@ -56,6 +56,7 @@ export function Sky({
   useEffect(() => {
     const canvas = hero.current!,
       lane = path.current
+    if (!canvas.getContext('2d')) return
     const title = document.querySelector<HTMLElement>('#about h2')!
     let frame = 0,
       start = 0,
@@ -76,10 +77,11 @@ export function Sky({
       const { g, w, h } = view
       const end = title.getBoundingClientRect(),
         base = lane.getBoundingClientRect()
-      const size = Math.min(w / 610, (h - end.height) / 415)
-      const y = (h - end.height) * 0.56
+      const size = Math.min(w / 710, (h - end.height) / 415)
+      const y = (h - end.height) * (0.49 + 0.1 * ease((t - 1.1) / 0.72))
+      stars(g, w, h - end.height - 12, t * 0.6)
       const stop = end.left - base.left + size * 144
-      const x = stop + (w - size * 175 - stop) * (1 - ease((t - 0.42) / 1.46))
+      const x = stop + (w - size * 115 - stop) * (1 - ease((t - 0.42) / 1.46))
       const skid = ease((t - 1.51) / 0.36)
       g.save()
       g.translate(x, y)
@@ -118,9 +120,9 @@ export function Sky({
     function draw(now: number) {
       frame = 0
       if (document.hidden) return
-      elapsed += last ? Math.min(55, now - last) / 1000 : 0
+      if (visible) elapsed += last ? Math.min(55, now - last) / 1000 : 0
       last = now
-      if (visible) {
+      if (visible && !start) {
         const view = surface(canvas)
         if (view) {
           const { g, w, h } = view
@@ -133,12 +135,16 @@ export function Sky({
           )
           pegasus(
             g,
-            returning && fly === 1 ? 0.28 : time,
+            returning && active ? Math.min(1.55, time) : time,
             Math.min(w / 420, h / 430),
             -0.45 +
               yaw.current +
               (active && !returning ? Math.sin(time * 0.35) * 0.3 : 0),
-            returning ? 1 - 0.38 * ease((elapsed - 1.55) / 0.5) : 1,
+            returning
+              ? active
+                ? 1 - 0.32 * ease((elapsed - 1.55) / 0.5)
+                : 0.68
+              : 1,
             0,
             1,
             returning,
@@ -159,13 +165,19 @@ export function Sky({
     function position() {
       const box = canvas.getBoundingClientRect()
       visible = box.bottom > 0 && box.top < innerHeight
+      if (returning && box.top >= innerHeight) elapsed = 0
       if (lane) {
         const top = title.getBoundingClientRect().top
         if (top > innerHeight) {
           armed = true
           finish()
         }
-        if (top < Math.max(155, innerHeight * 0.37) || (location.hash==="#about" && title.parentElement!.parentElement!.getBoundingClientRect().top<=110)) {
+        if (
+          top < Math.max(155, innerHeight * 0.37) ||
+          (location.hash === '#about' &&
+            title.parentElement!.parentElement!.getBoundingClientRect().top <=
+              110)
+        ) {
           armed = false
           finish()
         }
@@ -185,7 +197,7 @@ export function Sky({
       schedule()
     }
     function reset() {
-      finish()
+      if (lane) finish()
       position()
     }
     let drag: number | undefined

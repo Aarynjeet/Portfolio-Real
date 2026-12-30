@@ -142,12 +142,30 @@ describe('shared data and optional sections', () => {
       '#role-safeaeon',
     )
   })
-  it('keeps the classic renderer independent and hides missing certificates', () => {
+  it('keeps the classic renderer independent and shows undated certificates', () => {
     const { container } = render(<App classic />)
-    expect(container.querySelector('canvas,.sky,#certifications')).toBeNull()
+    expect(container.querySelector('canvas,.sky')).toBeNull()
+    expect(container.querySelector('#certifications')?.textContent).toContain(
+      'CPR/AED Level C',
+    )
+    expect(container.querySelector('#certifications')?.textContent).not.toMatch(
+      /Issued|Expires|undefined/,
+    )
+    expect(container.querySelector<HTMLDetailsElement>('.beyond')?.open).toBe(
+      false,
+    )
     expect(
       container.querySelectorAll('#experience details[open]'),
     ).toHaveLength(4)
+  })
+  it('lists skills without creating unsupported connections', async () => {
+    const { container } = render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Haskell' }))
+    expect(container.querySelector('.evidence a')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'REST APIs' }))
+    expect(container.querySelector('.evidence a')?.getAttribute('href')).toBe(
+      '#project-volunteerflow',
+    )
   })
   it('keeps research in progress without a destination', () => {
     const research = work.find((p) => p.id === 'circumplex')
