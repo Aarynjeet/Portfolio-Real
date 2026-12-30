@@ -14,21 +14,29 @@ export function Moons() {
     <ol className="phases" aria-label="Degree timeline">
       {Array.from({ length: count }, (_, i) => {
         const y = first.getFullYear() + i
-        const phase = i / (count - 1)
+        const phase = (i + 1) / count
+        const lit =
+          'M40 5A35 35 0 0 1 40 75A' +
+          Math.abs(35 - 70 * phase) +
+          ' 35 0 0 ' +
+          (phase > 0.5 ? 1 : 0) +
+          ' 40 5Z'
         return (
           <li key={y} aria-current={y === year ? 'date' : undefined}>
             <svg viewBox="0 0 80 80" aria-hidden="true">
-              <circle cx="40" cy="40" r="35" fill="#081638" stroke="#5C93FF" />
-              <path
-                fill={year >= y ? '#EEF1F7' : '#1B4299'}
-                d={
-                  'M40 5A35 35 0 0 1 40 75A' +
-                  Math.abs(35 - 70 * phase) +
-                  ' 35 0 0 ' +
-                  (phase > 0.5 ? 1 : 0) +
-                  ' 40 5Z'
-                }
-              />
+              <circle cx="40" cy="40" r="35" fill="#161C26" stroke="#687286" />
+              <path fill="#EEF1F7" d={lit} />
+              <clipPath id={'lit-' + y}>
+                <path d={lit} />
+              </clipPath>
+              <g clipPath={'url(#lit-' + y + ')'} fill="#B1B8C1">
+                <circle cx="59" cy="30" r="6" />
+                <circle cx="66" cy="45" r="3" />
+                <circle cx="47" cy="57" r="5" />
+                <circle cx="36" cy="17" r="3" />
+                <circle cx="22" cy="42" r="7" />
+                <circle cx="31" cy="54" r="2.5" />
+              </g>
               {y === year && (
                 <circle
                   cx="40"

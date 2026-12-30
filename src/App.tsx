@@ -3,25 +3,13 @@ import { Launch, Chart } from './components/Launch'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from './components/Icon'
 import { Contact } from './components/Contact'
-import { site, roles, contact as links, certifications } from './data/site'
+import { site, roles, contact as links } from './data/site'
 import { work, type Work } from './data/work'
 const { profile } = site
 import type { ComponentType } from 'react'
 import { BackgroundInfo } from './components/BackgroundInfo'
 
-const sections = [
-  'Home',
-  'About',
-  'Experience',
-  'Projects',
-  'Skills',
-  'Education',
-  'Achievements',
-  'Leadership',
-  ...(certifications.length ? ['Certifications'] : []),
-  'Contact',
-  'Resume',
-]
+const sections = ['Home', 'Projects', 'Experience', 'About']
 const hash = (label: string) =>
   label === 'Home' ? '#top' : '#' + label.toLowerCase()
 const categories = ['All', ...new Set(work.flatMap((p) => p.filters))]
@@ -78,17 +66,9 @@ function Details({ item }: { item: Work }) {
     </>
   )
 }
-function Showcase({
-  enhanced,
-  classic,
-  skill,
-}: {
-  skill: string
-  enhanced: boolean
-  classic: boolean
-}) {
+function Showcase({ enhanced, skill }: { skill: string; enhanced: boolean }) {
   const [filter, setFilter] = useState('All')
-  const [list, setList] = useState(classic)
+  const [list, setList] = useState(false)
   const [selected, select] = useState<Work>()
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -133,10 +113,7 @@ function Showcase({
   }
   return (
     <section id="projects" tabIndex={-1}>
-      {!classic && <Launch projects />}
-      <h2>
-        Selected <em>projects</em>
-      </h2>
+      <h2>Projects</h2>
       {enhanced && (
         <div className="filters" role="group" aria-label="Project filters">
           {categories.map((c) => (
@@ -165,7 +142,7 @@ function Showcase({
             data-project={p.id}
             data-match={p.tools.includes(skill) || undefined}
           >
-            {!classic && !list && (
+            {!list && (
               <div className="launch">
                 <Space object={p.id} />
               </div>
@@ -277,55 +254,31 @@ function ResumeLinks() {
   )
 }
 
-function Portrait() {
-  const [failed, fail] = useState(false)
+function ResumeButton() {
   return (
-    <span className="eclipse">
-      {typeof __HAS_PORTRAIT__ !== 'undefined' &&
-      __HAS_PORTRAIT__ &&
-      !failed ? (
-        <img
-          src="/images/portrait.jpg"
-          alt="Aarynjeet Gill"
-          onError={() => fail(true)}
-        />
-      ) : (
-        <svg viewBox="0 0 200 220" aria-hidden="true">
-          <path
-            fill="#081638"
-            stroke="#5C93FF"
-            d="M100 4 190 55V165L100 216 10 165V55Z"
-          />
-          <path
-            fill="#1B4299"
-            d="M37 179 46 151 77 132 78 114 67 92 66 65 80 45 107 38 130 54 135 78 129 102 120 116 122 132 155 151 163 179 100 215Z"
-          />
-          <path
-            fill="#123075"
-            d="M100 215 101 40 80 45 66 65 67 92 78 114 77 132 46 151 37 179Z"
-          />
-        </svg>
-      )}
-    </span>
+    <a
+      className="primary"
+      href="/resume.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Resume <Icon name="external" size={16} />
+    </a>
   )
 }
 export default function App({
-  classic = false,
   Scene,
 }: {
-  classic?: boolean
   Scene?: ComponentType<{ active: boolean; returning?: boolean }>
 } = {}) {
   const [skill, setSkill] = useState('')
   const [enhanced, setEnhanced] = useState(false)
   const [paused, pause] = useState(false)
   const [current, mark] = useState('Home')
-  const menu = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     setEnhanced(true)
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     const reset = () => {
-      if (classic) return
       try {
         pause(media.matches || sessionStorage.getItem('motion') === 'off')
       } catch {
@@ -334,53 +287,29 @@ export default function App({
     }
     reset()
     const update = () => {
-      const anchor = sections.find((n) => hash(n) === location.hash)
-      const atEnd =
-        scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-      const target =
-        anchor && document.querySelector(hash(anchor))?.getBoundingClientRect()
-      const aligned =
-        target &&
-        target.top >= 0 &&
-        (atEnd || target.top <= (classic ? 100 : 125))
+      const edge =
+        (document.querySelector('header')?.getBoundingClientRect().bottom ||
+          0) + 35
       mark(
-        scrollY < 2
-          ? 'Home'
-          : aligned
-            ? anchor!
-            : atEnd
-              ? 'Resume'
-              : sections
-                  .filter(
-                    (n) =>
-                      (document.querySelector(hash(n))?.getBoundingClientRect()
-                        .top ?? Infinity) <= Math.min(innerHeight * 0.32, 185),
-                  )
-                  .at(-1) || 'Home',
+        sections
+          .filter(
+            (n) =>
+              (document.querySelector(hash(n))?.getBoundingClientRect().top ??
+                Infinity) <= edge,
+          )
+          .at(-1) || 'Home',
       )
     }
     update()
     addEventListener('hashchange', update)
-    function dismiss(e: Event) {
-      if (!menu.current?.open) return
-      if (e instanceof KeyboardEvent) {
-        if (e.key !== 'Escape') return
-        menu.current.querySelector('summary')?.focus()
-      } else if (menu.current.contains(e.target as Node)) return
-      menu.current.open = false
-    }
     media.addEventListener('change', reset)
     addEventListener('scroll', update)
     addEventListener('resize', update)
-    addEventListener('keydown', dismiss)
-    addEventListener('pointerdown', dismiss)
     return () => {
       media.removeEventListener('change', reset)
       removeEventListener('hashchange', update)
       removeEventListener('scroll', update)
       removeEventListener('resize', update)
-      removeEventListener('keydown', dismiss)
-      removeEventListener('pointerdown', dismiss)
     }
   }, [])
   // Native fragment navigation can run before the static project details
@@ -417,8 +346,7 @@ export default function App({
   }, [enhanced])
 
   useEffect(() => {
-    if (classic || paused || !enhanced || !('IntersectionObserver' in window))
-      return
+    if (paused || !enhanced || !('IntersectionObserver' in window)) return
     let cancelled = false,
       dispose: (() => void) | undefined
     const preload = new IntersectionObserver(
@@ -432,23 +360,20 @@ export default function App({
       { rootMargin: '480px 0px' },
     )
     document
-      .querySelectorAll('main section:not(#top):not(#about)')
+      .querySelectorAll('main section:not(#top)')
       .forEach((section) => preload.observe(section))
     return () => {
       preload.disconnect()
       cancelled = true
       dispose?.()
     }
-  }, [classic, paused, enhanced])
-  const nav = sections.map((n) => (
+  }, [paused, enhanced])
+  const nav = sections.slice(1).map((n) => (
     <a
       key={n}
       href={hash(n)}
       aria-label={n}
       aria-current={n === current ? 'location' : undefined}
-      onClick={() => {
-        menu.current!.open = false
-      }}
     >
       <span>{n}</span>
     </a>
@@ -460,30 +385,27 @@ export default function App({
       </a>
 
       <header>
-        <a href="#top" aria-label="Aarynjeet Gill home">
-          <span className="eclipse">AG</span>
-        </a>
-        {classic && (
-          <nav className="quick" aria-label="Quick links">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-          </nav>
-        )}
-        {!classic && <span className="location">{current}</span>}
-        <a href="#contact">Contact</a>
-        <a href="#resume">Resume</a>
         <a
-          className="switch"
-          aria-label={classic ? 'Immersive View' : 'Classic View'}
-          href={
-            (classic ? '/' : '/classic') +
-            (current === 'Home' ? '' : hash(current))
-          }
+          className="brand"
+          href="#top"
+          aria-current={current === 'Home' ? 'location' : undefined}
         >
-          {classic ? 'Immersive' : 'Classic'}
-          <span> View</span>
+          {profile.name} {profile.surname}
         </a>
-        {!classic && enhanced && (
+        <nav aria-label="Sections">{nav}</nav>
+        <div className="social">
+          <a href={links.github} aria-label="GitHub">
+            <Icon name="github" size={21} />
+          </a>
+          <a href={links.linkedin} aria-label="LinkedIn">
+            <Icon name="linkedin" size={21} />
+          </a>
+          <a href={links.email} aria-label="Email">
+            <Icon name="email" size={21} />
+          </a>
+        </div>
+        <ResumeButton />
+        {enhanced && (
           <button
             className="motion"
             aria-label={paused ? 'Resume motion' : 'Pause motion'}
@@ -500,82 +422,46 @@ export default function App({
             <Icon name={paused ? 'play' : 'pause'} />
           </button>
         )}
-        <details ref={menu}>
-          <summary aria-label="Menu" className="round">
-            <Icon name="menu" size={24} />
-          </summary>
-          <nav aria-label="Sections">{nav}</nav>
-        </details>
       </header>
-
       <main
-        data-moving={(enhanced && !classic && !paused) || undefined}
+        data-moving={(enhanced && !paused) || undefined}
         id="main-content"
         tabIndex={-1}
       >
         <section id="top">
-          <div>
-            <h1>
-              {profile.name} <em>{profile.surname}</em>
-            </h1>
-            <p className="discipline">
-              {profile.discipline} <span>|</span> {site.education.school}
-            </p>
+          <div className="intro">
+            <h1>{profile.headline}</h1>
             <p>{profile.intro}</p>
+            <ul>
+              {profile.highlights.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p className="availability">{profile.opportunity}</p>
             <div className="actions">
-              <a className="primary" href="#projects">
-                View Projects <Icon name="arrow" size={22} />
-              </a>
-              <a href={links.github} aria-label="GitHub">
-                <Icon name="github" size={24} />
-                {classic && 'GitHub'}
-              </a>
-              <a href={links.linkedin} aria-label="LinkedIn">
-                <Icon name="linkedin" size={24} />
-                {classic && 'LinkedIn'}
+              <ResumeButton />
+              <a href={links.email}>
+                <Icon name="email" />
+                Email me
               </a>
             </div>
           </div>
           {Scene && <Scene active={enhanced && !paused} />}
-          {classic ? (
-            <aside>
-              <a href={links.email}>{links.email.slice(7)}</a>
-              <ResumeLinks />
-            </aside>
-          ) : (
-            <a href="#about" className="scroll">
-              <Icon name="arrow" />
-              Scroll to explore
-            </a>
-          )}
-        </section>
-        <section id="about">
-          <div>
-            <h2>
-              About <em>me</em>
-            </h2>
-            {profile.about.map((line) => (
-              <p key={line}>{line}</p>
+          <ul className="stack" aria-label="Tech stack">
+            {profile.stack.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-            <p>{profile.outside}</p>
-            {!classic && (
-              <div className="interests">
-                {['controller', 'ball', 'kick', 'pc'].map((id) => (
-                  <Chart id={id} key={id} />
-                ))}
-              </div>
-            )}
-          </div>
-          {!classic && <Portrait />}
+          </ul>
         </section>
+        <Showcase enhanced={enhanced} skill={skill} />
         <section id="experience">
           <h2>Experience</h2>
-          {!classic && <Launch />}
+          <Launch />
           <div className="timeline">
             {roles.map((job) => (
               <details
                 id={'role-' + job.id}
-                open={classic || job.tools.includes(skill)}
+                open={job.tools.includes(skill)}
                 data-match={job.tools.includes(skill) || undefined}
                 key={job.company}
               >
@@ -597,36 +483,47 @@ export default function App({
               </details>
             ))}
           </div>
-          <details className="beyond">
-            <summary>Beyond tech</summary>
-            {site.beyond.map((job) => (
-              <div key={job.id}>
-                <h3>{job.company}</h3>
-                <p>
-                  {job.role} · {job.location} · {job.dates}
-                </p>
-                {job.contributions.map((line) => (
-                  <p key={line}>{line}</p>
+
+          <BackgroundInfo enhanced={enhanced} onSkill={setSkill} />
+        </section>
+        <section id="about">
+          <div className="bio">
+            <div>
+              <h2>About</h2>
+              {profile.about.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <div className="interests">
+                {['controller', 'ball', 'kick', 'pc'].map((id) => (
+                  <Chart id={id} key={id} />
                 ))}
               </div>
-            ))}
-          </details>
-        </section>
-        <Showcase enhanced={enhanced} classic={classic} skill={skill} />
-        <BackgroundInfo
-          classic={classic}
-          enhanced={enhanced}
-          onSkill={setSkill}
-        />
-        <Contact enhanced={enhanced}>
-          {Scene && <Scene active={enhanced && !paused} returning />}
-        </Contact>
-        <section id="resume">
-          <h2>Resume</h2>
-          <ResumeLinks />
-          <a href="#top">
-            Back to top <Icon name="up" />
-          </a>
+            </div>
+            <figure className="portrait">
+              <img
+                src="/images/aarynjeet-beyblade.webp"
+                loading="lazy"
+                width="880"
+                height="880"
+                alt={profile.portraitAlt}
+              />
+              <figcaption>
+                <details>
+                  <summary>{profile.portraitLabel}</summary>
+                  <p>{profile.portraitNote}</p>
+                </details>
+              </figcaption>
+            </figure>
+          </div>
+          <Contact enhanced={enhanced}>
+            {Scene && <Scene active={enhanced && !paused} returning />}
+          </Contact>
+          <footer id="resume">
+            <ResumeLinks />
+            <a href="#top">
+              Back to top <Icon name="up" />
+            </a>
+          </footer>
         </section>
       </main>
     </>

@@ -45,29 +45,19 @@ export function Chart({ id }: { id: string }) {
       {[...new Set(paths.join(' ').split(' '))].map((p, i) => {
         const [x, y] = p.split(',')
         return (
-          <circle
-            key={p}
-            cx={x}
-            cy={y}
-            r={i % 4 ? 1.55 : 2.6}
-            fill="#EEF1F7"
-          />
+          <circle key={p} cx={x} cy={y} r={i % 4 ? 1.55 : 2.6} fill="#EEF1F7" />
         )
       })}
     </svg>
   )
 }
-export function Launch({ projects = false }: { projects?: boolean }) {
+export function Launch() {
   return (
-    <div aria-hidden="true" className={projects ? 'project-launch' : 'carve'}>
+    <div aria-hidden="true" className="carve">
       <svg viewBox="0 0 260 170" className="rotor">
         <path
           className="orbit"
-          d={
-            projects
-              ? 'M130 151a112 15 0 1 0 -1 0'
-              : 'M130 151a112 15 0 1 0 -1 0Q6 151 6 170'
-          }
+          d="M130 151a112 15 0 1 0 -1 0Q6 151 6 170"
           fill="none"
           stroke="#5C93FF"
           strokeWidth="2"

@@ -6,7 +6,7 @@ const fields = (value, keys) =>
 const publicData = {
   profile: fields(
     data.profile,
-    'name surname discipline intro about outside opportunity',
+    'name surname headline intro highlights opportunity stack about portraitAlt portraitLabel portraitNote',
   ),
   education: fields(
     data.education,
@@ -18,9 +18,6 @@ const publicData = {
   skills: Object.entries(data.skills).map(([name, items]) => ({ name, items })),
   experience: data.experience.map((job) =>
     fields(job, 'id company role dates location contributions tools url'),
-  ),
-  beyond: data.beyond.map((job) =>
-    fields(job, 'id company role dates location contributions'),
   ),
   certifications: data.certifications.map((cert) =>
     fields(cert, 'name issuer issued expires credential url image'),
@@ -56,11 +53,7 @@ const approved = entries.map(
   }),
 )
 const ids = new Set()
-for (const item of [
-  ...approved,
-  ...publicData.experience,
-  ...publicData.beyond,
-]) {
+for (const item of [...approved, ...publicData.experience]) {
   if (!/^[a-z0-9-]+$/.test(item.id) || ids.has(item.id))
     throw Error('Duplicate or invalid ID')
   ids.add(item.id)

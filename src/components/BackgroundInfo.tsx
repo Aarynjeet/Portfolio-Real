@@ -126,10 +126,8 @@ function StarPaths({ skill }: { skill: string }) {
 
 export function BackgroundInfo({
   enhanced,
-  classic,
   onSkill,
 }: {
-  classic: boolean
   enhanced: boolean
   onSkill: (skill: string) => void
 }) {
@@ -150,7 +148,7 @@ export function BackgroundInfo({
     : []
   const evidence = enhanced && (
     <div className="evidence" aria-live="polite">
-      {!classic && !skill && (
+      {!skill && (
         <nav className="idle" aria-label="Jump to a skill group">
           {site.skills.map((group, i) => (
             <a key={group.name} href={'#group-' + i}>
@@ -219,11 +217,11 @@ export function BackgroundInfo({
   return (
     <>
       <section id="skills">
-        {!classic && <Space object="horizon" />}
-        <h2>Technical skills</h2>
+        <Space object="horizon" />
+        <h3>Technical skills</h3>
         {enhanced && <p>Choose a skill to see where I used it.</p>}
         <div className="atlas">
-          {!compact && !classic && enhanced && <StarPaths skill={skill} />}
+          {!compact && enhanced && <StarPaths skill={skill} />}
           <dl>
             {site.skills.map((group, index) => (
               <div key={group.name} id={'group-' + index}>
@@ -234,7 +232,7 @@ export function BackgroundInfo({
                       <button
                         type="button"
                         style={
-                          !classic && !compact
+                          !compact
                             ? {
                                 transform:
                                   'translate(' +
@@ -253,9 +251,7 @@ export function BackgroundInfo({
                           onSkill(next)
                         }}
                       >
-                        {!classic && !compact && (
-                          <i aria-hidden="true" className="star" />
-                        )}
+                        {!compact && <i aria-hidden="true" className="star" />}
                         <span>{item}</span>
                       </button>
                     ) : (
@@ -271,9 +267,9 @@ export function BackgroundInfo({
         </div>
       </section>
       <section id="education" className="arrival">
-        <h2>Education</h2>
+        <h3>Education</h3>
         <div>
-          <h3>{school.school}</h3>
+          <h4>{school.school}</h4>
           <p>
             {school.degree}, {school.program}
           </p>
@@ -281,12 +277,12 @@ export function BackgroundInfo({
             {school.location} · {school.dates} · {school.graduation}
           </p>
         </div>
-        {!classic && <Moons />}
+        <Moons />
       </section>
       <section id="achievements" className="arrival">
-        <h2>Achievements</h2>
+        <h3>Achievements</h3>
         <div>
-          <h3>{award.issuer}</h3>
+          <h4>{award.issuer}</h4>
           <p className="prize">{award.title}</p>
           <p>{award.description}</p>
           <details>
@@ -303,25 +299,25 @@ export function BackgroundInfo({
             </a>
           </details>
         </div>
-        {!classic && <Nova />}
+        <Nova />
       </section>
       <section id="leadership" className="arrival">
-        <h2>Leadership</h2>
+        <h3>Leadership</h3>
         <div>
-          <h3>{site.leadership.organization}</h3>
+          <h4>{site.leadership.organization}</h4>
           <p>
             {leadership?.role} · {leadership?.dates}
           </p>
           <p>{site.leadership.description}</p>
         </div>
-        {!classic && <Space object="galaxies" />}
+        <Space object="galaxies" />
       </section>
       {certifications.length > 0 && (
         <section id="certifications">
-          <h2>Certifications</h2>
+          <h3>Certifications</h3>
           {certifications.map((c) => (
             <div key={c.name}>
-              <h3>{c.name}</h3>
+              <h4>{c.name}</h4>
               <p>
                 {c.issuer}
                 {c.issued && ' · Issued ' + c.issued}

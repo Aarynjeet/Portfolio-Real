@@ -7,15 +7,34 @@
   "profile": {
     "name": "Aarynjeet",
     "surname": "Gill",
-    "discipline": "Computer Science",
-    "intro": "I build web apps, investigate security alerts and study how machines interpret emotion.",
-    "about": [
-      "I’m Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton. I live in Toronto.",
-      "I like problems that bring different fields together. I’ve designed simulated environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators.",
-      "I’m looking for a software engineering internship where I can bring what I’ve learned in security operations and machine learning to the way I design software."
+    "headline": "I build full-stack apps and investigate security alerts.",
+    "intro": "I'm a Computer Science co-op student at McMaster. I've worked in security operations and freelance full-stack development, and I'm now comparing emotion classifiers in a project called Circumplex.",
+    "highlights": [
+      "Investigated SIEM alerts and phishing emails as a SOC Analyst Intern at SafeAeon",
+      "Built React/TypeScript interfaces and Express APIs for freelance clients",
+      "Built VolunteerFlow, with role-based access enforced by its Laravel backend",
+      "Designed the aeroponic food system for our Grand Prize-winning NSS space settlement entry"
     ],
-    "outside": "Space has always intrigued me. I love video games and sports, especially Liverpool FC. YNWA. I’m a 2nd degree black belt in Taekwon-Do, and I build PCs for fun.",
-    "opportunity": "I’m seeking software engineering internships for 2027."
+    "opportunity": "Seeking software engineering internships for 2027.",
+    "stack": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "Express",
+      "Laravel",
+      "MySQL",
+      "PyTorch"
+    ],
+    "about": [
+      "I'm Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton, and I live in Toronto. What I really love is a problem that brings different fields together. I've designed simulated environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators. Now I want a software engineering internship where I can bring everything I've learned in security operations and machine learning into the way I design software.",
+      "Space has always intrigued me, and I still can't get enough of it. That love for space, along with my love for Beyblades, inspired a big part of this site's theme. I also love video games and sports, especially Liverpool FC. YNWA! I'm a 2nd degree black belt in Taekwon-Do, and I build PCs because, honestly, it's just so much fun."
+    ],
+    "portraitAlt": "Illustrated portrait of Aarynjeet Gill",
+    "portraitLabel": "About this portrait",
+    "portraitNote": "This is me, drawn in the Beyblade anime art style."
   },
   "contact": {
     "github": "https://github.com/Aarynjeet",
@@ -204,39 +223,7 @@
       "Authentication",
       "Role-based access control"
     ]
-  },
-  "beyond": [
-    {
-      "id": "twisted",
-      "company": "Twisted Indian",
-      "role": "Shift Manager",
-      "location": "Ontario",
-      "dates": "Aug 2024 – Jan 2026",
-      "contributions": [
-        "I ran front and back of house while we served 50+ customers an hour. I hired, trained and supervised staff, managed schedules, inventory and ordering, processed 80+ transactions per shift and resolved customer concerns."
-      ]
-    },
-    {
-      "id": "maggies",
-      "company": "Maggie's at the CNE",
-      "role": "Crew Member (Seasonal)",
-      "location": "Toronto",
-      "dates": "Aug 2025 – Sep 2026",
-      "contributions": [
-        "I rotated between food prep, orders and cash as we served 60+ customers an hour, keeping food safety standards consistent across stations."
-      ]
-    },
-    {
-      "id": "sunset",
-      "company": "Sunset Grill",
-      "role": "Server",
-      "location": "Ontario",
-      "dates": "Apr 2023 – Sep 2025",
-      "contributions": [
-        "I served multiple tables, handled payments, got to know regulars and worked through difficult situations with customers."
-      ]
-    }
-  ]
+  }
 }
 ~~~
 
@@ -391,8 +378,8 @@
     "id": "portfolio",
     "title": "This portfolio",
     "status": "Built",
-    "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a 3D Pegasus with Canvas, animated constellations and made both views readable without JavaScript.",
+    "summary": "A one-page portfolio that connects my technical skills to projects and roles.",
+    "contribution": "I built a 3D Pegasus with Canvas and animated constellations using star catalogue data.",
     "filters": [
       "Software"
     ],
@@ -410,8 +397,8 @@
     "repo": "https://github.com/Aarynjeet/Portfolio-Real",
     "details": [
       [
-        "Two ways to read",
-        "Both routes start with HTML generated from the same content. Classic View skips the sky renderer and opens the experience timeline."
+        "Content and navigation",
+        "The build generates HTML from Markdown so the page stays readable without JavaScript. Each project has a link to its own briefing."
       ],
       [
         "Motion and accessibility",

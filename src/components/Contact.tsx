@@ -37,9 +37,9 @@ export function Contact({
       aria-labelledby="contact-title"
     >
       <div className="container contact-inner reveal">
-        <h2 id="contact-title">
+        <h3 id="contact-title">
           Get in <span>touch</span>
-        </h2>
+        </h3>
         <p className="contact-description">
           {site.profile.opportunity}
           <br />

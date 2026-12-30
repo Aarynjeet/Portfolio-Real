@@ -63,7 +63,7 @@ export function Sky({
     const canvas = hero.current!,
       lane = path.current
     if (!canvas.getContext('2d')) return
-    const title = document.querySelector<HTMLElement>('#about h2')!
+    const title = document.querySelector<HTMLElement>('#projects h2')!
     let frame = 0,
       start = 0,
       armed = false,
@@ -72,12 +72,15 @@ export function Sky({
       last = 0
     let points: number[][] = []
     const heroSection = canvas.closest('section')!
-    const about = title.closest('section')!
-    const copy = heroSection.firstElementChild!
+    const stack = heroSection.querySelector('.stack')
+    const projects = title.closest('section')!
+    const firstArt = () =>
+      projects.querySelector('article .launch')?.getBoundingClientRect()
+    const header = document.querySelector('header')!
     function finish() {
       if (!start) return
       heroSection.style.removeProperty('--hero-opacity')
-      about.removeAttribute('data-running')
+      projects.removeAttribute('data-running')
       start = 0
       title.style.removeProperty('opacity')
       if (lane) lane.hidden = true
@@ -94,62 +97,30 @@ export function Sky({
       )
       const end = title.getBoundingClientRect()
       const base = lane.getBoundingClientRect()
-      const intro = copy.getBoundingClientRect()
-      const body = title.parentElement!.getBoundingClientRect()
-      const mobile = w <= 760
-      const room = end.top - base.top
-      const skid = ease((t - 1.42) / 0.42)
       const travel = ease((t - 0.36) / 1.5)
-      // Descend below the hero buttons before crossing the left column.
-      // When a flick consumes that space, run alongside the About copy.
-      const side = 1 - ease((room - 160) / 180)
-      const deep = mobile && room < 74
-      about.toggleAttribute('data-running', deep || (!mobile && side > 0))
-      const floor = about.getBoundingClientRect().bottom
-      const strip = deep
-        ? about.querySelector('.interests')!.getBoundingClientRect().top
-        : 0
-      const ceiling = Math.max(74, strip)
-      const bottom = deep ? Math.min(innerHeight, floor) : end.bottom + 24
-      const clear = Math.max(80, intro.bottom + 8)
-      const full = Math.min(
-        w / 610,
-        (innerHeight * 0.64) / 430,
-        Math.max(0, room - 80) / 390,
+      const skid = ease((t - 1.42) / 0.42)
+      // The space between the stack and filter controls belongs to the
+      // crossing. Re-measure on every frame so momentum scrolling stays native.
+      // If a flick carries the title behind the header, borrow the
+      // first illustration's slot instead of drawing over the filters.
+      const art = end.top < header.offsetHeight - 8 ? firstArt() : undefined
+      projects.toggleAttribute('data-running', Boolean(art))
+      const ceiling = Math.max(
+        header.offsetHeight,
+        art?.top ?? stack!.getBoundingClientRect().bottom + 4,
       )
-      const lower = Math.min(full, Math.max(0.24, (room - clear) / 375))
-      const shrink = ease((travel - 0.08) / 0.32)
-      const normal = full + (lower - full) * shrink
-      const right = mobile ? 14 : body.right + 16
-      const sideSize = Math.min(
-        (w - right) / 580,
-        mobile
-          ? Math.max(0.18, (bottom - ceiling) / 365)
-          : Math.max(0.2, Math.min(innerHeight, floor) - 95) / 425,
-      )
-      const size = normal * (1 - side) + sideSize * side
-      const stop =
-        (end.left + size * 147) * (1 - side) + (right + size * 166) * side
-      const x = stop + (w - size * 201 - stop) * (1 - travel)
-      const beside = mobile
-        ? ceiling + (bottom - ceiling) * 0.59
-        : Math.min(floor - size * 134, Math.max(112 + size * 212, room + 45))
-      const y = (room - size * (155 - 39 * skid)) * (1 - side) + beside * side
-      // Keep the sky outside both text blocks, even during a resize.
+      const floor = Math.min(innerHeight - 5, art?.bottom ?? end.bottom + 22)
+      const left = art?.left ?? 0
+      const right = art?.right ?? w
+      const room = floor - ceiling
+      const size = Math.min((right - left) / 560, Math.max(0.12, room / 375))
+      const stop = (art?.left ?? end.left) + size * 155
+      const x = stop + (right - size * 201 - stop) * (1 - travel)
+      const y = floor - size * (157 - 20 * skid)
       g.beginPath()
-      g.rect(0, 0, w, floor)
+      g.rect(left, ceiling, right - left, Math.max(0, room))
       g.clip()
-      g.beginPath()
-      g.rect(0, 0, w, innerHeight)
-      g.rect(0, 0, intro.right + 8, Math.max(0, intro.bottom + 4))
-      g.rect(
-        0,
-        end.bottom + 25,
-        body.right + 6,
-        Math.max(0, (deep ? strip : innerHeight) - end.bottom - 25),
-      )
-      g.clip('evenodd')
-      stars(g, w, Math.max(0, room - 10), t * 0.6)
+      stars(g, w, floor, t * 0.6)
       g.save()
       g.translate(x, y)
       g.scale(-1, 1)
@@ -207,7 +178,7 @@ export function Sky({
         if (view) {
           const { g, w, h } = view
           const time = active ? elapsed : 0.28
-          stars(g, w, h, time)
+          if (returning) stars(g, w, h, time)
           const fly = returning && active ? ease(elapsed / 1.55) : 1
           g.translate(
             w * (0.51 - (1 - fly) * 0.25),
@@ -267,7 +238,11 @@ export function Sky({
           armed = true
           finish()
         }
-        if (about.getBoundingClientRect().bottom < 100 || jumping) {
+        if (
+          (top + title.offsetHeight < header.offsetHeight &&
+            (firstArt()?.bottom ?? 0) < header.offsetHeight + 55) ||
+          jumping
+        ) {
           armed = false
           finish()
         }

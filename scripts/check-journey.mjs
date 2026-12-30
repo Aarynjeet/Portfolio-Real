@@ -49,13 +49,13 @@ try {
       page.evaluate(() =>
         scrollBy(
           0,
-          document.querySelector('#about h2').getBoundingClientRect().top -
+          document.querySelector('#projects h2').getBoundingClientRect().top -
             innerHeight * 0.72,
         ),
       )
     const lane = page.locator('.crossing')
     await capture('top')
-    for (let i = 0; i < 24 && (await lane.isHidden()); i++) {
+    for (let i = 0; i < 66 && (await lane.isHidden()); i++) {
       await page.mouse.wheel(0, 22)
       await page.waitForTimeout(52)
     }
@@ -68,14 +68,14 @@ try {
     )
     await lane.waitFor({ state: 'visible' })
     const started = Date.now()
-    const landing = await page.locator('#about h2').boundingBox()
+    const landing = await page.locator('#projects h2').boundingBox()
     for (let t = 0; t <= 3000; t += 300) {
       await page.waitForTimeout(Math.max(0, started + t - Date.now()))
       await capture('horse-' + t)
       if (t === 2400)
         assert.equal(
           await page
-            .locator('#about h2')
+            .locator('#projects h2')
             .evaluate((e) => getComputedStyle(e).opacity),
           '0',
           'Particles should hold the title alone',
@@ -83,13 +83,11 @@ try {
     }
     await lane.waitFor({ state: 'hidden' })
     assert.equal(
-      (await page.locator('#about h2').boundingBox()).y,
+      (await page.locator('#projects h2').boundingBox()).y,
       landing.y,
-      'About moved during the animation',
+      'Projects moved during the animation',
     )
-    for (const id of ['contact', 'resume'])
-      assert(await page.locator('header>a[href="#' + id + '"]').isVisible())
-    assert.equal(await page.locator('#projects .rotor').count(), 1)
+    assert.equal(await page.locator('#experience .rotor').count(), 1)
     assert.equal(await page.locator('#projects article .rotor').count(), 0)
     assert.equal(await page.locator('#projects article .chart').count(), 6)
     const jump = async (selector) =>
@@ -122,7 +120,7 @@ try {
     await jump('#top')
     await page.waitForTimeout(140)
     const distance = Math.round(
-      (await page.locator('#about h2').boundingBox()).y - 105,
+      (await page.locator('#projects h2').boundingBox()).y - 135,
     )
     await page.mouse.wheel(0, distance)
     await lane.waitFor({ state: 'visible' })
@@ -139,6 +137,10 @@ try {
       await jump('#' + id)
       await page.waitForTimeout(190)
       await capture(id)
+      if (id === 'education') {
+        await page.waitForTimeout(1300)
+        await capture('moons')
+      }
       if (id === 'experience') {
         await page.waitForTimeout(1850)
         await capture('timeline')
@@ -218,15 +220,78 @@ try {
     await lane.waitFor({ state: 'visible' })
     await jump('#experience')
     await lane.waitFor({ state: 'hidden' })
-    await page.locator('header summary').click()
-    await page.locator('header nav a[href="#about"]').click()
-    await page.waitForTimeout(140)
+
+    for (const id of ['projects', 'experience', 'about', 'top']) {
+      const a = page.locator('header a[href="#' + id + '"]')
+      await a.click()
+      await page.waitForTimeout(150)
+      assert(await lane.isHidden())
+      assert.equal(await a.getAttribute('aria-current'), 'location')
+      const header = await page.locator('header').boundingBox()
+      const heading = await page
+        .locator('#' + id + ' ' + (id === 'top' ? 'h1' : 'h2'))
+        .first()
+        .boundingBox()
+      assert(
+        heading.y >= header.height - 1 && heading.y < height,
+        id + ' hidden',
+      )
+      await capture(id + '-link')
+    }
+    for (const link of await page.locator('header a').all()) {
+      assert(
+        await link.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          return (
+            document
+              .elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+              ?.closest('a') === el
+          )
+        }),
+      )
+    }
     assert.equal(
-      await page
-        .locator('#about h2')
-        .evaluate((e) => getComputedStyle(e).opacity),
-      '1',
+      await page.locator('.social a[aria-label=GitHub]').getAttribute('href'),
+      'https://github.com/Aarynjeet',
     )
+    assert.equal(
+      await page.locator('.social a[aria-label=LinkedIn]').getAttribute('href'),
+      'https://www.linkedin.com/in/aarynjeet/',
+    )
+    assert(
+      (
+        await page.locator('.social a[aria-label=Email]').getAttribute('href')
+      ).startsWith('mailto:'),
+    )
+    const [pdf] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.locator('header .primary').click(),
+    ])
+    await pdf.waitForURL('**/resume.pdf')
+    await pdf.close()
+    for (const el of ['header', '#top'])
+      assert(
+        (
+          await page
+            .locator(el)
+            .evaluate((e) => getComputedStyle(e).backgroundImage)
+        ).includes('starfield'),
+      )
+    await page.locator('header a[href="#about"]').click()
+    const portrait = page.locator('.portrait')
+    await portrait.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await portrait.locator('img').evaluate((e) => e.decode())
+    const summary = portrait.locator('summary')
+    assert.equal(
+      await portrait.locator('details').evaluate((e) => e.open),
+      false,
+    )
+    if (width < 500) await summary.tap()
+    else await summary.press('Enter')
+    assert(await portrait.locator('p').isVisible())
+    await capture('portrait-open')
+    await summary.press('Space')
+    assert(await portrait.locator('p').isHidden())
     await jump('#top')
     await page.locator('.motion').click()
     await page.waitForTimeout(100)
@@ -251,8 +316,16 @@ try {
     assert(await lane.isHidden())
     await capture('reduced')
     await page.goto(url + 'classic')
-    await page.waitForSelector('.filters')
-    await capture('classic')
+    assert.equal(page.url(), url)
+    const plain = await browser.newPage({
+      viewport: { width, height },
+      javaScriptEnabled: false,
+    })
+    await plain.goto(url)
+    await plain.locator('.portrait summary').click()
+    assert(await plain.locator('.portrait p').isVisible())
+    assert.equal(await plain.locator('article').count(), 6)
+    await plain.close()
     assert.deepEqual(errors, [])
     console.log(width, 'motion, reverse, navigation and layout checks passed')
     await page.close()

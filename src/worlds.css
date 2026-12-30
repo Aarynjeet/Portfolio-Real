@@ -15,7 +15,7 @@
   margin-right: 1rem;
 }
 #resume {
-  padding-bottom: 18vh;
+  padding-bottom: 2rem;
 }
 .carve {
   width: min(260px, 70vw);
@@ -47,16 +47,6 @@
   border-radius: 50%;
   top: 2.2rem;
   right: calc(100% + clamp(20px, 3vw, 56px) - 4px);
-}
-#experience .beyond {
-  margin-top: 2rem;
-}
-.beyond h3 {
-  font-size: 1.25rem;
-  margin-top: 1.5rem;
-}
-.beyond p {
-  margin-top: 0.4rem;
 }
 .features article,
 .features article:has(.preview) {
@@ -191,9 +181,7 @@
     animation: none !important;
   }
 }
-#experience .beyond summary {
-  grid-template-columns: 1fr 24px;
-}
+
 @media (max-width: 480px) {
   .filters {
     font-size: 0.84rem;
@@ -333,8 +321,8 @@
   gap: 0 7%;
   align-items: center;
 }
-#achievements h2,
-#leadership h2 {
+#achievements h3,
+#leadership h3 {
   align-self: end;
 }
 #achievements > div,
@@ -353,7 +341,7 @@
   grid-template-columns: 1fr 1.2fr;
 }
 #leadership > div,
-#leadership h2 {
+#leadership h3 {
   grid-column: 2;
 }
 .galaxies {
@@ -376,7 +364,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
-#certifications h3 {
+#certifications h4 {
   font-size: clamp(1.3rem, 2.1vw, 2rem);
 }
 #certifications p {
@@ -522,32 +510,7 @@
     height: clamp(55px, 13svh, 120px);
   }
 }
-#projects .project-launch {
-  float: right;
-  width: clamp(155px, 19vw, 270px);
-}
-#projects .features,
-#projects .list {
-  clear: both;
-}
-[data-moving] .project-launch[data-arrive] ~ h2 {
-  animation: lift 0.65s 0.28s backwards;
-}
-[data-moving] .project-launch[data-arrive] ~ .filters {
-  animation: lift 0.65s 0.42s backwards;
-}
-@keyframes lift {
-  from {
-    opacity: 0.5;
-    transform: translateY(18px);
-  }
-}
 @media (max-width: 950px) {
-  #projects .project-launch {
-    float: none;
-    width: 140px;
-    margin: 0 0 1.2rem;
-  }
   .launch .chart {
     width: min(70vw, 260px);
   }
@@ -725,7 +688,7 @@
   isolation: isolate;
   padding-top: 0;
 }
-#skills :is(h2, p, dt, button, .evidence) {
+#skills :is(h3, p, dt, button, .evidence) {
   background-color: var(--ink);
 }
 .transfer {

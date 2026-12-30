@@ -152,8 +152,8 @@ export const work:Work[] = [
     "id": "portfolio",
     "title": "This portfolio",
     "status": "Built",
-    "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
-    "contribution": "I built a 3D Pegasus with Canvas, animated constellations and made both views readable without JavaScript.",
+    "summary": "A one-page portfolio that connects my technical skills to projects and roles.",
+    "contribution": "I built a 3D Pegasus with Canvas and animated constellations using star catalogue data.",
     "filters": [
       "Software"
     ],
@@ -176,8 +176,8 @@ export const work:Work[] = [
     ],
     "details": [
       [
-        "Two ways to read",
-        "Both routes start with HTML generated from the same content. Classic View skips the sky renderer and opens the experience timeline."
+        "Content and navigation",
+        "The build generates HTML from Markdown so the page stays readable without JavaScript. Each project has a link to its own briefing."
       ],
       [
         "Motion and accessibility",
