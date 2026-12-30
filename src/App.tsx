@@ -1,4 +1,5 @@
 import { Space } from './components/Space'
+import { Starfield } from './components/Starfield'
 import { Launch, Chart } from './components/Launch'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from './components/Icon'
@@ -380,6 +381,7 @@ export default function App({
   ))
   return (
     <>
+      <Starfield active={enhanced && !paused} />
       <a className="skip" href="#main-content">
         Skip to content
       </a>
