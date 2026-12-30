@@ -1,3 +1,4 @@
+import { Launch } from './components/Launch'
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './components/Icon'
 import { Contact } from './components/Contact'
@@ -109,18 +110,7 @@ function Showcase({
   const [list, setList] = useState(classic)
   const [selected, select] = useState<Work>()
   const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    if (classic || list || !enhanced || !('IntersectionObserver' in window))
-      return
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        entry.target.toggleAttribute('data-visible', entry.isIntersecting)
-    })
-    document
-      .querySelectorAll('article[data-project]')
-      .forEach((article) => observer.observe(article))
-    return () => observer.disconnect()
-  }, [filter, classic, enhanced, list])
+
   const opener = useRef<HTMLElement | null>(null)
   const items = work.filter(
     (p) => filter === 'All' || p.filters.includes(filter),
@@ -193,7 +183,7 @@ function Showcase({
             data-project={p.id}
             data-match={p.tools.includes(skill) || undefined}
           >
-            {!classic && !list && <div className="world" aria-hidden="true" />}
+            {!classic && !list && <Launch id={p.id} />}
             {enhanced && !list && p.media && (
               <a
                 className="preview"
@@ -400,6 +390,19 @@ export default function App({
     return () => cancelAnimationFrame(frame)
   }, [enhanced])
 
+  useEffect(() => {
+    if (classic || paused || !enhanced || !('IntersectionObserver' in window))
+      return
+    let cancelled = false,
+      dispose: (() => void) | undefined
+    import('./reveals').then(({ observeScenes }) => {
+      if (!cancelled) dispose = observeScenes()
+    })
+    return () => {
+      cancelled = true
+      dispose?.()
+    }
+  }, [classic, paused, enhanced])
   const nav = sections.map((n) => (
     <a
       key={n}
@@ -468,7 +471,11 @@ export default function App({
         </details>
       </header>
 
-      <main id="main-content" tabIndex={-1}>
+      <main
+        data-moving={(enhanced && !classic && !paused) || undefined}
+        id="main-content"
+        tabIndex={-1}
+      >
         <section id="top">
           <div>
             <h1>
@@ -521,30 +528,47 @@ export default function App({
         </section>
         <section id="experience">
           <h2>Experience</h2>
-          {roles.map((job) => (
-            <details
-              id={'role-' + job.id}
-              open={classic || job.tools.includes(skill)}
-              data-match={job.tools.includes(skill) || undefined}
-              key={job.company}
-            >
-              <summary>
-                {job.company}
-                <span>{job.role}</span>
-                <small>{job.dates}</small>
-              </summary>
-              {job.location && <p>{job.location}</p>}
-              {job.contributions.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              <p>{job.tools.join(' · ')}</p>
-              {job.url && (
-                <a className="brief" href={job.url}>
-                  {job.company} website <Icon name="external" />
-                </a>
-              )}
-            </details>
-          ))}
+          {!classic && <Launch />}
+          <div className="timeline">
+            {roles.map((job) => (
+              <details
+                id={'role-' + job.id}
+                open={classic || job.tools.includes(skill)}
+                data-match={job.tools.includes(skill) || undefined}
+                key={job.company}
+              >
+                <summary>
+                  {job.company}
+                  <span>{job.role}</span>
+                  <small>{job.dates}</small>
+                </summary>
+                {job.location && <p>{job.location}</p>}
+                {job.contributions.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p>{job.tools.join(' · ')}</p>
+                {job.url && (
+                  <a className="brief" href={job.url}>
+                    {job.company} website <Icon name="external" />
+                  </a>
+                )}
+              </details>
+            ))}
+          </div>
+          <details className="beyond">
+            <summary>Beyond tech</summary>
+            {site.beyond.map((job) => (
+              <div key={job.id}>
+                <h3>{job.company}</h3>
+                <p>
+                  {job.role} · {job.location} · {job.dates}
+                </p>
+                {job.contributions.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            ))}
+          </details>
         </section>
         <Showcase enhanced={enhanced} classic={classic} skill={skill} />
         <BackgroundInfo enhanced={enhanced} onSkill={setSkill} />

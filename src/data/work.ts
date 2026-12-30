@@ -12,8 +12,7 @@ export const work:Work[] = [
     "summary": "A shared workspace for nonprofits to manage events, applications and volunteer hours.",
     "contribution": "I built separate dashboards for volunteers, organizers and administrators and connected them to a Laravel API.",
     "filters": [
-      "Software Development",
-      "Full Stack"
+      "Software"
     ],
     "tools": [
       "React",
@@ -59,9 +58,7 @@ export const work:Work[] = [
     "summary": "Do emotion classifiers confuse feelings that are close together on a psychological map?",
     "contribution": "I’m comparing how three models represent emotions in text, including examples with more than one label.",
     "filters": [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Research"
+      "Machine Learning"
     ],
     "tools": [
       "Python",
@@ -96,8 +93,7 @@ export const work:Work[] = [
     "summary": "An aeroponic food system for a proposed settlement on Phobos.",
     "contribution": "I contributed the agricultural system design to the team’s 2024 NSS Healthy Space Competition Grand Prize entry.",
     "filters": [
-      "Embedded Systems",
-      "Research"
+      "Design study"
     ],
     "tools": [
       "Arduino",
@@ -119,7 +115,7 @@ export const work:Work[] = [
     "summary": "A library of math video lessons for students in Grades 9–12.",
     "contribution": "I organized the lessons by grade and unit, linked the video resources and deployed the site on GitHub Pages.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "HTML",
@@ -147,7 +143,7 @@ export const work:Work[] = [
     "summary": "One portfolio with a scroll-driven journey and a lightweight view for recruiters.",
     "contribution": "I built a WebGL starfield, generated original galaxy textures and made both views readable without JavaScript.",
     "filters": [
-      "Software Development"
+      "Software"
     ],
     "tools": [
       "React",
@@ -178,8 +174,7 @@ export const work:Work[] = [
     "summary": "Small programming exercises in animation, interaction and data storage.",
     "contribution": "I explored Canvas drawing, JavaScript games and a PHP leaderboard backed by SQL.",
     "filters": [
-      "Software Development",
-      "Academic"
+      "Software"
     ],
     "tools": [
       "JavaScript",

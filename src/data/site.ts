@@ -185,6 +185,38 @@ export const site = {
       ]
     }
   ],
+  "beyond": [
+    {
+      "id": "twisted",
+      "company": "Twisted Indian",
+      "role": "Shift Manager",
+      "dates": "Aug 2024 – Jan 2026",
+      "location": "Ontario",
+      "contributions": [
+        "I ran front and back of house while we served 50+ customers an hour. I hired, trained and supervised staff, managed schedules, inventory and ordering, processed 80+ transactions per shift and resolved customer concerns."
+      ]
+    },
+    {
+      "id": "maggies",
+      "company": "Maggie's at the CNE",
+      "role": "Crew Member (Seasonal)",
+      "dates": "Aug 2025 – Sep 2026",
+      "location": "Toronto",
+      "contributions": [
+        "I rotated between food prep, orders and cash as we served 60+ customers an hour, keeping food safety standards consistent across stations."
+      ]
+    },
+    {
+      "id": "sunset",
+      "company": "Sunset Grill",
+      "role": "Server",
+      "dates": "Apr 2023 – Sep 2025",
+      "location": "Ontario",
+      "contributions": [
+        "I served multiple tables, handled payments, got to know regulars and worked through difficult situations with customers."
+      ]
+    }
+  ],
   "certifications": []
 }
 export const roles:Role[]=site.experience

@@ -19,6 +19,9 @@ const publicData = {
   experience: data.experience.map((job) =>
     fields(job, 'id company role dates location contributions tools url'),
   ),
+  beyond: data.beyond.map((job) =>
+    fields(job, 'id company role dates location contributions'),
+  ),
   certifications: data.certifications.map((cert) =>
     fields(cert, 'name issuer issued expires credential url image'),
   ),
@@ -51,7 +54,11 @@ const approved = entries.map(
   }),
 )
 const ids = new Set()
-for (const item of [...approved, ...publicData.experience]) {
+for (const item of [
+  ...approved,
+  ...publicData.experience,
+  ...publicData.beyond,
+]) {
   if (!/^[a-z0-9-]+$/.test(item.id) || ids.has(item.id))
     throw Error('Duplicate or invalid ID')
   ids.add(item.id)
