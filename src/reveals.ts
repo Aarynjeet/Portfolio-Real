@@ -24,7 +24,7 @@ export function observeScenes() {
   const scan = () =>
     document
       .querySelectorAll(
-        '.carve,.features .launch,.arrival .phases,.arrival .nova,.arrival .binary,.arrival .contact-inner',
+        '.carve,.project-launch,.features .launch,.arrival .phases,.arrival .nova,.arrival .binary,.arrival .contact-inner',
       )
       .forEach((el) => io.observe(el))
   scan()

@@ -71,7 +71,10 @@ export function Sky({
       elapsed = 0,
       last = 0
     let points: number[][] = []
+    const heroSection = canvas.closest('section')!
     function finish() {
+      if (!start) return
+      heroSection.style.removeProperty('--hero-opacity')
       start = 0
       title.style.removeProperty('opacity')
       if (lane) lane.hidden = true
@@ -81,16 +84,23 @@ export function Sky({
       const view = surface(lane)
       if (!view) return finish()
       const { g, w } = view
+      heroSection.style.setProperty(
+        '--hero-opacity',
+        String(1 - ease(t / 0.2) + ease((t - 2.62) / 0.3)),
+      )
       const end = title.getBoundingClientRect(),
         base = lane.getBoundingClientRect()
       const room = end.top - base.top
-      const size = Math.min(w / 610, room / 430)
+      const size = Math.min(
+        w / 610,
+        room / 430,
+        Math.max(0.5, (end.top - 74) / 395),
+      )
       const skid = ease((t - 1.42) / 0.42)
       const stop = end.left - base.left + size * 147
       const travel = ease((t - 0.36) / 1.5)
       const x = stop + (w - size * 201 - stop) * (1 - travel)
-      const y =
-        room * 0.56 + (room * 0.44 - size * 119) * ease((t - 0.88) / 0.88)
+      const y = room - size * (175 - 56 * ease((t - 0.88) / 0.88))
       stars(g, w, room - 10, t * 0.6)
       g.save()
       g.translate(x, y)
@@ -121,22 +131,22 @@ export function Sky({
       }
       g.globalAlpha = 1
       if (t < 1.58) return
-      const p = unit((t - 1.58) / 0.79)
+      const p = unit((t - 1.58) / 0.6)
       points.forEach(([tx, ty], i) => {
-        const u = ease((p - (i % 17) * 0.009) / 0.85)
+        const u = ease((p - (0.32 * tx) / end.width - (i % 13) * 0.009) / 0.57)
         const arc = Math.sin(u * Math.PI)
         const dx = sourceX + (end.left - base.left + tx - sourceX) * u
         const dy = sourceY + (end.top - base.top + ty - sourceY) * u
-        g.globalAlpha = unit(p * 8) * (1 - ease((t - 2.38) / 0.2))
-        g.fillStyle = i % 4 || p > 0.74 ? '#EEF1F7' : '#5C93FF'
+        g.globalAlpha = unit(p * 8) * (1 - ease((t - 2.68) / 0.22))
+        g.fillStyle = i % 5 || t > 2.65 ? '#EEF1F7' : '#5C93FF'
         g.fillRect(
           dx + arc * (48 + Math.sin(i * 12) * 112) * size,
           dy - arc * (0.56 + Math.cos(i * 7) * 0.48) * size * 125,
-          2,
-          2,
+          w < 700 ? 1.45 : 2.25,
+          w < 700 ? 1.45 : 2.25,
         )
       })
-      title.style.opacity = String(ease((t - 2.35) / 0.2))
+      title.style.opacity = String(ease((t - 2.66) / 0.22))
     }
     function draw(now: number) {
       frame = 0
@@ -176,7 +186,7 @@ export function Sky({
       }
       if (start) {
         const t = (now - start) / 1000
-        if (t >= 2.6) finish()
+        if (t >= 2.94) finish()
         else crossing(t)
       }
       if (active && (start || (visible && (!returning || elapsed < 2.1))))
@@ -240,11 +250,13 @@ export function Sky({
     canvas.onpointerup = canvas.onpointercancel = () => {
       drag = undefined
     }
+    if (lane) heroSection.addEventListener('focusin', finish)
     position()
     window.addEventListener('scroll', position, { passive: true })
     window.addEventListener('resize', reset)
     document.addEventListener('visibilitychange', reset)
     return () => {
+      heroSection.removeEventListener('focusin', finish)
       cancelAnimationFrame(frame)
       if (lane) finish()
       window.removeEventListener('scroll', position)

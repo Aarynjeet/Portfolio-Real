@@ -132,6 +132,7 @@ function Showcase({
   }
   return (
     <section id="projects" tabIndex={-1}>
+      {!classic && <Launch projects />}
       <h2>
         Selected <em>projects</em>
       </h2>
@@ -163,7 +164,11 @@ function Showcase({
             data-project={p.id}
             data-match={p.tools.includes(skill) || undefined}
           >
-            {!classic && !list && <Launch id={p.id} />}
+            {!classic && !list && (
+              <div className="launch">
+                <Chart id={p.id} />
+              </div>
+            )}
             {enhanced && !list && p.media && (
               <a
                 className="preview"

@@ -74,12 +74,8 @@
   justify-content: center;
   grid-column: 1;
 }
-.launch .rotor {
-  width: 38%;
-}
 .launch .chart {
-  width: 52%;
-  max-height: 220px;
+  width: min(78%, 285px);
 }
 .features article > div:last-child {
   grid-row: 1;
@@ -93,9 +89,7 @@
 .features article:has(.preview) .chart {
   max-width: 130px;
 }
-.features article:has(.preview) .rotor {
-  max-width: 120px;
-}
+
 .features article:has(.preview) > div:last-child {
   grid-row: 2;
 }
@@ -221,7 +215,7 @@
   gap: 7%;
   align-items: start;
 }
-.atlas dl div {
+.atlas dl > div {
   border-top: 1px solid #123075;
   padding: 1rem 0;
 }
@@ -534,41 +528,37 @@
     height: clamp(55px, 13svh, 120px);
   }
 }
-@media (max-width: 760px) {
-  header > a[href='#contact'],
-  header > a[href='#resume'] {
-    display: none;
-  }
-  header .location {
-    display: block;
-    margin: 0;
-    font-size: 0.78rem;
-    max-width: 30vw;
-  }
+#projects .project-launch {
+  float: right;
+  width: clamp(155px, 19vw, 270px);
 }
-@keyframes launch-card {
+#projects .features,
+#projects .list {
+  clear: both;
+}
+[data-moving] .project-launch[data-arrive] ~ h2 {
+  animation: lift 0.65s 0.28s backwards;
+}
+[data-moving] .project-launch[data-arrive] ~ .filters {
+  animation: lift 0.65s 0.42s backwards;
+}
+@keyframes lift {
   from {
-    transform: translate(var(--throw, -9%), 24px) scale(0.84);
-    opacity: 0.45;
+    opacity: 0.5;
+    transform: translateY(18px);
   }
-  74% {
-    transform: translate(0, -3px) scale(1);
-  }
-}
-.features article:nth-child(even) {
-  --throw: 6%;
-}
-[data-moving] .features article[data-arrive] > :not(.launch) {
-  animation: launch-card 0.68s 0.4s backwards;
 }
 @media (max-width: 950px) {
-  .features article {
-    --throw: 0 !important;
+  #projects .project-launch {
+    float: none;
+    width: 140px;
+    margin: 0 0 1.2rem;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --run: 7svh;
+  .launch .chart {
+    width: min(48vw, 190px);
+  }
+  .features article:has(.preview) .chart {
+    max-width: 145px;
   }
 }
 @media (max-width: 950px) {
@@ -597,27 +587,6 @@
   text-wrap: balance;
 }
 @media (max-width: 950px) {
-  .features article .launch,
-  .features article:has(.preview) .launch {
-    width: min(100%, 340px);
-    max-width: none;
-    justify-content: space-between;
-  }
-  .features article:has(.preview) .rotor {
-    max-width: none;
-  }
-  .features article:has(.preview) .chart {
-    max-width: none;
-  }
-  .launch .chart {
-    width: 46%;
-  }
-  .launch .rotor {
-    width: 44%;
-  }
-  .features article:nth-child(even) .launch {
-    flex-direction: row-reverse;
-  }
   .features article,
   .features article:has(.preview) {
     gap: 1rem;
@@ -645,5 +614,111 @@
 @media (prefers-reduced-motion: reduce) {
   .crossing {
     display: none;
+  }
+}
+@media (min-width: 951px) {
+  .atlas {
+    position: relative;
+    grid-template-columns: minmax(0, 2fr) minmax(245px, 1fr);
+    gap: 6%;
+  }
+  .star-paths {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: #2a59c0;
+    stroke-width: 1.25;
+  }
+  .star-paths .lit {
+    stroke: #5c93ff;
+    stroke-width: 1.6;
+  }
+  .connections {
+    stroke: #eef1f7;
+    stroke-width: 1.6;
+  }
+  [data-moving] .connections path {
+    stroke-dasharray: 1;
+    animation: etch 0.48s both;
+  }
+  #skills .atlas dl:has(+ .evidence) > div {
+    border: 0;
+    padding: 1rem 0;
+  }
+  #skills .atlas:has(.star-paths) dd {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    grid-auto-rows: minmax(122px, auto);
+    padding: 2rem 0 0;
+  }
+  #skills .atlas:has(.star-paths) button {
+    flex-direction: column;
+    justify-content: start;
+    gap: 0.35rem;
+    text-align: center;
+    place-self: start center;
+    width: 84%;
+    min-height: 44px;
+    font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+    line-height: 1.25;
+  }
+  #skills button:before {
+    display: none;
+  }
+  #skills button span {
+    background: var(--ink);
+    padding: 0.18em 0.14em;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+  .star {
+    width: 12px;
+    height: 12px;
+    background: var(--white);
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    outline: 1px solid #2a59c0;
+  }
+  #skills button:nth-child(3n) .star {
+    background: var(--blue);
+  }
+  #skills button:is(:hover, :focus-visible, [aria-pressed='true']) .star {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    background: var(--white);
+  }
+  .atlas dl > div:has([aria-pressed='true']) dt {
+    color: var(--blue);
+  }
+  .atlas dl > div:has([aria-pressed='true']) button .star {
+    outline-color: var(--white);
+  }
+  .evidence a:after,
+  .evidence strong:before {
+    content: none;
+  }
+  .evidence a {
+    padding-left: 30px;
+    margin-right: 0;
+  }
+  .evidence a:before {
+    left: 2px;
+    width: 10px;
+    height: 10px;
+  }
+  .evidence {
+    top: max(92px, 22svh);
+  }
+  .evidence strong {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  }
+}
+@media (min-width: 1250px) {
+  #skills .atlas:has(.star-paths) dd {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

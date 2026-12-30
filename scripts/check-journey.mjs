@@ -58,11 +58,30 @@ try {
     await cross()
     await lane.waitFor({ state: 'visible' })
     const started = Date.now()
-    for (const t of [320, 1120, 1700, 2340]) {
+    const landing = await page.locator('#about h2').boundingBox()
+    for (let t = 0; t <= 3000; t += 300) {
       await page.waitForTimeout(Math.max(0, started + t - Date.now()))
       await capture('horse-' + t)
+      if (t === 2400)
+        assert.equal(
+          await page
+            .locator('#about h2')
+            .evaluate((e) => getComputedStyle(e).opacity),
+          '0',
+          'Particles should hold the title alone',
+        )
     }
     await lane.waitFor({ state: 'hidden' })
+    assert.equal(
+      (await page.locator('#about h2').boundingBox()).y,
+      landing.y,
+      'About moved during the animation',
+    )
+    for (const id of ['contact', 'resume'])
+      assert(await page.locator('header>a[href="#' + id + '"]').isVisible())
+    assert.equal(await page.locator('#projects .rotor').count(), 1)
+    assert.equal(await page.locator('#projects article .rotor').count(), 0)
+    assert.equal(await page.locator('#projects article .chart').count(), 6)
     const jump = async (selector) =>
       page
         .locator(selector)
@@ -114,7 +133,16 @@ try {
         await page.getByRole('button', { name: 'React', exact: true }).click()
         await page.waitForTimeout(480)
         await capture('matched')
-        assert((await page.locator('.evidence a').count()) >= 2)
+        const count = await page.locator('.evidence a').count()
+        assert(count >= 2)
+        assert.equal(
+          await page.locator('.connections path').count(),
+          width > 950 ? count : 0,
+        )
+        assert.equal(
+          await page.locator('#skills .star').count(),
+          width > 950 ? await page.locator('#skills button').count() : 0,
+        )
       }
     }
     await page.waitForTimeout(2200)
