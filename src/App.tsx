@@ -253,6 +253,24 @@ function Showcase({
     </section>
   )
 }
+function ResumeLinks() {
+  return (
+    <>
+      <a
+        className="brief"
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Resume <Icon name="external" />
+      </a>
+      <a className="brief" href="/resume.pdf" download="resume.pdf">
+        Download Resume <Icon name="download" />
+      </a>
+    </>
+  )
+}
+
 function Portrait() {
   const [failed, fail] = useState(false)
   return (
@@ -516,9 +534,7 @@ export default function App({
           {classic ? (
             <aside>
               <a href={links.email}>{links.email.slice(7)}</a>
-              <a href={links.email + '?subject=Resume%20request'}>
-                Request my resume <Icon name="arrow" />
-              </a>
+              <ResumeLinks />
             </aside>
           ) : (
             <a href="#about" className="scroll">
@@ -601,23 +617,7 @@ export default function App({
         </Contact>
         <section id="resume">
           <h2>Resume</h2>
-          {typeof __PUBLIC_RESUME__ !== 'undefined' && __PUBLIC_RESUME__ ? (
-            <>
-              <a className="brief" href="/resume.pdf">
-                View Resume
-              </a>
-              <a className="brief" href="/resume.pdf" download>
-                Download Resume
-              </a>
-            </>
-          ) : (
-            <a
-              className="brief"
-              href={links.email + '?subject=Resume%20request'}
-            >
-              Request my resume <Icon name="email" />
-            </a>
-          )}
+          <ResumeLinks />
           <a href="#top">
             Back to top <Icon name="up" />
           </a>

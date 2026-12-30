@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 
-type IconName = 'arrow' | 'external' | 'github' | 'linkedin' | 'email' | 'copy' | 'check' | 'pin' | 'menu' | 'close' | 'plus' | 'pause' | 'play' | 'up' | 'code' | 'database' | 'shield'
+type IconName = 'download' | 'arrow' | 'external' | 'github' | 'linkedin' | 'email' | 'copy' | 'check' | 'pin' | 'menu' | 'close' | 'plus' | 'pause' | 'play' | 'up' | 'code' | 'database' | 'shield'
 const paths: Record<IconName, React.ReactNode> = {
+  download: <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />,
   arrow: <><path d="M4 12h16M14 6l6 6-6 6" /></>,
   external: <><path d="M14 4h6v6M20 4 10 14" /><path d="M10 4H4v16h16v-6" /></>,
   github: <><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1 .2-1.7-.5-2.5 3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19.5 5c.2-1 .1-2-.4-3 0 0-1.2-.4-4.1 1.5a15 15 0 0 0-7 0C5.1 1.6 3.9 2 3.9 2c-.5 1-.6 2-.4 3A5.4 5.4 0 0 0 2 8.5c0 5.4 3.2 6.6 6.5 7C7.8 16.3 8 17 8 18v4" /></>,

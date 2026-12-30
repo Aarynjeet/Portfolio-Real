@@ -116,7 +116,7 @@
 }
 @keyframes toss {
   0% {
-    transform: translate(-90px, -95px) rotate(-55deg);
+    transform: translate(-50px, -55px) rotate(-40deg) scale(0.48);
   }
   45% {
     transform: translateY(0) rotate(16deg);
@@ -412,7 +412,8 @@
 }
 @keyframes dock {
   from {
-    transform: translateX(min(4vw, 28px));
+    transform: translate(min(4vw, 54px), 14px);
+    opacity: 0.4;
   }
 }
 [data-moving] [data-arrive] .nova {
@@ -425,7 +426,7 @@
   animation: spin 3s ease-out;
 }
 [data-moving] [data-arrive] .cluster {
-  animation: light 1s 1s both;
+  animation: light 1s 1.45s both;
 }
 [data-moving] [data-arrive] .phases svg {
   animation: light 0.55s both;
@@ -444,7 +445,7 @@
 }
 [data-moving] [data-arrive] .email-row,
 [data-moving] [data-arrive] .contact-socials {
-  animation: dock 0.65s 0.5s both;
+  animation: dock 0.75s 0.35s both;
 }
 [data-moving] [data-arrive] .contact-socials {
   animation-delay: 0.72s;
@@ -547,8 +548,8 @@
 }
 @keyframes launch-card {
   from {
-    transform: translate(var(--throw, -6%), 14px) scale(0.91);
-    opacity: 0.65;
+    transform: translate(var(--throw, -9%), 24px) scale(0.84);
+    opacity: 0.45;
   }
   74% {
     transform: translate(0, -3px) scale(1);
@@ -558,7 +559,7 @@
   --throw: 6%;
 }
 [data-moving] .features article[data-arrive] > :not(.launch) {
-  animation: launch-card 0.6s 0.36s backwards;
+  animation: launch-card 0.68s 0.4s backwards;
 }
 @media (max-width: 950px) {
   .features article {
@@ -580,5 +581,69 @@
   }
   #skills dd .evidence a {
     justify-content: flex-start;
+  }
+}
+#contact .copy-status {
+  min-height: 1.62em;
+  margin: 0;
+}
+#contact .contact-socials {
+  margin-top: 0;
+}
+#certifications > div {
+  gap: 0.5rem 2rem;
+}
+#achievements .prize {
+  text-wrap: balance;
+}
+@media (max-width: 950px) {
+  .features article .launch,
+  .features article:has(.preview) .launch {
+    width: min(100%, 340px);
+    max-width: none;
+    justify-content: space-between;
+  }
+  .features article:has(.preview) .rotor {
+    max-width: none;
+  }
+  .features article:has(.preview) .chart {
+    max-width: none;
+  }
+  .launch .chart {
+    width: 46%;
+  }
+  .launch .rotor {
+    width: 44%;
+  }
+  .features article:nth-child(even) .launch {
+    flex-direction: row-reverse;
+  }
+  .features article,
+  .features article:has(.preview) {
+    gap: 1rem;
+  }
+  .email-row,
+  .contact-socials {
+    column-gap: 1rem;
+  }
+  #certifications > div {
+    align-items: baseline;
+  }
+}
+@media (max-width: 380px) {
+  #contact .email-row {
+    column-gap: 0;
+  }
+  #contact .contact-email {
+    font-size: 0.81rem;
+  }
+  .filters {
+    font-size: 0.8rem;
+    column-gap: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crossing {
+    display: none;
   }
 }

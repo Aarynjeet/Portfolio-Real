@@ -10,7 +10,7 @@
   color: var(--white);
   background: var(--ink);
   font:
-    500 17px/1.62 'Manrope Variable',
+    500 17px/1.62 system-ui,
     sans-serif;
   scroll-padding-top: 100px;
   scrollbar-color: #a3aec6 var(--ink);
@@ -116,16 +116,6 @@ article {
   margin-top: 2rem;
   padding: 3rem 0;
 }
-.features article:has(.preview) {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 5%;
-  align-items: center;
-  min-height: 72vh;
-}
-.features article:not(:has(.preview)) {
-  padding-block: 7vh;
-}
 .preview {
   display: block;
 }
@@ -178,8 +168,7 @@ body:has(dialog[open]) {
 }
 .close {
   float: right;
-  position: sticky;
-  top: 12px;
+  position: relative;
   margin-left: 5px;
 }
 .inside p {
@@ -203,7 +192,7 @@ body:has(dialog[open]) {
 }
 
 :root {
-  --run: min(37svh, 32vw);
+  --run: clamp(180px, 32svh, 32vw);
   --title: clamp(2.4rem, 4.7vw, 4.8rem);
 }
 header {
@@ -411,7 +400,7 @@ small {
   :root {
     --margin: 6vw;
     font-size: 16px;
-    --run: min(32svh, 64vw);
+    --run: min(24svh, 50vw);
     scroll-padding-top: 74px;
   }
   header {
@@ -496,5 +485,78 @@ small {
   .crossing {
     top: calc(100% - 16svh);
     height: calc(var(--run) + 16svh + var(--title) * 1.06 + 14px);
+  }
+}
+#top .actions {
+  flex-wrap: nowrap;
+  gap: clamp(0.35rem, 1.2vw, 1.1rem);
+}
+#top .primary {
+  white-space: nowrap;
+}
+#top .discipline {
+  text-wrap: balance;
+}
+@media (max-width: 1060px) {
+  #top .primary {
+    font-size: 0.93rem;
+    padding: 0.8rem 1rem;
+  }
+}
+@media (max-width: 365px), (min-width: 761px) and (max-width: 890px) {
+  #top .primary {
+    font-size: 0.86rem;
+    padding: 0.74rem 0.72rem;
+  }
+  #top .actions {
+    gap: 0.25rem;
+  }
+}
+@media (min-width: 761px) and (max-width: 970px) and (orientation: portrait) {
+  #top {
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 2svh;
+    padding-block: 3svh 6rem;
+  }
+  #top .actions {
+    justify-content: center;
+  }
+  #top h1 {
+    font-size: clamp(3rem, 8.5vw, 5rem);
+  }
+  #top h1 em {
+    display: inline;
+  }
+  #top p {
+    margin-inline: auto;
+  }
+  #top .horse {
+    width: 100%;
+  }
+  #top .horse canvas {
+    height: min(48svh, 64vw);
+  }
+  #about {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 6%;
+  }
+}
+@media (max-width: 420px) {
+  #top .discipline {
+    font-size: clamp(0.78rem, 3.65vw, 0.92rem);
+  }
+  #top .actions {
+    margin-top: 1rem;
+  }
+  #top h1 {
+    font-size: 15.4vw;
+  }
+}
+@media (max-width: 950px) {
+  section {
+    padding-block: clamp(2.4rem, 6svh, 4.5rem);
   }
 }

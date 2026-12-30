@@ -6,7 +6,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const portrait = existsSync('public/images/portrait.jpg')
-const publicResume = false
 const assets = [
   '404.html',
   'manrope-license.txt',
@@ -15,10 +14,9 @@ const assets = [
   'sitemap.xml',
   'CNAME',
   '.nojekyll',
-
+  'resume.pdf',
   'orbit.svg',
 ]
-if (publicResume) assets.push('resume.pdf')
 const entries = JSON.parse(
   readFileSync('content.md', 'utf8').split('~~~projects')[1].split('~~~')[0],
 )
@@ -61,7 +59,6 @@ function markup(classic: boolean) {
     jsx: 'automatic',
     define: {
       __HAS_PORTRAIT__: String(portrait),
-      __PUBLIC_RESUME__: String(publicResume),
     },
     bundle: true,
     packages: 'external',
@@ -78,7 +75,7 @@ function markup(classic: boolean) {
 export default defineConfig({
   build: { rollupOptions: { input: ['index.html', 'classic/index.html'] } },
   publicDir: false,
-  define: { __HAS_PORTRAIT__: portrait, __PUBLIC_RESUME__: publicResume },
+  define: { __HAS_PORTRAIT__: portrait },
   server: {
     fs: {
       deny: [

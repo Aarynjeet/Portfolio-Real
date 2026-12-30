@@ -31,8 +31,14 @@ function letters(title: HTMLElement) {
   const ctx = mask.getContext('2d', { willReadFrequently: true })!
   ctx.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily
   ctx.letterSpacing = css.letterSpacing
-  ctx.textBaseline = 'middle'
-  ctx.fillText(title.textContent!, 0, (mask.height - 14) * 0.53)
+  // Use the font's actual ascent/descent and the heading's computed line box.
+  const metrics = ctx.measureText(title.textContent!)
+  const baseline =
+    (parseFloat(css.lineHeight) +
+      metrics.fontBoundingBoxAscent -
+      metrics.fontBoundingBoxDescent) /
+    2
+  ctx.fillText(title.textContent!, 0, baseline)
   const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data
   const points: number[][] = []
   const step = innerWidth < 700 ? 2 : 3
@@ -74,20 +80,23 @@ export function Sky({
       if (!lane) return
       const view = surface(lane)
       if (!view) return finish()
-      const { g, w, h } = view
+      const { g, w } = view
       const end = title.getBoundingClientRect(),
         base = lane.getBoundingClientRect()
-      const size = Math.min(w / 710, (h - end.height) / 415)
-      const y = (h - end.height) * (0.49 + 0.1 * ease((t - 1.1) / 0.72))
-      stars(g, w, h - end.height - 12, t * 0.6)
-      const stop = end.left - base.left + size * 144
-      const x = stop + (w - size * 115 - stop) * (1 - ease((t - 0.42) / 1.46))
-      const skid = ease((t - 1.51) / 0.36)
+      const room = end.top - base.top
+      const size = Math.min(w / 610, room / 430)
+      const skid = ease((t - 1.42) / 0.42)
+      const stop = end.left - base.left + size * 147
+      const travel = ease((t - 0.36) / 1.5)
+      const x = stop + (w - size * 201 - stop) * (1 - travel)
+      const y =
+        room * 0.56 + (room * 0.44 - size * 119) * ease((t - 0.88) / 0.88)
+      stars(g, w, room - 10, t * 0.6)
       g.save()
       g.translate(x, y)
       g.scale(-1, 1)
       g.rotate(0.16 * skid)
-      pegasus(
+      const [hoofX, hoofY] = pegasus(
         g,
         0.26 + Math.max(0, Math.min(1.37, t - 0.43)) * 1.85,
         size,
@@ -97,25 +106,37 @@ export function Sky({
         1 - ease((t - 1.77) / 0.38),
       )
       g.restore()
+      if (t < 1.5) return
+      const a = skid * 0.16
+      const sourceX = x - hoofX * Math.cos(a) + hoofY * Math.sin(a)
+      const sourceY = y + hoofY * Math.cos(a) + hoofX * Math.sin(a)
+      // Thin, tapering skid marks under the forefeet, in the empty crossing.
+      for (let i = 0; i < 12; i++) {
+        g.globalAlpha = skid * (1 - ease((t - 1.8) / 0.35))
+        g.strokeStyle = i % 4 ? '#5C93FF' : '#EEF1F7'
+        g.beginPath()
+        g.moveTo(sourceX, sourceY)
+        g.lineTo(sourceX + size * (36 + i * 17), sourceY - size * (i % 4) * 6)
+        g.stroke()
+      }
+      g.globalAlpha = 1
       if (t < 1.58) return
-      const p = unit((t - 1.58) / 0.91)
+      const p = unit((t - 1.58) / 0.79)
       points.forEach(([tx, ty], i) => {
         const u = ease((p - (i % 17) * 0.009) / 0.85)
         const arc = Math.sin(u * Math.PI)
-        const dx =
-          stop - size * 85 + (end.left - base.left + tx - stop + size * 85) * u
-        const dy =
-          y + size * 112 + (end.top - base.top + ty - y - size * 112) * u
+        const dx = sourceX + (end.left - base.left + tx - sourceX) * u
+        const dy = sourceY + (end.top - base.top + ty - sourceY) * u
         g.globalAlpha = unit(p * 8) * (1 - ease((t - 2.38) / 0.2))
         g.fillStyle = i % 4 || p > 0.74 ? '#EEF1F7' : '#5C93FF'
         g.fillRect(
-          dx + arc * Math.sin(i * 12) * size * 165,
-          dy - arc * (0.5 + Math.cos(i * 7) * 0.75) * size * 125,
+          dx + arc * (48 + Math.sin(i * 12) * 112) * size,
+          dy - arc * (0.56 + Math.cos(i * 7) * 0.48) * size * 125,
           2,
           2,
         )
       })
-      title.style.opacity = String(ease((t - 2.28) / 0.3))
+      title.style.opacity = String(ease((t - 2.35) / 0.2))
     }
     function draw(now: number) {
       frame = 0
@@ -130,19 +151,21 @@ export function Sky({
           stars(g, w, h, time)
           const fly = returning && active ? ease(elapsed / 1.55) : 1
           g.translate(
-            w * (0.51 - (1 - fly) * 0.85),
+            w * (0.51 - (1 - fly) * 0.25),
             h * (0.54 + Math.sin(fly * Math.PI) * 0.12),
           )
           pegasus(
             g,
             returning && active ? Math.min(1.55, time) : time,
-            Math.min(w / 420, h / 430),
+            Math.min(w / 430, h / 455) * (returning ? 0.36 + 0.64 * fly : 1),
             -0.45 +
               yaw.current +
               (active && !returning ? Math.sin(time * 0.35) * 0.3 : 0),
             returning
               ? active
-                ? 1 - 0.32 * ease((elapsed - 1.55) / 0.5)
+                ? 0.62 +
+                  0.38 * ease(elapsed / 0.45) -
+                  0.32 * ease((elapsed - 1.55) / 0.5)
                 : 0.68
               : 1,
             0,

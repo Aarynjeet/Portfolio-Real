@@ -10,6 +10,7 @@ playwright-report/
 
 # Keep private source materials out of version control
 *.pdf
+!/public/resume.pdf
 
 private/
 references/

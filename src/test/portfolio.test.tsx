@@ -38,7 +38,7 @@ describe('portfolio content and destinations', () => {
     }
   })
 
-  it('offers the public profiles and the resume request', () => {
+  it('offers the public profiles and the resume links', () => {
     render(<App />)
     expect(
       screen.getAllByRole('link', { name: 'GitHub' })[0].getAttribute('href'),
@@ -47,9 +47,26 @@ describe('portfolio content and destinations', () => {
       screen.getAllByRole('link', { name: 'LinkedIn' })[0].getAttribute('href'),
     ).toBe(links.linkedin)
     expect(
-      screen.getByText('Request my resume').getAttribute('href'),
-    ).toContain('mailto:')
-    expect(document.querySelector('a[href$="resume.pdf" i]')).toBeNull()
+      screen.getByRole('link', { name: 'View Resume' }).getAttribute('href'),
+    ).toBe('/resume.pdf')
+    expect(
+      screen
+        .getByRole('link', { name: 'Download Resume' })
+        .getAttribute('download'),
+    ).toBe('resume.pdf')
+  })
+
+  it('links the same PDF from the Classic intro and Resume section', () => {
+    const { container } = render(<App classic />)
+    for (const selector of ['#top aside', '#resume']) {
+      const group = within(container.querySelector<HTMLElement>(selector)!)
+      const view = group.getByRole('link', { name: 'View Resume' })
+      expect(view.getAttribute('href')).toBe('/resume.pdf')
+      expect(view.getAttribute('target')).toBe('_blank')
+      const download = group.getByRole('link', { name: 'Download Resume' })
+      expect(download.getAttribute('href')).toBe('/resume.pdf')
+      expect(download.getAttribute('download')).toBe('resume.pdf')
+    }
   })
 
   it('filters the work and keeps ongoing research unlinked', async () => {

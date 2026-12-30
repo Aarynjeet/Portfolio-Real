@@ -77,6 +77,7 @@ function horse(t: number, brake: number) {
     }),
   )
 
+  const forefeet: number[][] = []
   const leg = (
     x: number,
     y: number,
@@ -105,6 +106,7 @@ function horse(t: number, brake: number) {
       st.push([px, py, z, r, r])
     })
     st.push([px + Math.sin(a3) * 8, py - Math.cos(a3) * 8, z, 7, 6])
+    if (!hind) forefeet.push(st.at(-1)!.slice(0, 3))
     tube(st, 5)
   }
   leg(-66, 4, -19, 0.6, true)
@@ -113,7 +115,9 @@ function horse(t: number, brake: number) {
   leg(56, -6, 18, 2.7, false)
   ;[-1, 1].forEach((side) => {
     const w = (x: number, s: number) => {
-      const phi = 0.55 + 0.6 * Math.sin(t - s * 0.008)
+      const phi =
+        (0.55 + 0.6 * Math.sin(t - s * 0.008)) * (1 - brake) +
+        brake * (1.06 - s * 0.0015)
       return [x, 30 + bob + Math.sin(phi) * s, side * (20 + Math.cos(phi) * s)]
     }
     const lead = [w(44, 0), w(36, 55), w(12, 115), w(-30, 165), w(-90, 205)]
@@ -149,7 +153,7 @@ function horse(t: number, brake: number) {
       wing: true,
     })
   }
-  return { faces, joints }
+  return { faces, joints, forefeet }
 }
 
 const random = (i: number) => {
@@ -195,7 +199,7 @@ export function pegasus(
     const k = 800 / (800 - D)
     return [X * k * scale, -(Y - 25) * k * scale, D, X, Y]
   }
-  const { faces, joints } = horse(time * 7, brake)
+  const { faces, joints, forefeet } = horse(time * 7, brake)
   if (assembly > 0.45)
     faces
       .map((f) => ({ q: f.p.map(project), wing: f.wing }))
@@ -262,4 +266,6 @@ export function pegasus(
     g.fillRect(p[0], p[1], 2 + (i % 2), 2)
   }
   g.globalAlpha = 1
+  // The leading hoof is the source of the skid, even as the model rotates.
+  return forefeet.map(project).sort((a, b) => b[0] - a[0])[0]
 }

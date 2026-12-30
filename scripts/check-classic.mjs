@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
@@ -130,6 +131,43 @@ try {
   }
   assert.deepEqual(text[0], text[1])
   console.log('No-JS section text parity passed')
+  const approved = readFileSync('public/resume.pdf')
+  const response = await p.request.get(base + '/resume.pdf')
+  assert.equal(response.status(), 200)
+  assert.match(response.headers()['content-type'], /^application\/pdf/)
+  assert(
+    approved.equals(await response.body()),
+    'Served PDF differs from the approved copy',
+  )
+  for (const route of ['/', '/classic']) {
+    await p.goto(base + route + '#resume')
+    await p.waitForSelector('.filters')
+    for (const selector of route === '/'
+      ? ['#resume']
+      : ['#resume', '#top aside']) {
+      const scope = p.locator(selector)
+      const [view] = await Promise.all([
+        p.waitForEvent('popup'),
+        scope.getByRole('link', { name: 'View Resume' }).click(),
+      ])
+      await view.waitForURL(base + '/resume.pdf', {
+        waitUntil: 'commit',
+        timeout: 5000,
+      })
+      await view.close()
+      const [file] = await Promise.all([
+        p.waitForEvent('download'),
+        scope.getByRole('link', { name: 'Download Resume' }).click(),
+      ])
+      assert.equal(file.suggestedFilename(), 'resume.pdf')
+      assert(
+        approved.equals(readFileSync(await file.path())),
+        'Download differs from the approved copy',
+      )
+      await file.delete()
+    }
+  }
+  console.log('PDF viewing and byte-identical downloads passed in both views')
   const fallback = await browser.newPage()
   await fallback.addInitScript(() => {
     const context = HTMLCanvasElement.prototype.getContext

@@ -22,7 +22,9 @@ Add verified certifications to the certifications array. Provide name and issuer
 
 Add an approved portrait at `public/images/portrait.jpg` and rebuild. Remove private metadata first. A missing or failed image leaves the faceted silhouette.
 
-Keep the private résumé outside the repository. Produce a new sanitized PDF without street address, telephone numbers, grades or private links. Inspect all pages, extracted text, hidden layers, annotations, attachments, embedded URLs and document metadata. Obtain explicit publication approval before adding the sanitized file as `public/resume.pdf`. PDFs are ignored by Git. Only after approval, set publicResume to true in `vite.config.ts`, include the approved copy in the release build and verify the download. Never add a private original to source control.
+The owner approved the current `public/resume.pdf` for publication unchanged. Git makes a single exception for this path. Vite serves it at `/resume.pdf` and copies it to the production build. Both routes use the shared View Resume and Download Resume links. Keep personal details confined to the PDF. Never copy its phone number into Markdown, HTML, test fixtures or source code.
+
+Keep private versions outside the repository. Obtain approval for a replacement before changing the file. Run the production build and browser checks below to verify that the served and downloaded bytes match the approved file.
 
 ## Local checks
 
