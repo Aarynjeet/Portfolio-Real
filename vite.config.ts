@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite'
 const portrait = existsSync('public/images/portrait.jpg')
 const assets = [
   '404.html',
+  'celestial-license.txt',
   'manrope-license.txt',
   'bodoni-license.txt',
   'robots.txt',

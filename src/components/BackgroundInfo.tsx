@@ -1,4 +1,5 @@
-import { Moons, Nova, Binary } from './Observatory'
+import { Space } from './Space'
+import { Moons, Nova } from './Observatory'
 import { useEffect, useState, useRef, useLayoutEffect } from 'react'
 import { certifications, roles, site } from '../data/site'
 import { work } from '../data/work'
@@ -218,6 +219,7 @@ export function BackgroundInfo({
   return (
     <>
       <section id="skills">
+        {!classic && <Space object="horizon" />}
         <h2>Technical skills</h2>
         {enhanced && <p>Choose a skill to see where I used it.</p>}
         <div className="atlas">
@@ -312,7 +314,7 @@ export function BackgroundInfo({
           </p>
           <p>{site.leadership.description}</p>
         </div>
-        {!classic && <Binary />}
+        {!classic && <Space object="galaxies" />}
       </section>
       {certifications.length > 0 && (
         <section id="certifications">

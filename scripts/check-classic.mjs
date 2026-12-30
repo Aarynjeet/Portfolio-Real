@@ -93,7 +93,14 @@ try {
       Math.round((await p.locator('#' + id).boundingBox()).y),
     )
     if (id !== 'top') assert.equal(target, '/#' + id)
-    await p.locator('.switch').click()
+    // Locator auto-scroll can move the page behind the sticky header,
+    // changing the selected section before the pointer goes down.
+    const link = await p.locator('.switch').boundingBox()
+    assert(
+      link && link.y >= 0 && link.y + link.height <= p.viewportSize().height,
+    )
+    await p.mouse.click(link.x + link.width / 2, link.y + link.height / 2)
+    await p.waitForURL((u) => u.pathname === '/')
     await p.waitForSelector('.horse canvas')
     if (id !== 'top') assert.equal(new URL(p.url()).hash, '#' + id)
     await p.waitForSelector('.filters')

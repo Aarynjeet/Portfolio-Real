@@ -1,3 +1,4 @@
+import { Space } from './components/Space'
 import { Launch, Chart } from './components/Launch'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from './components/Icon'
@@ -166,7 +167,7 @@ function Showcase({
           >
             {!classic && !list && (
               <div className="launch">
-                <Chart id={p.id} />
+                <Space object={p.id} />
               </div>
             )}
             {enhanced && !list && p.media && (

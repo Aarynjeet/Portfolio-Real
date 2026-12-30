@@ -55,7 +55,17 @@ try {
       )
     const lane = page.locator('.crossing')
     await capture('top')
-    await cross()
+    for (let i = 0; i < 24 && (await lane.isHidden()); i++) {
+      await page.mouse.wheel(0, 22)
+      await page.waitForTimeout(52)
+    }
+    assert.equal(
+      await page
+        .locator('#top>div')
+        .first()
+        .evaluate((el) => getComputedStyle(el).opacity),
+      '1',
+    )
     await lane.waitFor({ state: 'visible' })
     const started = Date.now()
     const landing = await page.locator('#about h2').boundingBox()
@@ -109,6 +119,19 @@ try {
     )
     console.log(width, 'headless crossing fps', fps)
     await lane.waitFor({ state: 'hidden' })
+    await jump('#top')
+    await page.waitForTimeout(140)
+    const distance = Math.round(
+      (await page.locator('#about h2').boundingBox()).y - 105,
+    )
+    await page.mouse.wheel(0, distance)
+    await lane.waitFor({ state: 'visible' })
+    await page.waitForTimeout(850)
+    await capture('flick')
+    assert(await lane.isVisible())
+    await page.waitForTimeout(700)
+    await capture('skid')
+    await lane.waitFor({ state: 'hidden' })
     const ids = await page
       .locator('main section:not(#top)')
       .evaluateAll((nodes) => nodes.map((n) => n.id))
@@ -127,9 +150,32 @@ try {
           await jump('[data-project="' + key + '"]')
           await page.waitForTimeout(620)
           await capture(key)
+          const object = page.locator('[data-space="' + key + '"]')
+          await object.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+          await page.waitForTimeout(220)
+          if (key === 'coursework')
+            await object.hover({ position: { x: 20, y: 20 } })
+          await object.screenshot({
+            path: out + '/' + width + '-object-' + key + '.jpg',
+          })
         }
       }
+      if (id === 'leadership') {
+        await page
+          .locator('.galaxies')
+          .evaluate((el) => el.scrollIntoView({ block: 'center' }))
+        await page.waitForTimeout(400)
+        await capture('galaxies')
+      }
       if (id === 'skills') {
+        await page.waitForSelector('.transfer i', { state: 'attached' })
+        await page.waitForTimeout(360)
+        await capture('spiral')
+        await page.waitForTimeout(790)
+        await capture('flight')
+        await page.mouse.wheel(0, 260)
+        await page.waitForTimeout(320)
+        await capture('settle')
         await page.getByRole('button', { name: 'React', exact: true }).click()
         await page.waitForTimeout(480)
         await capture('matched')

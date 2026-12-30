@@ -74,28 +74,3 @@ export function Nova() {
     </svg>
   )
 }
-export function Binary() {
-  return (
-    <svg aria-hidden="true" className="binary" viewBox="-160 -138 320 276">
-      <g className="cluster">
-        {Array.from({ length: 42 }, (_, i) => {
-          const d = 76 + Math.sin(i * 71) * 28
-          return (
-            <circle
-              key={i}
-              cx={Math.sin(i * 2.4) * d * 1.4}
-              cy={Math.cos(i * 2.4) * d}
-              r={i % 5 ? 1.6 : 3.1}
-              fill={i % 3 ? '#EEF1F7' : '#5C93FF'}
-            />
-          )
-        })}
-      </g>
-      <circle r="42" stroke="#2A59C0" fill="none" strokeDasharray="2 4" />
-      <g className="pair">
-        <circle cx="34" cy="-24" r="12" fill="#5C93FF" />
-        <circle cx="-34" cy="24" r="8" fill="#EEF1F7" />
-      </g>
-    </svg>
-  )
-}

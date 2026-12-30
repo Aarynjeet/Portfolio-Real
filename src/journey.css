@@ -193,7 +193,6 @@ body:has(dialog[open]) {
 
 :root {
   --run: clamp(1rem, 3svh, 2rem);
-  --stage: min(64svh, 60vw);
   --title: clamp(2.4rem, 4.7vw, 4.8rem);
 }
 header {
@@ -336,11 +335,10 @@ p {
   color: var(--muted);
 }
 .crossing {
-  position: absolute;
-  left: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: calc(var(--stage) + var(--title) * 1.06 + 14px);
-  top: calc(100% + var(--run) - var(--stage));
+  height: 100%;
   z-index: 1;
   pointer-events: none;
 }
@@ -401,7 +399,6 @@ small {
   :root {
     --margin: 6vw;
     font-size: 16px;
-    --stage: min(40svh, 85vw);
     scroll-padding-top: 74px;
   }
   header {
@@ -466,17 +463,15 @@ small {
 #about {
   scroll-margin-top: calc(-1 * var(--run));
 }
-#top:has(.crossing:not([hidden])) > :not(.crossing) {
+#top:has(.crossing:not([hidden])) > :is(.horse, .scroll),
+#about[data-running] .eclipse {
   opacity: var(--hero-opacity, 0);
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  #top:has(.crossing:not([hidden])) > div:first-child {
-    opacity: 1;
-    pointer-events: auto;
+  #about[data-running] .interests {
+    visibility: hidden;
   }
-}
-@media (max-width: 760px) {
   :root header {
     gap: 0;
     flex-wrap: nowrap;

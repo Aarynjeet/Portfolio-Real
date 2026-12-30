@@ -72,9 +72,12 @@ export function Sky({
       last = 0
     let points: number[][] = []
     const heroSection = canvas.closest('section')!
+    const about = title.closest('section')!
+    const copy = heroSection.firstElementChild!
     function finish() {
       if (!start) return
       heroSection.style.removeProperty('--hero-opacity')
+      about.removeAttribute('data-running')
       start = 0
       title.style.removeProperty('opacity')
       if (lane) lane.hidden = true
@@ -84,24 +87,69 @@ export function Sky({
       const view = surface(lane)
       if (!view) return finish()
       const { g, w } = view
+      g.save()
       heroSection.style.setProperty(
         '--hero-opacity',
         String(1 - ease(t / 0.2) + ease((t - 2.62) / 0.3)),
       )
-      const end = title.getBoundingClientRect(),
-        base = lane.getBoundingClientRect()
+      const end = title.getBoundingClientRect()
+      const base = lane.getBoundingClientRect()
+      const intro = copy.getBoundingClientRect()
+      const body = title.parentElement!.getBoundingClientRect()
+      const mobile = w <= 760
       const room = end.top - base.top
-      const size = Math.min(
-        w / 610,
-        room / 430,
-        Math.max(0.5, (end.top - 74) / 395),
-      )
       const skid = ease((t - 1.42) / 0.42)
-      const stop = end.left - base.left + size * 147
       const travel = ease((t - 0.36) / 1.5)
+      // Descend below the hero buttons before crossing the left column.
+      // When a flick consumes that space, run alongside the About copy.
+      const side = 1 - ease((room - 160) / 180)
+      const deep = mobile && room < 74
+      about.toggleAttribute('data-running', deep || (!mobile && side > 0))
+      const floor = about.getBoundingClientRect().bottom
+      const strip = deep
+        ? about.querySelector('.interests')!.getBoundingClientRect().top
+        : 0
+      const ceiling = Math.max(74, strip)
+      const bottom = deep ? Math.min(innerHeight, floor) : end.bottom + 24
+      const clear = Math.max(80, intro.bottom + 8)
+      const full = Math.min(
+        w / 610,
+        (innerHeight * 0.64) / 430,
+        Math.max(0, room - 80) / 390,
+      )
+      const lower = Math.min(full, Math.max(0.24, (room - clear) / 375))
+      const shrink = ease((travel - 0.08) / 0.32)
+      const normal = full + (lower - full) * shrink
+      const right = mobile ? 14 : body.right + 16
+      const sideSize = Math.min(
+        (w - right) / 580,
+        mobile
+          ? Math.max(0.18, (bottom - ceiling) / 365)
+          : Math.max(0.2, Math.min(innerHeight, floor) - 95) / 425,
+      )
+      const size = normal * (1 - side) + sideSize * side
+      const stop =
+        (end.left + size * 147) * (1 - side) + (right + size * 166) * side
       const x = stop + (w - size * 201 - stop) * (1 - travel)
-      const y = room - size * (175 - 56 * ease((t - 0.88) / 0.88))
-      stars(g, w, room - 10, t * 0.6)
+      const beside = mobile
+        ? ceiling + (bottom - ceiling) * 0.59
+        : Math.min(floor - size * 134, Math.max(112 + size * 212, room + 45))
+      const y = (room - size * (155 - 39 * skid)) * (1 - side) + beside * side
+      // Keep the sky outside both text blocks, even during a resize.
+      g.beginPath()
+      g.rect(0, 0, w, floor)
+      g.clip()
+      g.beginPath()
+      g.rect(0, 0, w, innerHeight)
+      g.rect(0, 0, intro.right + 8, Math.max(0, intro.bottom + 4))
+      g.rect(
+        0,
+        end.bottom + 25,
+        body.right + 6,
+        Math.max(0, (deep ? strip : innerHeight) - end.bottom - 25),
+      )
+      g.clip('evenodd')
+      stars(g, w, Math.max(0, room - 10), t * 0.6)
       g.save()
       g.translate(x, y)
       g.scale(-1, 1)
@@ -116,7 +164,7 @@ export function Sky({
         1 - ease((t - 1.77) / 0.38),
       )
       g.restore()
-      if (t < 1.5) return
+      if (t < 1.5) return g.restore()
       const a = skid * 0.16
       const sourceX = x - hoofX * Math.cos(a) + hoofY * Math.sin(a)
       const sourceY = y + hoofY * Math.cos(a) + hoofX * Math.sin(a)
@@ -130,7 +178,7 @@ export function Sky({
         g.stroke()
       }
       g.globalAlpha = 1
-      if (t < 1.58) return
+      if (t < 1.58) return g.restore()
       const p = unit((t - 1.58) / 0.6)
       points.forEach(([tx, ty], i) => {
         const u = ease((p - (0.32 * tx) / end.width - (i % 13) * 0.009) / 0.57)
@@ -146,6 +194,7 @@ export function Sky({
           w < 700 ? 1.45 : 2.25,
         )
       })
+      g.restore()
       title.style.opacity = String(ease((t - 2.66) / 0.22))
     }
     function draw(now: number) {
@@ -195,29 +244,37 @@ export function Sky({
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw)
     }
+    let jumping = false
+    function jump() {
+      jumping = true
+      armed = false
+      finish()
+      requestAnimationFrame(() => {
+        jumping = false
+        if (scrollY === 0) armed = true
+      })
+    }
+    function anchor(e: MouseEvent) {
+      if ((e.target as Element).closest('a[href^="#"]')) jump()
+    }
     function position() {
       const box = canvas.getBoundingClientRect()
       visible = box.bottom > 0 && box.top < innerHeight
       if (returning && box.top >= innerHeight) elapsed = 0
       if (lane) {
         const top = title.getBoundingClientRect().top
-        if (top > innerHeight) {
+        if (scrollY === 0 || top > innerHeight) {
           armed = true
           finish()
         }
-        if (
-          top < Math.max(155, innerHeight * 0.37) ||
-          (location.hash === '#about' &&
-            title.parentElement!.parentElement!.getBoundingClientRect().top <=
-              110)
-        ) {
+        if (about.getBoundingClientRect().bottom < 100 || jumping) {
           armed = false
           finish()
         }
         if (
           active &&
           armed &&
-          top <= innerHeight - title.offsetHeight * 0.72 &&
+          top <= innerHeight - title.offsetHeight &&
           scrollY > 0
         ) {
           armed = false
@@ -230,7 +287,7 @@ export function Sky({
       schedule()
     }
     function reset() {
-      if (lane) finish()
+      if (start) points = letters(title)
       position()
     }
     let drag: number | undefined
@@ -250,13 +307,17 @@ export function Sky({
     canvas.onpointerup = canvas.onpointercancel = () => {
       drag = undefined
     }
-    if (lane) heroSection.addEventListener('focusin', finish)
+    if (lane) {
+      document.addEventListener('click', anchor, true)
+      window.addEventListener('hashchange', jump)
+    }
     position()
     window.addEventListener('scroll', position, { passive: true })
     window.addEventListener('resize', reset)
     document.addEventListener('visibilitychange', reset)
     return () => {
-      heroSection.removeEventListener('focusin', finish)
+      document.removeEventListener('click', anchor, true)
+      window.removeEventListener('hashchange', jump)
       cancelAnimationFrame(frame)
       if (lane) finish()
       window.removeEventListener('scroll', position)
