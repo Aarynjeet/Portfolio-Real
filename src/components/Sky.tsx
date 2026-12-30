@@ -1,154 +1,242 @@
 import { useEffect, useRef } from 'react'
-export function Sky({ active }: { active: boolean }) {
-  const sky = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (
-      typeof ResizeObserver === 'undefined' ||
-      !active ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return
-    const node = sky.current!
-    const fallback = () => {
-      if (!disposed)
-        location.replace(
-          '/classic' +
-            (location.hash ||
-              (document
-                .querySelector('.rail [aria-current]')
-                ?.getAttribute('href') ??
-                '')),
-        )
+import { pegasus, stars } from '../sky'
+
+const unit = (v: number) => Math.min(1, Math.max(0, v))
+const ease = (v: number) => unit(v) ** 2 * (3 - 2 * unit(v))
+
+function surface(canvas: HTMLCanvasElement) {
+  const g = canvas.getContext('2d')
+  if (!g) return
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    d = Math.min(1.6, devicePixelRatio)
+  if (
+    canvas.width !== Math.round(w * d) ||
+    canvas.height !== Math.round(h * d)
+  ) {
+    canvas.width = Math.round(w * d)
+    canvas.height = Math.round(h * d)
+  }
+  g.setTransform(d, 0, 0, d, 0, 0)
+  g.clearRect(0, 0, w, h)
+  return { g, w, h }
+}
+
+// Sample the same font and baseline as the final HTML heading once per crossing.
+function letters(title: HTMLElement) {
+  const css = getComputedStyle(title)
+  const mask = document.createElement('canvas')
+  mask.width = title.offsetWidth
+  mask.height = title.offsetHeight
+  const ctx = mask.getContext('2d', { willReadFrequently: true })!
+  ctx.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily
+  ctx.letterSpacing = css.letterSpacing
+  ctx.textBaseline = 'middle'
+  ctx.fillText(title.textContent!, 0, mask.height * 0.52)
+  const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data
+  const points: number[][] = []
+  const step = innerWidth < 700 ? 2 : 3
+  for (let y = 0; y < mask.height; y += step)
+    for (let x = 0; x < mask.width; x += step) {
+      if (pixels[(y * mask.width + x) * 4 + 3] > 100) points.push([x, y])
     }
-    node.addEventListener('webglcontextlost', fallback, true)
+  return points
+}
+
+export function Sky({
+  active,
+  returning = false,
+}: {
+  active: boolean
+  returning?: boolean
+}) {
+  const hero = useRef<HTMLCanvasElement>(null)
+  const path = useRef<HTMLCanvasElement>(null)
+  const yaw = useRef(0)
+  useEffect(() => {
+    const canvas = hero.current!,
+      lane = path.current
+    const title = document.querySelector<HTMLElement>('#about h2')!
     let frame = 0,
-      disposed = false,
-      last = 0,
-      p = 0,
-      speed = 0
-    let draw: ReturnType<typeof import('../sky').createStars> | undefined
-    const clamp = (n: number) => Math.min(1, Math.max(0, n))
-    const ease = (n: number) => n * n * (3 - 2 * n)
-    let about = 0,
-      work = 0,
-      skills = 0,
-      education = 0,
-      awards = 0,
-      end = 0
-    function measure() {
-      about = document.getElementById('about')!.offsetTop
-      work = document.getElementById('projects')!.offsetTop
-      skills = document.getElementById('skills')!.offsetTop
-      education = document.getElementById('education')!.offsetTop
-      awards = document.getElementById('achievements')!.offsetTop
-      end = document.getElementById('contact')!.offsetTop
-      draw?.resize()
-      position()
+      start = 0,
+      armed = false,
+      visible = false,
+      elapsed = 0,
+      last = 0
+    let points: number[][] = []
+    function finish() {
+      start = 0
+      title.style.removeProperty('opacity')
+      if (lane) lane.hidden = true
+    }
+    function crossing(t: number) {
+      if (!lane) return
+      const view = surface(lane)
+      if (!view) return finish()
+      const { g, w, h } = view
+      const end = title.getBoundingClientRect(),
+        base = lane.getBoundingClientRect()
+      const size = Math.min(w / 610, (h - end.height) / 415)
+      const y = (h - end.height) * 0.56
+      const stop = end.left - base.left + size * 144
+      const x = stop + (w - size * 175 - stop) * (1 - ease((t - 0.42) / 1.46))
+      const skid = ease((t - 1.51) / 0.36)
+      g.save()
+      g.translate(x, y)
+      g.scale(-1, 1)
+      g.rotate(0.16 * skid)
+      pegasus(
+        g,
+        0.26 + Math.max(0, Math.min(1.37, t - 0.43)) * 1.85,
+        size,
+        -0.23,
+        ease(t / 0.6),
+        skid,
+        1 - ease((t - 1.77) / 0.38),
+      )
+      g.restore()
+      if (t < 1.58) return
+      const p = unit((t - 1.58) / 0.91)
+      points.forEach(([tx, ty], i) => {
+        const u = ease((p - (i % 17) * 0.009) / 0.85)
+        const arc = Math.sin(u * Math.PI)
+        const dx =
+          stop - size * 85 + (end.left - base.left + tx - stop + size * 85) * u
+        const dy =
+          y + size * 112 + (end.top - base.top + ty - y - size * 112) * u
+        g.globalAlpha = unit(p * 8) * (1 - ease((t - 2.38) / 0.2))
+        g.fillStyle = i % 4 || p > 0.74 ? '#EEF1F7' : '#5C93FF'
+        g.fillRect(
+          dx + arc * Math.sin(i * 12) * size * 165,
+          dy - arc * (0.5 + Math.cos(i * 7) * 0.75) * size * 125,
+          2,
+          2,
+        )
+      })
+      title.style.opacity = String(ease((t - 2.28) / 0.3))
+    }
+    function draw(now: number) {
+      frame = 0
+      if (document.hidden) return
+      elapsed += last ? Math.min(55, now - last) / 1000 : 0
+      last = now
+      if (visible) {
+        const view = surface(canvas)
+        if (view) {
+          const { g, w, h } = view
+          const time = active ? elapsed : 0.28
+          stars(g, w, h, time)
+          const fly = returning && active ? ease(elapsed / 1.55) : 1
+          g.translate(
+            w * (0.51 - (1 - fly) * 0.85),
+            h * (0.54 + Math.sin(fly * Math.PI) * 0.12),
+          )
+          pegasus(
+            g,
+            returning && fly === 1 ? 0.28 : time,
+            Math.min(w / 420, h / 430),
+            -0.45 +
+              yaw.current +
+              (active && !returning ? Math.sin(time * 0.35) * 0.3 : 0),
+            returning ? 1 - 0.38 * ease((elapsed - 1.55) / 0.5) : 1,
+            0,
+            1,
+            returning,
+          )
+        }
+      }
+      if (start) {
+        const t = (now - start) / 1000
+        if (t >= 2.6) finish()
+        else crossing(t)
+      }
+      if (active && (start || (visible && (!returning || elapsed < 2.1))))
+        frame = requestAnimationFrame(draw)
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw)
     }
     function position() {
-      const y = scrollY
-      const a = ease(clamp(y / Math.max(1, about)))
-      const b = ease(
-        clamp((y - about * 0.65) / Math.max(1, work - about * 0.65)),
-      )
-      const c = ease(clamp((y - work) / innerHeight))
-      const approach = (offset: number) =>
-        ease(clamp((y + innerHeight * 0.91 - offset) / (innerHeight * 0.76)))
-      const d = approach(skills),
-        e = approach(education),
-        f = approach(awards),
-        g = approach(end)
-      p = a + b + c + d + e * 0.36 + f + g * 0.45 + y * 0.00012
-      node.style.setProperty('--d', String(d))
-      node.style.setProperty('--e', String(e))
-      node.style.setProperty('--f', String(f))
-      node.style.setProperty('--g', String(g))
-      node.style.setProperty('--a', String(a))
-      node.style.setProperty('--b', String(b))
-      node.style.setProperty('--c', String(c))
+      const box = canvas.getBoundingClientRect()
+      visible = box.bottom > 0 && box.top < innerHeight
+      if (lane) {
+        const top = title.getBoundingClientRect().top
+        if (top > innerHeight) {
+          armed = true
+          finish()
+        }
+        if (top < Math.max(155, innerHeight * 0.37) || (location.hash==="#about" && title.parentElement!.parentElement!.getBoundingClientRect().top<=110)) {
+          armed = false
+          finish()
+        }
+        if (
+          active &&
+          armed &&
+          top <= innerHeight - title.offsetHeight * 0.72 &&
+          scrollY > 0
+        ) {
+          armed = false
+          points = letters(title)
+          lane.hidden = false
+          start = performance.now()
+          title.style.opacity = '0'
+        }
+      }
+      schedule()
     }
-    function loop(time: number) {
-      speed = Math.abs(p - last) > 0.2 ? 0 : speed * 0.82 + (p - last) * 0.18
-      last = p
-      draw?.render(p, speed, time)
-      frame = requestAnimationFrame(loop)
+    function reset() {
+      finish()
+      position()
     }
-    function visibility() {
-      cancelAnimationFrame(frame)
-      if (!document.hidden && draw) frame = requestAnimationFrame(loop)
+    let drag: number | undefined
+    canvas.onpointerdown = (e) => {
+      if (active) {
+        drag = e.clientX
+        canvas.setPointerCapture(e.pointerId)
+      }
     }
-    const observer = new ResizeObserver(measure)
-    observer.observe(document.body)
-    document
-      .querySelectorAll('main section')
-      .forEach((section) => observer.observe(section))
-    window.addEventListener('pageshow', measure)
-    measure()
-    addEventListener('scroll', position, { passive: true })
-    addEventListener('resize', measure)
-    document.addEventListener('visibilitychange', visibility)
-    import('../sky')
-      .then(({ createStars }) => {
-        if (disposed) return
-        draw = createStars(node)
-        visibility()
-      })
-      .catch(fallback)
+    canvas.onpointermove = (e) => {
+      if (drag !== undefined) {
+        yaw.current += (e.clientX - drag) * 0.01
+        drag = e.clientX
+        schedule()
+      }
+    }
+    canvas.onpointerup = canvas.onpointercancel = () => {
+      drag = undefined
+    }
+    position()
+    window.addEventListener('scroll', position, { passive: true })
+    window.addEventListener('resize', reset)
+    document.addEventListener('visibilitychange', reset)
     return () => {
-      disposed = true
-      node.removeEventListener('webglcontextlost', fallback, true)
-      observer.disconnect()
-      window.removeEventListener('pageshow', measure)
       cancelAnimationFrame(frame)
-      draw?.dispose()
-      removeEventListener('scroll', position)
-      removeEventListener('resize', measure)
-      document.removeEventListener('visibilitychange', visibility)
-      node.removeAttribute('style')
+      if (lane) finish()
+      window.removeEventListener('scroll', position)
+      window.removeEventListener('resize', reset)
+      document.removeEventListener('visibilitychange', reset)
+      canvas.onpointerdown =
+        canvas.onpointermove =
+        canvas.onpointerup =
+        canvas.onpointercancel =
+          null
     }
-  }, [active])
+  }, [active, returning])
   return (
-    <div aria-hidden="true" className="sky" ref={sky}>
-      <div className="spiral" />
-      <div className="ring" />
-      <div className="moon" />
-      <div className="earth" />
-      <div className="horizon" />
-      <div className="trail" />
-      <div className="meteor" />
-      <svg
-        className="relay"
-        viewBox="0 0 440 240"
-        fill="none"
-        stroke="#93adcf"
-        strokeWidth="1.5"
-      >
-        <defs>
-          <pattern
-            id="cells"
-            width="15"
-            height="12"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="15" height="12" fill="#1d3759" stroke="#4c7097" />
-          </pattern>
-        </defs>
-        <g transform="rotate(-19 220 120)">
-          <path d="M59 118h326v7H59z" fill="#526377" />
-          {[26, 281].map((x) => (
-            <g key={x}>
-              <rect x={x} y="75" width="135" height="90" fill="url(#cells)" />
-              <path d={'M' + x + ' 120h135'} />
-            </g>
-          ))}
-          <path d="M205 75h30v90h-30zM174 110h94v22h-94z" fill="#436087" />
-          <rect x="198" y="99" width="44" height="47" rx="8" fill="#142136" />
-          <path d="M190 45q29 62 60 0z" fill="#516884" />
-          <path d="M190 45l30-19 30 19M220 26v19m0 120v32" />
-          <circle cx="220" cy="26" r="4" fill="#ffc477" />
-          <path stroke="#ffc477" strokeWidth="4" d="M208 112h24" />
-        </g>
-      </svg>
-    </div>
+    <>
+      <figure className="horse">
+        <canvas
+          ref={hero}
+          role="img"
+          aria-label="Pegasus, a winged horse made of stars"
+        />
+        {!returning && active && (
+          <figcaption>Drag to turn the Pegasus</figcaption>
+        )}
+      </figure>
+      {!returning && (
+        <canvas className="crossing" aria-hidden="true" hidden ref={path} />
+      )}
+    </>
   )
 }

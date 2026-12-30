@@ -6,7 +6,7 @@ const fields = (value, keys) =>
 const publicData = {
   profile: fields(
     data.profile,
-    'name surname discipline intro about inspiration opportunity',
+    'name surname discipline intro about outside opportunity',
   ),
   education: fields(
     data.education,

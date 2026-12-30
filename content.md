@@ -11,10 +11,10 @@
     "intro": "I build web apps, investigate security alerts and study how machines interpret emotion.",
     "about": [
       "I’m Aarynjeet, a Computer Science co-op student at McMaster University in Hamilton. I live in Toronto.",
-      "I like problems that bring different fields together. I’ve designed environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators.",
+      "I like problems that bring different fields together. I’ve designed simulated environmental controls for space agriculture, built software for nonprofits and taught programming through Advancing Future Innovators.",
       "I’m looking for a software engineering internship where I can bring what I’ve learned in security operations and machine learning to the way I design software."
     ],
-    "inspiration": "The near-future settings of games like Black Ops II inspired this portfolio. I wanted scrolling between projects to feel like exploring a new world.",
+    "outside": "Space has always intrigued me. I love video games and sports, especially Liverpool FC. YNWA. I’m a 2nd degree black belt in Taekwon-Do, and I build PCs for fun.",
     "opportunity": "I’m seeking software engineering internships for 2027."
   },
   "contact": {

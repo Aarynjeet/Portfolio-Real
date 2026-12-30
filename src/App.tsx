@@ -293,7 +293,21 @@ function Portrait() {
           onError={() => fail(true)}
         />
       ) : (
-        <span>AG</span>
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <path
+            fill="#081638"
+            stroke="#5C93FF"
+            d="M100 4 190 55V165L100 216 10 165V55Z"
+          />
+          <path
+            fill="#1B4299"
+            d="M37 179 46 151 77 132 78 114 67 92 66 65 80 45 107 38 130 54 135 78 129 102 120 116 122 132 155 151 163 179 100 215Z"
+          />
+          <path
+            fill="#123075"
+            d="M100 215 101 40 80 45 66 65 67 92 78 114 77 132 46 151 37 179Z"
+          />
+        </svg>
       )}
     </span>
   )
@@ -404,10 +418,10 @@ export default function App({
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      {Scene && <Scene active={enhanced && !paused} />}
+
       <header>
         <a href="#top" aria-label="Aarynjeet Gill home">
-          <Portrait />
+          <span className="eclipse">AG</span>
         </a>
         {classic && (
           <nav className="quick" aria-label="Quick links">
@@ -415,6 +429,7 @@ export default function App({
             <a href="#projects">Projects</a>
           </nav>
         )}
+        {!classic && <span className="location">{current}</span>}
         <a href="#contact">Contact</a>
         <a href="#resume">Resume</a>
         <a
@@ -452,11 +467,7 @@ export default function App({
           <nav aria-label="Sections">{nav}</nav>
         </details>
       </header>
-      {!classic && (
-        <nav className="rail" aria-label="Section progress">
-          {nav}
-        </nav>
-      )}
+
       <main id="main-content" tabIndex={-1}>
         <section id="top">
           <div>
@@ -481,6 +492,7 @@ export default function App({
               </a>
             </div>
           </div>
+          {Scene && <Scene active={enhanced && !paused} />}
           {classic ? (
             <aside>
               <a href={links.email}>{links.email.slice(7)}</a>
@@ -503,10 +515,7 @@ export default function App({
             {profile.about.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <details>
-              <summary>Why space?</summary>
-              <p>{profile.inspiration}</p>
-            </details>
+            <p>{profile.outside}</p>
           </div>
           {!classic && <Portrait />}
         </section>

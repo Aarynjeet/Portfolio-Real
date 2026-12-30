@@ -1,6 +1,4 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import '@fontsource-variable/manrope'
-import '@fontsource/bodoni-moda/latin-500-italic.css'
 import './journey.css'
 import './worlds.css'
 import { Sky } from './components/Sky'

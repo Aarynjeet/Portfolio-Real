@@ -46,24 +46,50 @@
     display: none;
   }
 }
-header{flex-wrap:wrap;row-gap:0}
-header>details>nav{overflow-wrap:anywhere;max-width:89vw}
-main,dialog{overflow-wrap:anywhere}
-header nav a{max-width:100%}
-@media(max-width:1150px){
- header .quick{display:none}
- header{column-gap:1.7vw}
+header {
+  flex-wrap: wrap;
+  row-gap: 0;
 }
-@media(max-width:700px){
- header{column-gap:1.3vw}
- header .switch span{display:none}
- header>details>nav{font-size:1rem}
- header:has(.motion){background:linear-gradient(#050914 88%,transparent)}
+header > details > nav {
+  overflow-wrap: anywhere;
+  max-width: 89vw;
 }
-@media(max-width:480px){
- header{column-gap:1vw}
- header .switch{flex-wrap:wrap}
+main,
+dialog {
+  overflow-wrap: anywhere;
 }
-@media(max-width:360px){
- header{column-gap:0}
+header nav a {
+  max-width: 100%;
+}
+@media (max-width: 1150px) {
+  header .quick {
+    display: none;
+  }
+  header {
+    column-gap: 1.7vw;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    column-gap: 1.3vw;
+  }
+  header .switch span {
+    display: none;
+  }
+  header > details > nav {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    column-gap: 1vw;
+  }
+  header .switch {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    column-gap: 0;
+  }
 }
