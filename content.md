@@ -10,7 +10,7 @@
     "headline": "I build full-stack apps and investigate security alerts.",
     "intro": "I'm a Computer Science co-op student at McMaster. I've worked in security operations and freelance full-stack development, and I'm now comparing emotion classifiers in a project called Circumplex.",
     "highlights": [
-      "Investigated SIEM alerts and phishing emails as a SOC Analyst Intern at SafeAeon",
+      "Triaged SIEM alerts as a SOC Analyst Intern at SafeAeon, digging through endpoint, network and authentication logs and phishing emails for signs of compromise, then escalating confirmed threats to senior analysts",
       "Built React/TypeScript interfaces and Express APIs for freelance clients",
       "Built VolunteerFlow, with role-based access enforced by its Laravel backend",
       "Designed the aeroponic food system for our Grand Prize-winning NSS space settlement entry"
