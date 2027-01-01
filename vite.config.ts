@@ -9,6 +9,7 @@ const assets = [
   '404.html',
   'celestial-license.txt',
   'images/aarynjeet-beyblade.webp',
+  'images/me.webp',
   'robots.txt',
   'sitemap.xml',
   'CNAME',

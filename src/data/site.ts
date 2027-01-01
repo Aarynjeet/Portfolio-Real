@@ -5,6 +5,12 @@ export const site = {
   "profile": {
     "name": "Aarynjeet",
     "surname": "Gill",
+    "subtitle": "CS Co-op · McMaster University",
+    "seeking": [
+      "Seeking: 2027 co-op or internship",
+      "Software | Cybersecurity | ML | Data",
+      "Toronto, Hamilton or Remote"
+    ],
     "headline": "I build full-stack apps and investigate security alerts.",
     "intro": "I'm a Computer Science co-op student at McMaster. I've worked in security operations and freelance full-stack development, and I'm now comparing emotion classifiers in a project called Circumplex.",
     "highlights": [

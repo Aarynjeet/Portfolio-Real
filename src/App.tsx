@@ -432,6 +432,23 @@ export default function App({
       >
         <section id="top">
           <div className="intro">
+            <div className="profile-card">
+              <img
+                src="/images/me.webp"
+                alt="Photo of Aarynjeet Gill"
+                width="548"
+                height="548"
+              />
+              <div className="identity">
+                <strong>{profile.name} {profile.surname}</strong>
+                {profile.subtitle}
+              </div>
+              <div className="seeking">
+                {profile.seeking.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </div>
+            </div>
             <h1>{profile.headline}</h1>
             <p>{profile.intro}</p>
             <ul>
@@ -439,7 +456,6 @@ export default function App({
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <p className="availability">{profile.opportunity}</p>
             <div className="actions">
               <ResumeButton />
               <a href={links.email}>

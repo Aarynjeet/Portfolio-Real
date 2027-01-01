@@ -10,6 +10,7 @@ playwright-report/
 
 # Keep private source materials out of version control
 /public/images/Aarynjeet Beyblade.png
+/public/images/me.png
 *.pdf
 !/public/resume.pdf
 
