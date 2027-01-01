@@ -288,8 +288,48 @@ section section {
   grid-template-columns: 53% 47%;
   align-items: center;
   align-content: center;
-  padding-block: clamp(2rem, 6svh, 5rem) 3rem;
-  row-gap: 2.35rem;
+  padding-block: 1.5rem 2rem;
+  row-gap: 1.25rem;
+}
+.profile-card {
+  display: grid;
+  grid-template-columns: min(15.3vw, 220px) auto;
+  justify-content: start;
+  align-content: center;
+  gap: 0.85rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+.profile-card img {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+}
+.identity {
+  align-self: end;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+.identity strong {
+  display: block;
+  color: var(--white);
+  font-size: 1.65rem;
+  letter-spacing: -0.038em;
+}
+.seeking {
+  align-self: start;
+  display: grid;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.94rem;
+}
+.seeking span:first-child {
+  color: var(--blue);
+  font-weight: 700;
 }
 h1,
 h2,
@@ -299,7 +339,7 @@ h4 {
   letter-spacing: -0.038em;
 }
 h1 {
-  font-size: clamp(2.5rem, 4.35vw, 4.25rem);
+  font-size: min(3.5vw, 3rem);
   text-wrap: balance;
   letter-spacing: -0.052em;
 }
@@ -326,24 +366,24 @@ p {
   margin-top: 1rem;
 }
 .intro p {
-  font-size: clamp(1rem, 1.25vw, 1.12rem);
-  line-height: 1.52;
+  font-size: 1rem;
+  line-height: 1.48;
+  margin-top: 0.75rem;
 }
 .intro ul {
   padding-left: 1.15rem;
   line-height: 1.48;
   font-size: 0.93rem;
-  margin: 1.2rem 0;
+  margin: 0.9rem 0;
 }
 .intro li + li {
-  margin-top: 0.48rem;
+  margin-top: 0.35rem;
 }
 .intro li::marker {
   color: var(--blue);
 }
-.intro .availability {
-  color: var(--blue);
-  font-weight: 700;
+.intro .actions {
+  margin-top: 0.9rem;
 }
 .actions,
 .contact-socials,
@@ -516,6 +556,25 @@ small {
     grid-template-columns: 1.25fr 1fr;
   }
 }
+@media (max-width: 1100px) {
+  .profile-card {
+    grid-template-columns: min(27vw, 150px) 1fr;
+    gap: 1rem;
+  }
+  .profile-card img {
+    grid-row: auto;
+  }
+  .identity {
+    align-self: center;
+    font-size: 0.94rem;
+  }
+  .identity strong {
+    font-size: clamp(1.25rem, 5.7vw, 1.65rem);
+  }
+  .seeking {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 840px) {
   :root {
     --bar: 104px;
@@ -565,6 +624,10 @@ small {
   }
   .intro {
     display: contents;
+  }
+  .profile-card {
+    order: -3;
+    margin: 0;
   }
   .intro h1 {
     order: -2;

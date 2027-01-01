@@ -4,7 +4,7 @@ Edit the JSON blocks in `content.md`. Everything in the GitHub repository is pub
 
 ## Profile and roles
 
-Update the profile, contact, education, achievement and leadership fields in the profile block. Use full HTTPS URLs and a plain email address. Use `headline`, `intro`, `highlights`, `opportunity` and `stack` for Home. Put the two About paragraphs in `about` and technical roles in `experience`. Use `achievement.entry` for the report title. Keep the current competition name and year until verified against the certificate. Use `Sep 2025 – Apr 2029` format for the moon timeline. Each job needs a unique lowercase ID, company, role, dates, location, contribution strings and tools. Leave location empty when unverified. A verified company URL is optional. The leadership entry reads its dates from the role with ID `afi`.
+Update the profile, contact, education, achievement and leadership fields in the profile block. Use full HTTPS URLs and a plain email address. Use `subtitle`, `seeking`, `headline`, `intro`, `highlights` and `stack` for Home. The `opportunity` line appears in Contact. Put the two About paragraphs in `about` and technical roles in `experience`. Use `achievement.entry` for the report title. Keep the current competition name and year until verified against the certificate. Use `Sep 2025 – Apr 2029` format for the moon timeline. Each job needs a unique lowercase ID, company, role, dates, location, contribution strings and tools. Leave location empty when unverified. A verified company URL is optional. The leadership entry reads its dates from the role with ID `afi`.
 
 ## Projects
 
