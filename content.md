@@ -10,7 +10,7 @@
     "subtitle": "CS Co-op · McMaster University",
     "seeking": [
       "Seeking: 2027 co-op or internship",
-      "Software / Full-Stack / Security",
+      "Software | Cybersecurity | ML | Data",
       "Toronto, Hamilton or Remote"
     ],
     "headline": "I build full-stack apps and investigate security alerts.",
