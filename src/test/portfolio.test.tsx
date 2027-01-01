@@ -174,3 +174,39 @@ describe('shared data and optional sections', () => {
     expect(research?.repo || research?.live).toBeUndefined()
   })
 })
+
+describe('portfolio appearance', () => {
+  it('remembers the keyboard selection and leaves sound off', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<App />)
+    const dragon = screen.getByRole('button', { name: 'Dragon' })
+    dragon.focus()
+    await user.keyboard('{Enter}')
+    expect(document.documentElement.dataset.look).toBe('violet')
+    unmount()
+    render(<App />)
+    expect(
+      screen
+        .getByRole('button', { name: 'Dragon' })
+        .getAttribute('aria-pressed'),
+    ).toBe('true')
+    expect(
+      screen
+        .getByRole('button', { name: 'Thunder sound' })
+        .getAttribute('aria-pressed'),
+    ).toBe('false')
+    await user.click(screen.getByRole('button', { name: 'Pegasus' }))
+    expect(document.documentElement.dataset.look).toBe('pegasus')
+    localStorage.clear()
+  })
+  it('previews ember without replacing the saved preference', () => {
+    history.replaceState(null, '', '/?dragon=ember')
+    try {
+      render(<App />)
+      expect(document.documentElement.dataset.look).toBe('ember')
+      expect(localStorage.getItem('creature')).toBeNull()
+    } finally {
+      history.replaceState(null, '', '/')
+    }
+  })
+})

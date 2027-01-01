@@ -93,7 +93,7 @@ summary:hover,
   margin-top: 0.75rem;
 }
 article {
-  border-top: 1px solid #123075;
+  border-top: 1px solid var(--line, #123075);
   margin-top: 2rem;
   padding: 3rem 0;
 }
@@ -127,14 +127,14 @@ dialog {
   width: min(820px, 94vw);
   max-height: 90dvh;
   color: var(--white);
-  background: #081638;
-  border: 1px solid #5c93ff;
+  background: var(--panel, #081638);
+  border: 1px solid var(--blue);
   border-radius: 20px;
   padding: 0;
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #02050ded;
+  background: var(--veil, #02050ded);
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -248,7 +248,7 @@ header {
   height: var(--bar);
   padding: 0 var(--margin);
   font-size: 0.91rem;
-  border-bottom: 1px solid #081638;
+  border-bottom: 1px solid var(--panel, #081638);
   gap: clamp(0.6rem, 2vw, 2rem);
 }
 .brand {
@@ -378,8 +378,8 @@ header .primary {
 }
 .stack li {
   font-size: 0.84rem;
-  border: 1px solid #123075;
-  background: #081638;
+  border: 1px solid var(--line, #123075);
+  background: var(--panel, #081638);
   color: var(--white);
   border-radius: 6px;
   padding: 0.32rem 0.78rem;
@@ -423,7 +423,7 @@ header .primary {
   scroll-margin-top: -1rem;
 }
 #experience .timeline details {
-  border-top: 1px solid #123075;
+  border-top: 1px solid var(--line, #123075);
   padding: 1.2rem 0;
 }
 .timeline summary {
@@ -464,7 +464,7 @@ small {
   width: min(100%, 440px);
   height: auto;
   margin: auto;
-  border-bottom: 1px solid #123075;
+  border-bottom: 1px solid var(--line, #123075);
 }
 .portrait figcaption {
   min-height: 7rem;

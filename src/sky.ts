@@ -1,3 +1,5 @@
+import { stormFlyer } from './dragon'
+import { accent, shades, type Look } from './look'
 function horse(t: number, brake: number) {
   const faces: { p: number[][]; wing?: boolean }[] = [],
     joints: number[][] = []
@@ -179,7 +181,7 @@ export function stars(
   }
   g.globalAlpha = 1
 }
-export function pegasus(
+export function creature(
   g: CanvasRenderingContext2D,
   time: number,
   scale: number,
@@ -188,7 +190,9 @@ export function pegasus(
   brake = 0,
   fade = 1,
   flight = false,
+  look: Look = 'pegasus',
 ) {
+  const dragon = look !== 'pegasus'
   const cs = Math.cos(ry),
     sn = Math.sin(ry)
   const project = ([x, y, z]: number[]) => {
@@ -196,13 +200,20 @@ export function pegasus(
       Z = -x * sn + z * cs
     const Y = y * 0.985 - Z * 0.17,
       D = Z * 0.985 + y * 0.17
-    const k = 800 / (800 - D)
-    return [X * k * scale, -(Y - 25) * k * scale, D, X, Y]
+    const focal = dragon ? 1650 : 800
+    const k = focal / (focal - D)
+    return [X * k * scale, -(Y - (dragon ? 101 : 25)) * k * scale, D, X, Y]
   }
-  const { faces, joints, forefeet } = horse(time * 7, brake)
+  const { faces, joints, forefeet } = dragon
+    ? stormFlyer(time)
+    : horse(time * 7, brake)
   if (assembly > 0.45)
     faces
-      .map((f) => ({ q: f.p.map(project), wing: f.wing }))
+      .map((f) => ({
+        q: f.p.map(project),
+        wing: f.wing,
+        light: 'light' in f && f.light,
+      }))
       .map((f) => ({ ...f, z: f.q.reduce((a, p) => a + p[2], 0) / f.q.length }))
       .sort((a, b) => a.z - b.z)
       .forEach((f) => {
@@ -217,17 +228,21 @@ export function pegasus(
         const lit =
           Math.abs(n[0] * 0.35 + n[1] * 0.6 + n[2] * 0.72) /
           (Math.hypot(...n) || 1)
-        const shades = ['#081638', '#0C2255', '#123075', '#1B4299', '#2A59C0']
+
         g.beginPath()
         f.q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])))
         g.closePath()
         g.globalAlpha =
           (f.wing ? 0.72 : 1) * Math.max(0, (assembly - 0.7) / 0.3) * fade
-        g.fillStyle = shades[Math.min(4, Math.floor(lit * 5))]
+        g.fillStyle = f.light
+          ? '#ffffff'
+          : shades[look][Math.min(4, Math.floor(lit * 5))]
         g.fill()
         g.globalAlpha =
-          (f.wing ? 0.9 : 0.45) * Math.min(1, (assembly - 0.45) * 3) * fade
-        g.strokeStyle = '#5C93FF'
+          (f.wing ? 0.9 : dragon ? 0.32 : 0.45) *
+          Math.min(1, (assembly - 0.45) * 3) *
+          fade
+        g.strokeStyle = accent[look]
         g.lineWidth = f.wing ? 1.2 : 0.8
         g.stroke()
       })
@@ -243,7 +258,7 @@ export function pegasus(
       Math.hypot(...joints[i].map((v, k) => v - joints[i - 1][k])) < 100
     ) {
       const prev = project(joints[i - 1])
-      g.strokeStyle = '#5C93FF'
+      g.strokeStyle = accent[look]
       g.beginPath()
       g.moveTo(p[0], p[1])
       g.lineTo(prev[0], prev[1])
@@ -256,13 +271,17 @@ export function pegasus(
   })
   for (let i = 0; i < (scale < 0.8 ? 22 : 46); i++) {
     const life = (time * 0.9 + i / 46) % 1
-    const p = project([
-      -80 - life * 230,
-      (flight ? 0 : -82) + Math.sin(i * 9.1) * 26 + life * 40,
-      Math.sin(i * 4.7) * 45,
-    ])
+    const p = project(
+      dragon
+        ? [-222 - life * 55, 29 + Math.sin(i * 4) * 17 - life * 66, 0]
+        : [
+            -80 - life * 230,
+            (flight ? 0 : -82) + Math.sin(i * 9.1) * 26 + life * 40,
+            Math.sin(i * 4.7) * 45,
+          ],
+    )
     g.globalAlpha = (1 - life) * fade * assembly
-    g.fillStyle = i % 3 ? '#5C93FF' : '#EEF1F7'
+    g.fillStyle = i % 3 ? accent[look] : '#EEF1F7'
     g.fillRect(p[0], p[1], 2 + (i % 2), 2)
   }
   g.globalAlpha = 1

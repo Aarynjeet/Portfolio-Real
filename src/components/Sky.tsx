@@ -1,5 +1,6 @@
+import { accent, type Look } from '../look'
 import { useEffect, useRef } from 'react'
-import { pegasus, stars } from '../sky'
+import { creature, stars } from '../sky'
 
 const unit = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (v: number) => unit(v) ** 2 * (3 - 2 * unit(v))
@@ -52,10 +53,13 @@ function letters(title: HTMLElement) {
 export function Sky({
   active,
   returning = false,
+  look = 'pegasus',
 }: {
   active: boolean
   returning?: boolean
+  look?: Look
 }) {
+  const dragon = look !== 'pegasus'
   const hero = useRef<HTMLCanvasElement>(null)
   const path = useRef<HTMLCanvasElement>(null)
   const yaw = useRef(0)
@@ -113,10 +117,16 @@ export function Sky({
       const left = art?.left ?? 0
       const right = art?.right ?? w
       const room = floor - ceiling
-      const size = Math.min((right - left) / 560, Math.max(0.12, room / 375))
-      const stop = (art?.left ?? end.left) + size * 155
-      const x = stop + (right - size * 201 - stop) * (1 - travel)
-      const y = floor - size * (157 - 20 * skid)
+      const size =
+        (dragon ? 0.61 : 1) *
+        Math.min((right - left) / 560, Math.max(0.12, room / 375))
+      const stop = (art?.left ?? end.left) + size * (dragon ? 192 : 155)
+      const x =
+        stop + (right - size * (dragon ? 255 : 201) - stop) * (1 - travel)
+      const y =
+        floor -
+        size *
+          (dragon ? 260 - 29 * Math.sin(travel * Math.PI) : 157 - 20 * skid)
       g.beginPath()
       g.rect(left, ceiling, right - left, Math.max(0, room))
       g.clip()
@@ -124,42 +134,80 @@ export function Sky({
       g.save()
       g.translate(x, y)
       g.scale(-1, 1)
-      g.rotate(0.16 * skid)
-      const [hoofX, hoofY] = pegasus(
+      const a = dragon ? 0.34 * Math.cos(Math.PI * travel) : 0.16 * skid
+      g.rotate(a)
+      const [hoofX, hoofY] = creature(
         g,
-        0.26 + Math.max(0, Math.min(1.37, t - 0.43)) * 1.85,
+        dragon ? t : 0.26 + Math.max(0, Math.min(1.37, t - 0.43)) * 1.85,
         size,
-        -0.23,
+        dragon ? -0.66 : -0.23,
         ease(t / 0.6),
         skid,
         1 - ease((t - 1.77) / 0.38),
+        false,
+        look,
       )
       g.restore()
-      if (t < 1.5) return g.restore()
-      const a = skid * 0.16
+      if (!dragon && t < 1.5) return g.restore()
+
       const sourceX = x - hoofX * Math.cos(a) + hoofY * Math.sin(a)
       const sourceY = y + hoofY * Math.cos(a) + hoofX * Math.sin(a)
       // Thin, tapering skid marks under the forefeet, in the empty crossing.
-      for (let i = 0; i < 12; i++) {
-        g.globalAlpha = skid * (1 - ease((t - 1.8) / 0.35))
-        g.strokeStyle = i % 4 ? '#5C93FF' : '#EEF1F7'
+      if (dragon) {
+        g.globalAlpha = ease(t / 0.7) * (1 - ease((t - 1.75) / 0.42))
+        g.strokeStyle = accent[look]
+        g.lineWidth = 1.6
         g.beginPath()
         g.moveTo(sourceX, sourceY)
-        g.lineTo(sourceX + size * (36 + i * 17), sourceY - size * (i % 4) * 6)
+        for (let i = 1; i <= 24; i++) {
+          const u = i / 24
+          g.lineTo(
+            sourceX + u * (right - sourceX),
+            sourceY - size * (Math.sin(u * 3) * 55 + Math.sin(i * 15) * 12),
+          )
+        }
         g.stroke()
-      }
+      } else
+        for (let i = 0; i < 12; i++) {
+          g.globalAlpha = skid * (1 - ease((t - 1.8) / 0.35))
+          g.strokeStyle = i % 4 ? accent[look] : '#EEF1F7'
+          g.beginPath()
+          g.moveTo(sourceX, sourceY)
+          g.lineTo(sourceX + size * (36 + i * 17), sourceY - size * (i % 4) * 6)
+          g.stroke()
+        }
       g.globalAlpha = 1
       if (t < 1.58) return g.restore()
       const p = unit((t - 1.58) / 0.6)
+      if (dragon && p < 1) {
+        // Send one fork of the tail trail through the sampled letter strokes.
+        const tip = ease(p)
+        g.globalAlpha = Math.sin(Math.PI * p)
+        g.strokeStyle = accent[look]
+        g.beginPath()
+        g.moveTo(sourceX, sourceY)
+        for (let j = 1; j <= 22; j++) {
+          const u = j / 22
+          g.lineTo(
+            sourceX + (end.left - base.left + end.width * tip - sourceX) * u,
+            sourceY +
+              (end.top - base.top + end.height * 0.5 - sourceY) * u +
+              Math.sin(j * 12.1) * size * 14,
+          )
+        }
+        g.stroke()
+      }
       points.forEach(([tx, ty], i) => {
         const u = ease((p - (0.32 * tx) / end.width - (i % 13) * 0.009) / 0.57)
         const arc = Math.sin(u * Math.PI)
         const dx = sourceX + (end.left - base.left + tx - sourceX) * u
         const dy = sourceY + (end.top - base.top + ty - sourceY) * u
         g.globalAlpha = unit(p * 8) * (1 - ease((t - 2.68) / 0.22))
-        g.fillStyle = i % 5 || t > 2.65 ? '#EEF1F7' : '#5C93FF'
+        g.fillStyle = i % 5 || t > 2.65 ? '#EEF1F7' : accent[look]
         g.fillRect(
-          dx + arc * (48 + Math.sin(i * 12) * 112) * size,
+          dx +
+            (dragon ? arc * size * 16 * Math.sin(37 * u) : 0) +
+            arc * (48 + Math.sin(i * 12) * 112) * size,
           dy - arc * (0.56 + Math.cos(i * 7) * 0.48) * size * 125,
           w < 700 ? 1.45 : 2.25,
           w < 700 ? 1.45 : 2.25,
@@ -184,11 +232,12 @@ export function Sky({
             w * (0.51 - (1 - fly) * 0.25),
             h * (0.54 + Math.sin(fly * Math.PI) * 0.12),
           )
-          pegasus(
+          creature(
             g,
-            returning && active ? Math.min(1.55, time) : time,
-            Math.min(w / 430, h / 455) * (returning ? 0.36 + 0.64 * fly : 1),
-            -0.45 +
+            dragon ? time : returning && active ? Math.min(1.55, time) : time,
+            (dragon ? Math.min(w / 600, h / 515) : Math.min(w / 430, h / 455)) *
+              (returning ? 0.36 + 0.64 * fly : 1),
+            (dragon ? -0.53 : -0.45) +
               yaw.current +
               (active && !returning ? Math.sin(time * 0.35) * 0.3 : 0),
             returning
@@ -201,6 +250,7 @@ export function Sky({
             0,
             1,
             returning,
+            look,
           )
         }
       }
@@ -209,7 +259,10 @@ export function Sky({
         if (t >= 2.94) finish()
         else crossing(t)
       }
-      if (active && (start || (visible && (!returning || elapsed < 2.1))))
+      if (
+        active &&
+        (start || (visible && (dragon || !returning || elapsed < 2.1)))
+      )
         frame = requestAnimationFrame(draw)
     }
     function schedule() {
@@ -304,17 +357,23 @@ export function Sky({
         canvas.onpointercancel =
           null
     }
-  }, [active, returning])
+  }, [active, returning, look, dragon])
   return (
     <>
       <figure className="horse">
         <canvas
           ref={hero}
           role="img"
-          aria-label="Pegasus, a winged horse made of stars"
+          aria-label={
+            dragon
+              ? 'Storm dragon made of stars'
+              : 'Pegasus, a winged horse made of stars'
+          }
         />
         {!returning && active && (
-          <figcaption>Drag to turn the Pegasus</figcaption>
+          <figcaption>
+            Drag to turn the {dragon ? 'Dragon' : 'Pegasus'}
+          </figcaption>
         )}
       </figure>
       {!returning && (

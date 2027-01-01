@@ -1,3 +1,4 @@
+import {accent,type Look} from '../look'
 import { useEffect, useRef } from 'react'
 
 // Deterministic strips keep the sky continuous without allocating a page-sized bitmap.
@@ -35,7 +36,7 @@ function meteor(width: number, height: number) {
   return { x: width * 0.012, y: height * 0.38, dx: Math.min(24, width * 0.025), dy: 62 }
 }
 
-export function Starfield({ active }: { active: boolean }) {
+export function Starfield({ active,look }: { active: boolean;look:Look }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const offset = useRef(0)
   useEffect(() => {
@@ -67,7 +68,7 @@ export function Starfield({ active }: { active: boolean }) {
             const phase = rand()
             const alpha = 0.17 + rand() * 0.27
             if (y < -2 || y > height + 2) continue
-            g.fillStyle = phase < 0.23 ? '#5c93ff' : '#eef1f7'
+            g.fillStyle = phase < 0.23 ? accent[look] : '#eef1f7'
             g.globalAlpha = phase > 0.965
               ? alpha + 0.14 * Math.sin(time * (0.65 + alpha) + x)
               : alpha
@@ -78,7 +79,7 @@ export function Starfield({ active }: { active: boolean }) {
         }
       })
       if (!moving()) return
-      if (now >= next) {
+      if (look==='pegasus' && now >= next) {
         streak = { ...meteor(width, height), start: now }
         next = now + delay()
       }
@@ -137,6 +138,6 @@ export function Starfield({ active }: { active: boolean }) {
       document.removeEventListener('visibilitychange', reset)
       reduced.removeEventListener('change', reset)
     }
-  }, [active])
+  }, [active,look])
   return <canvas className="starfield" ref={ref} aria-hidden="true" />
 }

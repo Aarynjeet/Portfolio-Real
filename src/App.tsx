@@ -1,3 +1,5 @@
+import { Storm } from './components/Storm'
+import type { Look } from './look'
 import { Space } from './components/Space'
 import { Starfield } from './components/Starfield'
 import { Launch, Chart } from './components/Launch'
@@ -270,10 +272,41 @@ function ResumeButton() {
 export default function App({
   Scene,
 }: {
-  Scene?: ComponentType<{ active: boolean; returning?: boolean }>
+  Scene?: ComponentType<{ active: boolean; returning?: boolean; look?: Look }>
 } = {}) {
   const [skill, setSkill] = useState('')
   const [enhanced, setEnhanced] = useState(false)
+  const [look, setLook] = useState<Look>('pegasus')
+  const choose = (dragon: boolean) => {
+    setLook(
+      dragon
+        ? new URLSearchParams(location.search).get('dragon') === 'ember'
+          ? 'ember'
+          : 'violet'
+        : 'pegasus',
+    )
+    try {
+      localStorage.setItem('creature', dragon ? 'dragon' : 'pegasus')
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  useLayoutEffect(() => {
+    if (new URLSearchParams(location.search).get('dragon') === 'ember')
+      setLook('ember')
+    else
+      try {
+        if (localStorage.getItem('creature') === 'dragon') setLook('violet')
+      } catch {
+        /* storage unavailable */
+      }
+  }, [])
+  useLayoutEffect(() => {
+    document.documentElement.dataset.look = look
+    return () => {
+      delete document.documentElement.dataset.look
+    }
+  }, [look])
   const [paused, pause] = useState(false)
   const [current, mark] = useState('Home')
   useEffect(() => {
@@ -381,7 +414,7 @@ export default function App({
   ))
   return (
     <>
-      <Starfield active={enhanced && !paused} />
+      <Starfield look={look} active={enhanced && !paused} />
       <a className="skip" href="#main-content">
         Skip to content
       </a>
@@ -394,6 +427,22 @@ export default function App({
         >
           {profile.name} {profile.surname}
         </a>
+        {enhanced && (
+          <div className="looks" role="group" aria-label="Portfolio appearance">
+            <button
+              aria-pressed={look === 'pegasus'}
+              onClick={() => choose(false)}
+            >
+              Pegasus
+            </button>
+            <button
+              aria-pressed={look !== 'pegasus'}
+              onClick={() => choose(true)}
+            >
+              Dragon
+            </button>
+          </div>
+        )}
         <nav aria-label="Sections">{nav}</nav>
         <div className="social">
           <a href={links.github} aria-label="GitHub">
@@ -424,6 +473,7 @@ export default function App({
             <Icon name={paused ? 'play' : 'pause'} />
           </button>
         )}
+        {enhanced && <Storm look={look} active={!paused} />}
       </header>
       <main
         data-moving={(enhanced && !paused) || undefined}
@@ -448,7 +498,7 @@ export default function App({
               </a>
             </div>
           </div>
-          {Scene && <Scene active={enhanced && !paused} />}
+          {Scene && <Scene look={look} active={enhanced && !paused} />}
           <ul className="stack" aria-label="Tech stack">
             {profile.stack.map((item) => (
               <li key={item}>{item}</li>
@@ -518,7 +568,9 @@ export default function App({
             </figure>
           </div>
           <Contact enhanced={enhanced}>
-            {Scene && <Scene active={enhanced && !paused} returning />}
+            {Scene && (
+              <Scene look={look} active={enhanced && !paused} returning />
+            )}
           </Contact>
           <footer id="resume">
             <ResumeLinks />
